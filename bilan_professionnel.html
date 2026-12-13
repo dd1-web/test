@@ -30,9 +30,9 @@
   body { margin: 0; padding: 0; background: var(--bg); font-family: var(--font); color: var(--text-primary); -webkit-font-smoothing:antialiased; }
 
   .topbar{display:flex;align-items:center;gap:14px;padding:13px 24px;border-bottom:1px solid var(--border);background:var(--surface-1);position:sticky;top:0;z-index:30;flex-wrap:wrap}
-  .back{display:flex;align-items:center;gap:7px;color:var(--text-secondary);font-size:13px;font-weight:500;padding:7px 11px;border-radius:8px;text-decoration:none}
+  .back{display:flex;align-items:center;gap:9px;padding:9px 14px !important;color:var(--text-secondary);font-size:15px;font-weight:500;padding:7px 11px;border-radius:8px;text-decoration:none}
   .back:hover{background:var(--surface-2);color:var(--text-primary)}
-  .arr{display:inline-block}
+  .arr{display:inline-block;font-size:24px;line-height:1;font-weight:700}
   html[dir="rtl"] .arr{transform:scaleX(-1)}
   .spacer{flex:1}
   .langs{display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:2px;flex-wrap:wrap}
@@ -90,7 +90,7 @@
 <body>
 
 <div class="topbar">
-  <a class="back" href="index.html"><span class="arr">←</span> <span id="backLbl">Bibliothèque</span></a>
+  <a class="back" href="index.html"><span class="arr">←</span> <span id="backLbl">Accueil</span></a>
   <div class="spacer"></div>
   <div class="langs" id="langs">
     <button class="lang-btn active" data-lang="fr" onclick="setLang('fr')">FR</button>
@@ -135,7 +135,7 @@
 <script>
 /* ===================== TRADUCTIONS DE L'INTERFACE ===================== */
 const I18N = {
- fr:{back:"Bibliothèque",h2:"Bilan professionnel",subtitle:"Découvrez votre profil pour mieux cibler votre recherche d'emploi ou votre reconversion",
+ fr:{back:"Accueil",h2:"Bilan professionnel",subtitle:"Découvrez votre profil pour mieux cibler votre recherche d'emploi ou votre reconversion",
   toggle_show:"Afficher les types",toggle_hide:"Masquer les types",tab1:"Intérêts & Aptitudes",tab2:"Valeurs & Motivations",
   intro1:"Ce que vous aimez faire et ce que vous savez faire",intro2:"Ce qui compte vraiment pour vous au travail",
   calc:"Calculer mon profil",restart:"Recommencer",ans_yes:"✓ OUI",ans_maybe:"Je ne sais pas ?",ans_no:"✗ NON",
@@ -146,7 +146,7 @@ const I18N = {
   val_top:"Vos 3 valeurs dominantes :",
   val_note:"Ces valeurs vous aideront à choisir un environnement de travail qui vous correspond (autonomie ou sécurité, créativité ou stabilité, etc.).",
   sep:", "},
- en:{back:"Library",h2:"Professional assessment",subtitle:"Discover your profile to better target your job search or career change",
+ en:{back:"Home",h2:"Professional assessment",subtitle:"Discover your profile to better target your job search or career change",
   toggle_show:"Show types",toggle_hide:"Hide types",tab1:"Interests & Aptitudes",tab2:"Values & Motivations",
   intro1:"What you enjoy doing and what you are good at",intro2:"What truly matters to you at work",
   calc:"Calculate my profile",restart:"Start again",ans_yes:"✓ YES",ans_maybe:"Not sure?",ans_no:"✗ NO",
@@ -157,7 +157,7 @@ const I18N = {
   val_top:"Your 3 dominant values:",
   val_note:"These values will help you choose a work environment that suits you (autonomy or security, creativity or stability, etc.).",
   sep:", "},
- es:{back:"Biblioteca",h2:"Balance profesional",subtitle:"Descubra su perfil para orientar mejor su búsqueda de empleo o su reconversión",
+ es:{back:"Inicio",h2:"Balance profesional",subtitle:"Descubra su perfil para orientar mejor su búsqueda de empleo o su reconversión",
   toggle_show:"Mostrar tipos",toggle_hide:"Ocultar tipos",tab1:"Intereses y aptitudes",tab2:"Valores y motivaciones",
   intro1:"Lo que le gusta hacer y lo que sabe hacer",intro2:"Lo que realmente le importa en el trabajo",
   calc:"Calcular mi perfil",restart:"Volver a empezar",ans_yes:"✓ SÍ",ans_maybe:"¿No lo sé?",ans_no:"✗ NO",
@@ -168,7 +168,7 @@ const I18N = {
   val_top:"Sus 3 valores dominantes:",
   val_note:"Estos valores le ayudarán a elegir un entorno de trabajo que se ajuste a usted (autonomía o seguridad, creatividad o estabilidad, etc.).",
   sep:", "},
- pt:{back:"Biblioteca",h2:"Balanço profissional",subtitle:"Descubra o seu perfil para orientar melhor a sua procura de emprego ou a sua reconversão",
+ pt:{back:"Início",h2:"Balanço profissional",subtitle:"Descubra o seu perfil para orientar melhor a sua procura de emprego ou a sua reconversão",
   toggle_show:"Mostrar tipos",toggle_hide:"Ocultar tipos",tab1:"Interesses e aptidões",tab2:"Valores e motivações",
   intro1:"O que gosta de fazer e o que sabe fazer",intro2:"O que realmente importa para si no trabalho",
   calc:"Calcular o meu perfil",restart:"Recomeçar",ans_yes:"✓ SIM",ans_maybe:"Não sei?",ans_no:"✗ NÃO",
@@ -179,7 +179,7 @@ const I18N = {
   val_top:"Os seus 3 valores dominantes:",
   val_note:"Estes valores vão ajudá-lo a escolher um ambiente de trabalho que lhe corresponda (autonomia ou segurança, criatividade ou estabilidade, etc.).",
   sep:", "},
- tr:{back:"Kütüphane",h2:"Mesleki değerlendirme",subtitle:"İş arayışınızı veya kariyer değişikliğinizi daha iyi hedeflemek için profilinizi keşfedin",
+ tr:{back:"Ana sayfa",h2:"Mesleki değerlendirme",subtitle:"İş arayışınızı veya kariyer değişikliğinizi daha iyi hedeflemek için profilinizi keşfedin",
   toggle_show:"Tipleri göster",toggle_hide:"Tipleri gizle",tab1:"İlgiler ve Yetenekler",tab2:"Değerler ve Motivasyon",
   intro1:"Yapmayı sevdikleriniz ve yapabildikleriniz",intro2:"İşte gerçekten önemli olanlar",
   calc:"Profilimi hesapla",restart:"Yeniden başla",ans_yes:"✓ EVET",ans_maybe:"Emin değilim?",ans_no:"✗ HAYIR",
@@ -190,7 +190,7 @@ const I18N = {
   val_top:"En önemli 3 değeriniz:",
   val_note:"Bu değerler, size uygun bir çalışma ortamı seçmenize yardımcı olacak (özerklik ya da güvenlik, yaratıcılık ya da istikrar vb.).",
   sep:", "},
- ar:{back:"المكتبة",h2:"التقييم المهني",subtitle:"اكتشف ملفك لتحديد وجهتك في البحث عن عمل أو تغيير المسار المهني بشكل أفضل",
+ ar:{back:"الرئيسية",h2:"التقييم المهني",subtitle:"اكتشف ملفك لتحديد وجهتك في البحث عن عمل أو تغيير المسار المهني بشكل أفضل",
   toggle_show:"إظهار الأنواع",toggle_hide:"إخفاء الأنواع",tab1:"الاهتمامات والقدرات",tab2:"القيم والدوافع",
   intro1:"ما تحب فعله وما تُجيده",intro2:"ما يهمك حقًا في العمل",
   calc:"احسب ملفي",restart:"ابدأ من جديد",ans_yes:"✓ نعم",ans_maybe:"لست متأكدًا؟",ans_no:"✗ لا",
@@ -201,7 +201,7 @@ const I18N = {
   val_top:"أهم 3 قيم لديك:",
   val_note:"ستساعدك هذه القيم على اختيار بيئة عمل تناسبك (الاستقلالية أو الأمان، والإبداع أو الاستقرار، وغير ذلك).",
   sep:"، "},
- zh:{back:"测评库",h2:"职业评估",subtitle:"了解您的画像，更精准地规划求职或职业转型",
+ zh:{back:"首页",h2:"职业评估",subtitle:"了解您的画像，更精准地规划求职或职业转型",
   toggle_show:"显示类型",toggle_hide:"隐藏类型",tab1:"兴趣与能力",tab2:"价值观与动机",
   intro1:"您喜欢做的事情和擅长的能力",intro2:"工作中真正对您重要的东西",
   calc:"计算我的画像",restart:"重新开始",ans_yes:"✓ 是",ans_maybe:"不确定？",ans_no:"✗ 否",

@@ -26,9 +26,9 @@
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
   .topbar{display:flex;align-items:center;gap:14px;padding:13px 24px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:30;flex-wrap:wrap}
-  .back{display:flex;align-items:center;gap:7px;color:var(--text-dim);font-size:13px;font-weight:550;padding:7px 11px;border-radius:8px;text-decoration:none}
+  .back{display:flex;align-items:center;gap:9px;padding:9px 14px !important;color:var(--text-dim);font-size:15px;font-weight:550;padding:7px 11px;border-radius:8px;text-decoration:none}
   .back:hover{background:var(--surface-2);color:var(--text)}
-  .arr{display:inline-block}
+  .arr{display:inline-block;font-size:24px;line-height:1;font-weight:700}
   html[dir="rtl"] .arr{transform:scaleX(-1)}
   .tb-title{font-size:14px;font-weight:620}
   .tb-sub{font-size:11.5px;color:var(--text-mute)}
@@ -112,7 +112,7 @@
 <body>
 
 <div class="topbar">
-  <a class="back" href="index.html"><span class="arr">←</span> <span data-i18n="back">Bibliothèque</span></a>
+  <a class="back" href="index.html"><span class="arr">←</span> <span data-i18n="back">Accueil</span></a>
   <div>
     <div class="tb-title" data-i18n="title">Test RIASEC</div>
     <div class="tb-sub" id="tbSub" data-i18n="tb_sub">Profil d'intérêts professionnels</div>
@@ -201,7 +201,7 @@
 <script>
 /* ===================== TRADUCTIONS DE L'INTERFACE ===================== */
 const I18N = {
- fr:{back:"Bibliothèque",title:"Test RIASEC",tb_sub:"Profil d'intérêts professionnels",tag:"Bilan · Projet & Aspirations",
+ fr:{back:"Accueil",title:"Test RIASEC",tb_sub:"Profil d'intérêts professionnels",tag:"Bilan · Projet & Aspirations",
   intro_t:"Quels environnements vous attirent ?",
   intro_s:"36 affirmations, 3 réponses possibles : « Oui », « Je ne sais pas », « Non ». Il n'y a pas de bonne réponse : répondez selon ce que vous ressentez réellement, pas selon ce qui « ferait bien » sur un CV. Durée : 10 à 15 minutes.",
   begin:"▶ Commencer le questionnaire",later:"Plus tard",
@@ -222,7 +222,7 @@ const I18N = {
   d_E:"Vous aimez convaincre, diriger, relever des défis et assumer des responsabilités.",
   d_C:"Vous aimez organiser, classer, vérifier, suivre des procédures avec rigueur et méthode."},
 
- en:{back:"Library",title:"RIASEC test",tb_sub:"Career interest profile",tag:"Assessment · Project & Aspirations",
+ en:{back:"Home",title:"RIASEC test",tb_sub:"Career interest profile",tag:"Assessment · Project & Aspirations",
   intro_t:"Which environments appeal to you?",
   intro_s:"36 statements, 3 possible answers: “Yes”, “Not sure”, “No”. There is no right answer: reply from what you genuinely feel, not from what would look good on a CV. Duration: 10 to 15 minutes.",
   begin:"▶ Start the questionnaire",later:"Later",
@@ -243,7 +243,7 @@ const I18N = {
   d_E:"You enjoy persuading, leading, taking on challenges and responsibility.",
   d_C:"You enjoy organising, sorting, checking and following procedures with rigour and method."},
 
- es:{back:"Biblioteca",title:"Prueba RIASEC",tb_sub:"Perfil de intereses profesionales",tag:"Evaluación · Proyecto y Aspiraciones",
+ es:{back:"Inicio",title:"Prueba RIASEC",tb_sub:"Perfil de intereses profesionales",tag:"Evaluación · Proyecto y Aspiraciones",
   intro_t:"¿Qué entornos le atraen?",
   intro_s:"36 afirmaciones, 3 respuestas posibles: «Sí», «No sé», «No». No hay respuesta correcta: responda según lo que siente realmente. Duración: 10 a 15 minutos.",
   begin:"▶ Comenzar el cuestionario",later:"Más tarde",
@@ -264,7 +264,7 @@ const I18N = {
   d_E:"Le gusta convencer, dirigir, asumir retos y responsabilidades.",
   d_C:"Le gusta organizar, clasificar, verificar y seguir procedimientos con rigor y método."},
 
- pt:{back:"Biblioteca",title:"Teste RIASEC",tb_sub:"Perfil de interesses profissionais",tag:"Avaliação · Projeto e Aspirações",
+ pt:{back:"Início",title:"Teste RIASEC",tb_sub:"Perfil de interesses profissionais",tag:"Avaliação · Projeto e Aspirações",
   intro_t:"Que ambientes o atraem?",
   intro_s:"36 afirmações, 3 respostas possíveis: «Sim», «Não sei», «Não». Não há resposta certa: responda segundo o que realmente sente, e não segundo o que ficaria bem num CV. Duração: 10 a 15 minutos.",
   begin:"▶ Começar o questionário",later:"Mais tarde",
@@ -285,7 +285,7 @@ const I18N = {
   d_E:"Gosta de convencer, dirigir, enfrentar desafios e assumir responsabilidades.",
   d_C:"Gosta de organizar, classificar, verificar e seguir procedimentos com rigor e método."},
 
- tr:{back:"Kütüphane",title:"RIASEC testi",tb_sub:"Mesleki ilgi profili",tag:"Değerlendirme · Proje ve Hedefler",
+ tr:{back:"Ana sayfa",title:"RIASEC testi",tb_sub:"Mesleki ilgi profili",tag:"Değerlendirme · Proje ve Hedefler",
   intro_t:"Hangi ortamlar sizi çekiyor?",
   intro_s:"36 ifade, 3 olası yanıt: “Evet”, “Emin değilim”, “Hayır”. Doğru bir yanıt yoktur: CV'de iyi görünecek olana göre değil, gerçekten hissettiğinize göre yanıtlayın. Süre: 10 ila 15 dakika.",
   begin:"▶ Ankete başla",later:"Daha sonra",
@@ -306,7 +306,7 @@ const I18N = {
   d_E:"İkna etmeyi, yönetmeyi, zorluklara meydan okumayı ve sorumluluk almayı seversiniz.",
   d_C:"Düzenlemeyi, sınıflandırmayı, kontrol etmeyi ve prosedürleri titizlik ve yöntemle izlemeyi seversiniz."},
 
- ar:{back:"المكتبة",title:"اختبار RIASEC",tb_sub:"ملف الاهتمامات المهنية",tag:"تقييم · المشروع والتطلعات",
+ ar:{back:"الرئيسية",title:"اختبار RIASEC",tb_sub:"ملف الاهتمامات المهنية",tag:"تقييم · المشروع والتطلعات",
   intro_t:"ما البيئات التي تجذبك؟",
   intro_s:"36 عبارة، و3 إجابات ممكنة: «نعم»، «لست متأكدًا»، «لا». لا توجد إجابة صحيحة واحدة: أجب بحسب ما تشعر به فعلًا، لا بحسب ما يبدو حسنًا في السيرة الذاتية. المدة: من 10 إلى 15 دقيقة.",
   begin:"▶ ابدأ الاستبيان",later:"لاحقًا",
@@ -327,7 +327,7 @@ const I18N = {
   d_E:"تحب الإقناع والقيادة ومواجهة التحديات وتحمل المسؤوليات.",
   d_C:"تحب التنظيم والتصنيف والتحقق واتباع الإجراءات بدقة ومنهجية."},
 
- zh:{back:"测评库",title:"RIASEC 测评",tb_sub:"职业兴趣画像",tag:"测评 · 职业规划与志向",
+ zh:{back:"首页",title:"RIASEC 测评",tb_sub:"职业兴趣画像",tag:"测评 · 职业规划与志向",
   intro_t:"哪些环境吸引您？",
   intro_s:"共 36 条陈述，每题可选：“是”“不确定”“否”。没有标准答案：请依据您真实的感受作答，而不是依据简历上“看起来好”的回答。时长：10 至 15 分钟。",
   begin:"▶ 开始问卷",later:"稍后再说",

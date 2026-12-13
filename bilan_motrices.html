@@ -26,9 +26,9 @@
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
   .topbar{display:flex;align-items:center;gap:14px;padding:13px 24px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:30;flex-wrap:wrap}
-  .back{display:flex;align-items:center;gap:7px;color:var(--text-dim);font-size:13px;font-weight:550;padding:7px 11px;border-radius:8px;text-decoration:none}
+  .back{display:flex;align-items:center;gap:9px;padding:9px 14px !important;color:var(--text-dim);font-size:15px;font-weight:550;padding:7px 11px;border-radius:8px;text-decoration:none}
   .back:hover{background:var(--surface-2);color:var(--text)}
-  .arr{display:inline-block}
+  .arr{display:inline-block;font-size:24px;line-height:1;font-weight:700}
   html[dir="rtl"] .arr{transform:scaleX(-1)}
   .tb-title{font-size:14px;font-weight:620;letter-spacing:-.2px}
   .tb-sub{font-size:11.5px;color:var(--text-mute)}
@@ -189,7 +189,7 @@
 <body>
 
 <div class="topbar">
-  <a class="back" href="index.html"><span class="arr">←</span> <span data-i18n="back">Bibliothèque</span></a>
+  <a class="back" href="index.html"><span class="arr">←</span> <span data-i18n="back">Accueil</span></a>
   <div>
     <div class="tb-title" data-i18n="title">Coordination souris &amp; précision</div>
     <div class="tb-sub" id="tbSub">Phase 1 sur 5</div>
@@ -380,7 +380,7 @@
 /* ===================== TRADUCTIONS ===================== */
 const I18N = {
  fr:{
-  back:"Bibliothèque", title:"Coordination souris & précision",
+  back:"Accueil", title:"Coordination souris & précision",
   badge:"Bilan · Savoir-faire Opérationnel",
   intro_title:"Mesurons votre aisance avec la souris",
   intro_sub:"Quatre petits ateliers, sans chronomètre stressant. Il n'y a pas de piège : nous observons seulement votre façon de viser, glisser et naviguer. Vos réponses restent sur votre appareil.",
@@ -392,12 +392,12 @@ const I18N = {
   p2_sub:"Commencez par 1, puis 2, puis 3… jusqu'à 9. Visez la case sans cliquer à côté.",
   p3_tag:"Double-clic : corriger un mot", p3_title:"Double-cliquez sur les mots à corriger",
   p3_sub:"Trois mots sont mal orthographiés. Double-cliquez sur un mot pour le sélectionner, puis choisissez la bonne orthographe.",
-  p4_tag:"Navigation", p4_title:"Enregistrez le document en PDF",
-  p4_sub:"Trouvez la commande qui permet d'enregistrer ce document sous forme de fichier PDF. Il y a plusieurs étapes.",
+  p4_tag:"Navigation", p4_title:"Enregistrez ce document pour pouvoir l'envoyer à un recruteur",
+  p4_sub:"Trouvez la commande qui permet de l'enregistrer. Il y a plusieurs étapes.",
   next:"Continuer →", progress:"Progression", errors:"Clics à côté", opened:"Dossiers ouverts",
   m_file:"Fichier", m_edit:"Édition", m_view:"Affichage", m_export:"Exporter", m_tools:"Outils", m_help:"Aide",
   r_tag:"Votre résultat", r_score_lbl:"indice de dextérité numérique",
-  r_back:"↩ Retour à la bibliothèque", r_restart:"Refaire le bilan", r_print:"Imprimer / PDF",
+  r_back:"↩ Retour à l'accueil", r_restart:"Refaire le bilan", r_print:"Imprimer / PDF",
   z_doc:"Documents", z_img:"Images", z_dir:"Dossiers",
   t_pdf:"PDF", t_world:"Texte", t_xls:"Tableur", t_jpg:"Photo", t_png:"Schéma", t_zip:"Archive",
   dc_documents:"documents", dc_photos:"photos", dc_music:"musique", dc_invoices:"factures",
@@ -410,10 +410,10 @@ const I18N = {
   adv2:"<b>Maîtrise fonctionnelle.</b> Les gestes essentiels sont acquis ; quelques hésitations sur le double-clic ou les menus. Une courte mise à niveau (2 à 4 heures) suffit pour être pleinement à l'aise sur un poste informatisé.",
   adv1:"<b>Besoin d'accompagnement.</b> Les gestes de base demandent encore de l'attention. Un atelier d'initiation à la souris et aux menus est recommandé avant un poste nécessitant l'outil informatique. Ce n'est ni un échec ni une limite : c'est un point de départ.",
   toast_ok:"Bien joué !", toast_err:"Presque — réessayez.",
-  all_done:"Toutes les phases sont terminées.",p2_start:"▶ Commencer",p2_timeout:"Temps dépassé ! Refaites l'atelier.",p2_ok:"Bravo, dans les 5 secondes !",m_insert:"Insertion",n_step1:"1. Ouvrez le menu qui contient les commandes d'enregistrement.",n_step2:"2. Choisissez la commande « Enregistrer sous… ».",n_step3:"3. Choisissez le format PDF.",n_done:"Document enregistré en PDF ✓",n_new:"Nouveau",n_open:"Ouvrir…",n_saveas:"Enregistrer sous…",n_print:"Imprimer…",n_copy:"Copier",n_paste:"Coller",f_word:"Word (.docx)",f_txt:"Texte brut (.txt)",f_pdf:"PDF (.pdf)",f_png:"Image PNG (.png)",f_ppt:"Diaporama (.pptx)",f_check:"Vérifier",f_task:"Saisissez :",f_mail:"Adresse e-mail",f_phone:"Téléphone",f_name:"Nom complet",p2_ready:"Préparez-vous…",p2_go:"Partez !",p2_live:"Temps",dc_ask:"Quelle est la bonne orthographe ?",dc_count:"Mots corrigés",s_tag:"Remplir un formulaire",s_title:"Remplissez le formulaire",s_sub:"Dans chaque case, tapez exactement le texte indiqué en gras, puis cliquez sur « Vérifier ». Les cases correctes deviennent vertes.",s_hint:"Astuce : la touche Tab permet de passer directement d'une case à la suivante.",s_err:"Erreurs",p2_note:"Vous avez 5 secondes pour cliquer les chiffres de 1 à 9, dans l'ordre. Plus c'est rapide, mieux c'est.",p2_retry:"↺ Refaire l'atelier (nouveaux chiffres)",p2_last:"Dernier essai",p2_best:"Meilleur temps",met_best:"Meilleur temps de visée",r_synth:"Voir ma synthèse"
+  all_done:"Toutes les phases sont terminées.",p2_start:"▶ Commencer le décompte",p2_timeout:"Temps dépassé ! Refaites l'atelier.",p2_ok:"Bravo, dans les 5 secondes !",m_insert:"Insertion",n_step1:"1. Ouvrez le menu qui contient les commandes d'enregistrement.",n_step2:"2. Choisissez la commande « Enregistrer sous… ».",n_step3:"3. Choisissez le bon format.",n_done:"Document enregistré en PDF ✓",n_new:"Nouveau",n_open:"Ouvrir…",n_saveas:"Enregistrer sous…",n_print:"Imprimer…",n_copy:"Copier",n_paste:"Coller",f_word:"Word (.docx)",f_txt:"Texte brut (.txt)",f_pdf:"PDF (.pdf)",f_png:"Image PNG (.png)",f_ppt:"Diaporama (.pptx)",f_check:"Vérifier",f_task:"Saisissez :",f_mail:"Adresse e-mail",f_phone:"Téléphone",f_name:"Nom complet",p2_ready:"Préparez-vous…",p2_go:"Partez !",p2_live:"Temps",dc_ask:"Quelle est la bonne orthographe ?",dc_count:"Mots corrigés",s_tag:"Remplir un formulaire",s_title:"Remplissez le formulaire",s_sub:"Dans chaque case, tapez exactement le texte indiqué en gras, puis cliquez sur « Vérifier ». Les cases correctes deviennent vertes.",s_hint:"Astuce : la touche Tab permet de passer directement d'une case à la suivante.",s_err:"Erreurs",p2_note:"Vous avez 5 secondes pour cliquer les chiffres de 1 à 9, dans l'ordre. Plus c'est rapide, mieux c'est.",p2_retry:"↺ Refaire l'atelier (nouveaux chiffres)",p2_last:"Dernier essai",p2_best:"Meilleur temps",met_best:"Meilleur temps de visée",r_synth:"Voir ma synthèse"
  },
  en:{
-  back:"Library", title:"Mouse coordination & precision",
+  back:"Home", title:"Mouse coordination & precision",
   badge:"Assessment · Practical Skills",
   intro_title:"Let's measure your comfort with a mouse",
   intro_sub:"Four short workshops, no stressful timer. There are no traps: we simply observe how you aim, drag and navigate. Your answers stay on your device.",
@@ -425,12 +425,12 @@ const I18N = {
   p2_sub:"Start with 1, then 2, then 3… up to 9. Hit the box without clicking beside it.",
   p3_tag:"Double-click: correct a word", p3_title:"Double-click the words to correct",
   p3_sub:"Three words are misspelled. Double-click a word to select it, then choose the correct spelling.",
-  p4_tag:"Navigation", p4_title:"Save the document as a PDF",
-  p4_sub:"Find the command that saves this document as a PDF file. There are several steps.",
+  p4_tag:"Navigation", p4_title:"Save this document so you can send it to a recruiter",
+  p4_sub:"Find the command that saves it. There are several steps.",
   next:"Continue →", progress:"Progress", errors:"Mis-clicks", opened:"Folders opened",
   m_file:"File", m_edit:"Edit", m_view:"View", m_export:"Export", m_tools:"Tools", m_help:"Help",
   r_tag:"Your result", r_score_lbl:"digital dexterity index",
-  r_back:"↩ Back to library", r_restart:"Retake assessment", r_print:"Print / PDF",
+  r_back:"↩ Back to home", r_restart:"Retake assessment", r_print:"Print / PDF",
   z_doc:"Documents", z_img:"Images", z_dir:"Folders",
   t_pdf:"PDF", t_world:"Text", t_xls:"Spreadsheet", t_jpg:"Photo", t_png:"Diagram", t_zip:"Archive",
   dc_documents:"documents", dc_photos:"photos", dc_music:"music", dc_invoices:"invoices",
@@ -443,10 +443,10 @@ const I18N = {
   adv2:"<b>Functional command.</b> Essential gestures are acquired; a few hesitations with double-click or menus. A short refresher (2–4 hours) is enough to feel fully comfortable in a computerised role.",
   adv1:"<b>Support recommended.</b> Basic gestures still require attention. An introductory workshop on mouse and menus is recommended before a role requiring computer tools. This is not a failure: it is a starting point.",
   toast_ok:"Well done!", toast_err:"Almost — try again.",
-  all_done:"All phases completed.",p2_start:"▶ Start",p2_timeout:"Time's up! Try again.",p2_ok:"Well done, within 5 seconds!",m_insert:"Insert",n_step1:"1. Open the menu that contains the save commands.",n_step2:"2. Choose the “Save as…” command.",n_step3:"3. Choose the PDF format.",n_done:"Document saved as PDF ✓",n_new:"New",n_open:"Open…",n_saveas:"Save as…",n_print:"Print…",n_copy:"Copy",n_paste:"Paste",f_word:"Word (.docx)",f_txt:"Plain text (.txt)",f_pdf:"PDF (.pdf)",f_png:"PNG image (.png)",f_ppt:"Slideshow (.pptx)",f_check:"Check",f_task:"Type:",f_mail:"Email address",f_phone:"Phone",f_name:"Full name",p2_ready:"Get ready…",p2_go:"Go!",p2_live:"Time",dc_ask:"Which spelling is correct?",dc_count:"Words corrected",s_tag:"Filling in a form",s_title:"Fill in the form",s_sub:"In each box, type exactly the text shown in bold, then click “Check”. Correct boxes turn green.",s_hint:"Tip: the Tab key moves you directly from one box to the next.",s_err:"Errors",p2_note:"You have 5 seconds to click the numbers 1 to 9, in order. The faster, the better.",p2_retry:"↺ Try again (new numbers)",p2_last:"Last try",p2_best:"Best time",met_best:"Best aiming time",r_synth:"View my summary"
+  all_done:"All phases completed.",p2_start:"▶ Start the countdown",p2_timeout:"Time's up! Try again.",p2_ok:"Well done, within 5 seconds!",m_insert:"Insert",n_step1:"1. Open the menu that contains the save commands.",n_step2:"2. Choose the “Save as…” command.",n_step3:"3. Choose the right format.",n_done:"Document saved as PDF ✓",n_new:"New",n_open:"Open…",n_saveas:"Save as…",n_print:"Print…",n_copy:"Copy",n_paste:"Paste",f_word:"Word (.docx)",f_txt:"Plain text (.txt)",f_pdf:"PDF (.pdf)",f_png:"PNG image (.png)",f_ppt:"Slideshow (.pptx)",f_check:"Check",f_task:"Type:",f_mail:"Email address",f_phone:"Phone",f_name:"Full name",p2_ready:"Get ready…",p2_go:"Go!",p2_live:"Time",dc_ask:"Which spelling is correct?",dc_count:"Words corrected",s_tag:"Filling in a form",s_title:"Fill in the form",s_sub:"In each box, type exactly the text shown in bold, then click “Check”. Correct boxes turn green.",s_hint:"Tip: the Tab key moves you directly from one box to the next.",s_err:"Errors",p2_note:"You have 5 seconds to click the numbers 1 to 9, in order. The faster, the better.",p2_retry:"↺ Try again (new numbers)",p2_last:"Last try",p2_best:"Best time",met_best:"Best aiming time",r_synth:"View my summary"
  },
  es:{
-  back:"Biblioteca", title:"Coordinación del ratón y precisión",
+  back:"Inicio", title:"Coordinación del ratón y precisión",
   badge:"Evaluación · Habilidades Prácticas",
   intro_title:"Midamos su soltura con el ratón",
   intro_sub:"Cuatro talleres breves, sin cronómetro estresante. No hay trampas: solo observamos cómo apunta, arrastra y navega. Sus respuestas quedan en su dispositivo.",
@@ -458,12 +458,12 @@ const I18N = {
   p2_sub:"Empiece por 1, luego 2, luego 3… hasta 9. Acierte sin hacer clic al lado.",
   p3_tag:"Doble clic: corregir una palabra", p3_title:"Haga doble clic en las palabras a corregir",
   p3_sub:"Hay tres palabras mal escritas. Haga doble clic en una palabra para seleccionarla y elija la ortografía correcta.",
-  p4_tag:"Navegación", p4_title:"Guarde el documento en PDF",
-  p4_sub:"Encuentre el comando que guarda este documento como archivo PDF. Hay varios pasos.",
+  p4_tag:"Navegación", p4_title:"Guarde este documento para poder enviárselo a un reclutador",
+  p4_sub:"Encuentre el comando que lo guarda. Hay varios pasos.",
   next:"Continuar →", progress:"Progreso", errors:"Clics fallidos", opened:"Carpetas abiertas",
   m_file:"Archivo", m_edit:"Edición", m_view:"Ver", m_export:"Exportar", m_tools:"Herramientas", m_help:"Ayuda",
   r_tag:"Su resultado", r_score_lbl:"índice de destreza digital",
-  r_back:"↩ Volver a la biblioteca", r_restart:"Repetir la evaluación", r_print:"Imprimir / PDF",
+  r_back:"↩ Volver al inicio", r_restart:"Repetir la evaluación", r_print:"Imprimir / PDF",
   z_doc:"Documentos", z_img:"Imágenes", z_dir:"Carpetas",
   t_pdf:"PDF", t_world:"Texto", t_xls:"Hoja de cálculo", t_jpg:"Foto", t_png:"Esquema", t_zip:"Archivo comprimido",
   dc_documents:"documentos", dc_photos:"fotos", dc_music:"música", dc_invoices:"facturas",
@@ -476,10 +476,10 @@ const I18N = {
   adv2:"<b>Dominio funcional.</b> Los gestos esenciales están adquiridos; algunas dudas con el doble clic o los menús. Un breve refuerzo (2–4 horas) basta para estar cómodo.",
   adv1:"<b>Se recomienda apoyo.</b> Los gestos básicos aún requieren atención. Se recomienda un taller de iniciación antes de un puesto informatizado. No es un fracaso: es un punto de partida.",
   toast_ok:"¡Bien hecho!", toast_err:"Casi — inténtelo de nuevo.",
-  all_done:"Todas las fases completadas.",p2_start:"▶ Comenzar",p2_timeout:"¡Tiempo agotado! Repita el ejercicio.",p2_ok:"¡Bien, dentro de los 5 segundos!",m_insert:"Insertar",n_step1:"1. Abra el menú que contiene los comandos de guardado.",n_step2:"2. Elija el comando «Guardar como…».",n_step3:"3. Elija el formato PDF.",n_done:"Documento guardado en PDF ✓",n_new:"Nuevo",n_open:"Abrir…",n_saveas:"Guardar como…",n_print:"Imprimir…",n_copy:"Copiar",n_paste:"Pegar",f_word:"Word (.docx)",f_txt:"Texto sin formato (.txt)",f_pdf:"PDF (.pdf)",f_png:"Imagen PNG (.png)",f_ppt:"Presentación (.pptx)",f_check:"Comprobar",f_task:"Escriba:",f_mail:"Correo electrónico",f_phone:"Teléfono",f_name:"Nombre completo",p2_ready:"Prepárese…",p2_go:"¡Ya!",p2_live:"Tiempo",dc_ask:"¿Cuál es la ortografía correcta?",dc_count:"Palabras corregidas",s_tag:"Rellenar un formulario",s_title:"Rellene el formulario",s_sub:"En cada casilla, escriba exactamente el texto indicado en negrita y haga clic en «Comprobar». Las casillas correctas se vuelven verdes.",s_hint:"Consejo: la tecla Tab le permite pasar directamente de una casilla a la siguiente.",s_err:"Errores",p2_note:"Tiene 5 segundos para hacer clic en los números del 1 al 9, en orden. Cuanto más rápido, mejor.",p2_retry:"↺ Repetir (nuevos números)",p2_last:"Último intento",p2_best:"Mejor tiempo",met_best:"Mejor tiempo de puntería",r_synth:"Ver mi síntesis"
+  all_done:"Todas las fases completadas.",p2_start:"▶ Iniciar la cuenta atrás",p2_timeout:"¡Tiempo agotado! Repita el ejercicio.",p2_ok:"¡Bien, dentro de los 5 segundos!",m_insert:"Insertar",n_step1:"1. Abra el menú que contiene los comandos de guardado.",n_step2:"2. Elija el comando «Guardar como…».",n_step3:"3. Elija el formato adecuado.",n_done:"Documento guardado en PDF ✓",n_new:"Nuevo",n_open:"Abrir…",n_saveas:"Guardar como…",n_print:"Imprimir…",n_copy:"Copiar",n_paste:"Pegar",f_word:"Word (.docx)",f_txt:"Texto sin formato (.txt)",f_pdf:"PDF (.pdf)",f_png:"Imagen PNG (.png)",f_ppt:"Presentación (.pptx)",f_check:"Comprobar",f_task:"Escriba:",f_mail:"Correo electrónico",f_phone:"Teléfono",f_name:"Nombre completo",p2_ready:"Prepárese…",p2_go:"¡Ya!",p2_live:"Tiempo",dc_ask:"¿Cuál es la ortografía correcta?",dc_count:"Palabras corregidas",s_tag:"Rellenar un formulario",s_title:"Rellene el formulario",s_sub:"En cada casilla, escriba exactamente el texto indicado en negrita y haga clic en «Comprobar». Las casillas correctas se vuelven verdes.",s_hint:"Consejo: la tecla Tab le permite pasar directamente de una casilla a la siguiente.",s_err:"Errores",p2_note:"Tiene 5 segundos para hacer clic en los números del 1 al 9, en orden. Cuanto más rápido, mejor.",p2_retry:"↺ Repetir (nuevos números)",p2_last:"Último intento",p2_best:"Mejor tiempo",met_best:"Mejor tiempo de puntería",r_synth:"Ver mi síntesis"
  },
  pt:{
-  back:"Biblioteca", title:"Coordenação do rato e precisão",
+  back:"Início", title:"Coordenação do rato e precisão",
   badge:"Avaliação · Competências Práticas",
   intro_title:"Vamos medir o seu à-vontade com o rato",
   intro_sub:"Quatro pequenas oficinas, sem cronómetro stressante. Não há armadilhas: observamos apenas a sua forma de apontar, arrastar e navegar. As suas respostas ficam no seu dispositivo.",
@@ -491,12 +491,12 @@ const I18N = {
   p2_sub:"Comece por 1, depois 2, depois 3… até 9. Acerte na caixa sem clicar ao lado.",
   p3_tag:"Duplo clique: corrigir uma palavra", p3_title:"Faça duplo clique nas palavras a corrigir",
   p3_sub:"Há três palavras mal escritas. Faça duplo clique numa palavra para a selecionar e escolha a grafia correta.",
-  p4_tag:"Navegação", p4_title:"Guarde o documento em PDF",
-  p4_sub:"Encontre o comando que guarda este documento como ficheiro PDF. Há vários passos.",
+  p4_tag:"Navegação", p4_title:"Guarde este documento para o poder enviar a um recrutador",
+  p4_sub:"Encontre o comando que o guarda. Há vários passos.",
   next:"Continuar →", progress:"Progresso", errors:"Cliques ao lado", opened:"Pastas abertas",
   m_file:"Ficheiro", m_edit:"Editar", m_view:"Ver", m_export:"Exportar", m_tools:"Ferramentas", m_help:"Ajuda",
   r_tag:"O seu resultado", r_score_lbl:"índice de destreza digital",
-  r_back:"↩ Voltar à biblioteca", r_restart:"Refazer a avaliação", r_print:"Imprimir / PDF",
+  r_back:"↩ Voltar ao início", r_restart:"Refazer a avaliação", r_print:"Imprimir / PDF",
   z_doc:"Documentos", z_img:"Imagens", z_dir:"Pastas",
   t_pdf:"PDF", t_world:"Texto", t_xls:"Folha de cálculo", t_jpg:"Foto", t_png:"Esquema", t_zip:"Arquivo",
   dc_documents:"documentos", dc_photos:"fotos", dc_music:"música", dc_invoices:"faturas",
@@ -509,10 +509,10 @@ const I18N = {
   adv2:"<b>Domínio funcional.</b> Os gestos essenciais estão adquiridos; algumas hesitações no duplo clique ou nos menus. Uma breve atualização (2 a 4 horas) basta para se sentir totalmente à vontade num posto informatizado.",
   adv1:"<b>Precisa de acompanhamento.</b> Os gestos básicos ainda pedem atenção. Recomenda-se uma oficina de iniciação ao rato e aos menus antes de um posto que exija o computador. Não é um fracasso nem um limite: é um ponto de partida.",
   toast_ok:"Muito bem!", toast_err:"Quase — tente outra vez.",
-  all_done:"Todas as fases concluídas.",p2_start:"▶ Começar",p2_timeout:"Tempo esgotado! Tente de novo.",p2_ok:"Muito bem, dentro dos 5 segundos!",m_insert:"Inserir",n_step1:"1. Abra o menu que contém os comandos de guardar.",n_step2:"2. Escolha o comando «Guardar como…».",n_step3:"3. Escolha o formato PDF.",n_done:"Documento guardado em PDF ✓",n_new:"Novo",n_open:"Abrir…",n_saveas:"Guardar como…",n_print:"Imprimir…",n_copy:"Copiar",n_paste:"Colar",f_word:"Word (.docx)",f_txt:"Texto simples (.txt)",f_pdf:"PDF (.pdf)",f_png:"Imagem PNG (.png)",f_ppt:"Apresentação (.pptx)",f_check:"Verificar",f_task:"Escreva:",f_mail:"Endereço de e-mail",f_phone:"Telefone",f_name:"Nome completo",p2_ready:"Prepare-se…",p2_go:"Já!",p2_live:"Tempo",dc_ask:"Qual é a grafia correta?",dc_count:"Palavras corrigidas",s_tag:"Preencher um formulário",s_title:"Preencha o formulário",s_sub:"Em cada campo, escreva exatamente o texto indicado em negrito e clique em «Verificar». Os campos corretos ficam verdes.",s_hint:"Dica: a tecla Tab permite passar diretamente de um campo para o seguinte.",s_err:"Erros",p2_note:"Tem 5 segundos para clicar nos números de 1 a 9, por ordem. Quanto mais depressa, melhor.",p2_retry:"↺ Tentar de novo (novos números)",p2_last:"Última tentativa",p2_best:"Melhor tempo",met_best:"Melhor tempo de pontaria",r_synth:"Ver a minha síntese"
+  all_done:"Todas as fases concluídas.",p2_start:"▶ Iniciar a contagem",p2_timeout:"Tempo esgotado! Tente de novo.",p2_ok:"Muito bem, dentro dos 5 segundos!",m_insert:"Inserir",n_step1:"1. Abra o menu que contém os comandos de guardar.",n_step2:"2. Escolha o comando «Guardar como…».",n_step3:"3. Escolha o formato adequado.",n_done:"Documento guardado em PDF ✓",n_new:"Novo",n_open:"Abrir…",n_saveas:"Guardar como…",n_print:"Imprimir…",n_copy:"Copiar",n_paste:"Colar",f_word:"Word (.docx)",f_txt:"Texto simples (.txt)",f_pdf:"PDF (.pdf)",f_png:"Imagem PNG (.png)",f_ppt:"Apresentação (.pptx)",f_check:"Verificar",f_task:"Escreva:",f_mail:"Endereço de e-mail",f_phone:"Telefone",f_name:"Nome completo",p2_ready:"Prepare-se…",p2_go:"Já!",p2_live:"Tempo",dc_ask:"Qual é a grafia correta?",dc_count:"Palavras corrigidas",s_tag:"Preencher um formulário",s_title:"Preencha o formulário",s_sub:"Em cada campo, escreva exatamente o texto indicado em negrito e clique em «Verificar». Os campos corretos ficam verdes.",s_hint:"Dica: a tecla Tab permite passar diretamente de um campo para o seguinte.",s_err:"Erros",p2_note:"Tem 5 segundos para clicar nos números de 1 a 9, por ordem. Quanto mais depressa, melhor.",p2_retry:"↺ Tentar de novo (novos números)",p2_last:"Última tentativa",p2_best:"Melhor tempo",met_best:"Melhor tempo de pontaria",r_synth:"Ver a minha síntese"
  },
  tr:{
-  back:"Kütüphane", title:"Fare koordinasyonu ve hassasiyet",
+  back:"Ana sayfa", title:"Fare koordinasyonu ve hassasiyet",
   badge:"Değerlendirme · Pratik Beceriler",
   intro_title:"Fareyle rahatlığınızı ölçelim",
   intro_sub:"Dört kısa atölye, stresli bir süre sayacı yok. Tuzak yok: yalnızca nasıl hedef aldığınızı, sürüklediğinizi ve gezindiğinizi gözlemliyoruz. Yanıtlarınız cihazınızda kalır.",
@@ -524,12 +524,12 @@ const I18N = {
   p2_sub:"1'den başlayın, sonra 2, sonra 3… 9'a kadar. Kutuyu yanına tıklamadan vurun.",
   p3_tag:"Çift tıklama: bir kelimeyi düzeltme", p3_title:"Düzeltilecek kelimelere çift tıklayın",
   p3_sub:"Üç kelime yanlış yazılmış. Bir kelimeye çift tıklayıp seçin, sonra doğru yazımı seçin.",
-  p4_tag:"Gezinme", p4_title:"Belgeyi PDF olarak kaydedin",
-  p4_sub:"Bu belgeyi PDF dosyası olarak kaydeden komutu bulun. Birkaç adım var.",
+  p4_tag:"Gezinme", p4_title:"Bu belgeyi bir işe alım uzmanına gönderebilmek için kaydedin",
+  p4_sub:"Kaydeden komutu bulun. Birkaç adım var.",
   next:"Devam →", progress:"İlerleme", errors:"Yanlış tıklamalar", opened:"Açılan klasörler",
   m_file:"Dosya", m_edit:"Düzenle", m_view:"Görünüm", m_export:"Dışa aktar", m_tools:"Araçlar", m_help:"Yardım",
   r_tag:"Sonucunuz", r_score_lbl:"dijital beceri endeksi",
-  r_back:"↩ Kütüphaneye dön", r_restart:"Değerlendirmeyi yenile", r_print:"Yazdır / PDF",
+  r_back:"↩ Ana sayfaya dön", r_restart:"Değerlendirmeyi yenile", r_print:"Yazdır / PDF",
   z_doc:"Belgeler", z_img:"Görseller", z_dir:"Klasörler",
   t_pdf:"PDF", t_world:"Metin", t_xls:"Tablo", t_jpg:"Fotoğraf", t_png:"Şema", t_zip:"Arşiv",
   dc_documents:"belgeler", dc_photos:"fotoğraflar", dc_music:"müzik", dc_invoices:"faturalar",
@@ -542,10 +542,10 @@ const I18N = {
   adv2:"<b>İşlevsel hâkimiyet.</b> Temel hareketler kazanılmış; çift tıklama ve menülerde birkaç tereddüt var. Kısa bir tazeleme (2 ila 4 saat) bilgisayarlı bir işte tamamen rahat olmanız için yeterlidir.",
   adv1:"<b>Destek önerilir.</b> Temel hareketler hâlâ dikkat gerektiriyor. Bilgisayar aracı gerektiren bir işten önce fare ve menülerle ilgili bir tanıtım atölyesi önerilir. Bu bir başarısızlık değil: bir başlangıç noktasıdır.",
   toast_ok:"Aferin!", toast_err:"Neredeyse — tekrar deneyin.",
-  all_done:"Tüm aşamalar tamamlandı.",p2_start:"▶ Başla",p2_timeout:"Süre doldu! Tekrar deneyin.",p2_ok:"Harika, 5 saniye içinde!",m_insert:"Ekle",n_step1:"1. Kaydetme komutlarını içeren menüyü açın.",n_step2:"2. «Farklı kaydet…» komutunu seçin.",n_step3:"3. PDF biçimini seçin.",n_done:"Belge PDF olarak kaydedildi ✓",n_new:"Yeni",n_open:"Aç…",n_saveas:"Farklı kaydet…",n_print:"Yazdır…",n_copy:"Kopyala",n_paste:"Yapıştır",f_word:"Word (.docx)",f_txt:"Düz metin (.txt)",f_pdf:"PDF (.pdf)",f_png:"PNG görsel (.png)",f_ppt:"Sunum (.pptx)",f_check:"Kontrol et",f_task:"Yazın:",f_mail:"E-posta adresi",f_phone:"Telefon",f_name:"Ad soyad",p2_ready:"Hazır olun…",p2_go:"Başla!",p2_live:"Süre",dc_ask:"Doğru yazım hangisi?",dc_count:"Düzeltilen kelimeler",s_tag:"Form doldurmak",s_title:"Formu doldurun",s_sub:"Her kutuya kalın yazılan metni tam olarak yazın, sonra «Kontrol et» düğmesine tıklayın. Doğru kutular yeşile döner.",s_hint:"İpucu: Tab tuşu, bir kutudan doğrudan sonrakine geçmenizi sağlar.",s_err:"Hatalar",p2_note:"1'den 9'a kadar olan sayılara sırayla tıklamak için 5 saniyeniz var. Ne kadar hızlıysanız o kadar iyi.",p2_retry:"↺ Yeniden dene (yeni sayılar)",p2_last:"Son deneme",p2_best:"En iyi süre",met_best:"En iyi nişan süresi",r_synth:"Özetimi gör"
+  all_done:"Tüm aşamalar tamamlandı.",p2_start:"▶ Geri sayımı başlat",p2_timeout:"Süre doldu! Tekrar deneyin.",p2_ok:"Harika, 5 saniye içinde!",m_insert:"Ekle",n_step1:"1. Kaydetme komutlarını içeren menüyü açın.",n_step2:"2. «Farklı kaydet…» komutunu seçin.",n_step3:"3. Doğru biçimi seçin.",n_done:"Belge PDF olarak kaydedildi ✓",n_new:"Yeni",n_open:"Aç…",n_saveas:"Farklı kaydet…",n_print:"Yazdır…",n_copy:"Kopyala",n_paste:"Yapıştır",f_word:"Word (.docx)",f_txt:"Düz metin (.txt)",f_pdf:"PDF (.pdf)",f_png:"PNG görsel (.png)",f_ppt:"Sunum (.pptx)",f_check:"Kontrol et",f_task:"Yazın:",f_mail:"E-posta adresi",f_phone:"Telefon",f_name:"Ad soyad",p2_ready:"Hazır olun…",p2_go:"Başla!",p2_live:"Süre",dc_ask:"Doğru yazım hangisi?",dc_count:"Düzeltilen kelimeler",s_tag:"Form doldurmak",s_title:"Formu doldurun",s_sub:"Her kutuya kalın yazılan metni tam olarak yazın, sonra «Kontrol et» düğmesine tıklayın. Doğru kutular yeşile döner.",s_hint:"İpucu: Tab tuşu, bir kutudan doğrudan sonrakine geçmenizi sağlar.",s_err:"Hatalar",p2_note:"1'den 9'a kadar olan sayılara sırayla tıklamak için 5 saniyeniz var. Ne kadar hızlıysanız o kadar iyi.",p2_retry:"↺ Yeniden dene (yeni sayılar)",p2_last:"Son deneme",p2_best:"En iyi süre",met_best:"En iyi nişan süresi",r_synth:"Özetimi gör"
  },
  ar:{
-  back:"المكتبة", title:"تنسيق الفأرة والدقة",
+  back:"الرئيسية", title:"تنسيق الفأرة والدقة",
   badge:"تقييم · المهارات العملية",
   intro_title:"لنقس مدى راحتك مع الفأرة",
   intro_sub:"أربع ورش قصيرة بلا مؤقت مُقلق. لا توجد أفخاخ: نلاحظ فقط طريقة توجيهك للفأرة وسحبك للعناصر وتصفحك. تبقى إجاباتك على جهازك.",
@@ -557,12 +557,12 @@ const I18N = {
   p2_sub:"ابدأ بالرقم 1 ثم 2 ثم 3… حتى 9. أصِب المربع دون النقر بجانبه.",
   p3_tag:"النقر المزدوج: تصحيح كلمة", p3_title:"انقر نقرًا مزدوجًا على الكلمات الخاطئة لتصحيحها",
   p3_sub:"هناك ثلاث كلمات مكتوبة بشكل خاطئ. انقر نقرًا مزدوجًا على الكلمة لتحديدها، ثم اختر الكتابة الصحيحة.",
-  p4_tag:"التصفح", p4_title:"احفظ المستند بصيغة PDF",
-  p4_sub:"اعثر على الأمر الذي يحفظ هذا المستند كملف PDF. هناك عدة خطوات.",
+  p4_tag:"التصفح", p4_title:"احفظ هذا المستند لتتمكن من إرساله إلى مسؤول التوظيف",
+  p4_sub:"اعثر على الأمر الذي يحفظه. هناك عدة خطوات.",
   next:"متابعة ←", progress:"التقدم", errors:"نقرات خاطئة", opened:"المجلدات المفتوحة",
   m_file:"ملف", m_edit:"تحرير", m_view:"عرض", m_export:"تصدير", m_tools:"أدوات", m_help:"مساعدة",
   r_tag:"نتيجتك", r_score_lbl:"مؤشر المهارة الرقمية",
-  r_back:"↩ العودة إلى المكتبة", r_restart:"إعادة التقييم", r_print:"طباعة / PDF",
+  r_back:"↩ العودة إلى الرئيسية", r_restart:"إعادة التقييم", r_print:"طباعة / PDF",
   z_doc:"مستندات", z_img:"صور", z_dir:"مجلدات",
   t_pdf:"PDF", t_world:"نص", t_xls:"جدول بيانات", t_jpg:"صورة", t_png:"مخطط", t_zip:"أرشيف",
   dc_documents:"مستندات", dc_photos:"صور", dc_music:"موسيقى", dc_invoices:"فواتير",
@@ -575,10 +575,10 @@ const I18N = {
   adv2:"<b>إتقان وظيفي.</b> الحركات الأساسية مكتسبة، مع بعض التردد في النقر المزدوج أو القوائم. تكفي دورة تنشيط قصيرة (من ساعتين إلى 4 ساعات) لتشعر براحة كاملة في وظيفة محوسبة.",
   adv1:"<b>يُنصح بالمرافقة.</b> الحركات الأساسية ما زالت تحتاج إلى انتباه. يُنصح بورشة تعريفية بالفأرة والقوائم قبل تولي وظيفة تتطلب الحاسوب. هذا ليس فشلًا ولا حدًّا، بل نقطة انطلاق.",
   toast_ok:"أحسنت!", toast_err:"كدت — حاول مرة أخرى.",
-  all_done:"اكتملت جميع المراحل.",p2_start:"▶ ابدأ",p2_timeout:"انتهى الوقت! أعد المحاولة.",p2_ok:"أحسنت، ضمن 5 ثوانٍ!",m_insert:"إدراج",n_step1:"1. افتح القائمة التي تحتوي على أوامر الحفظ.",n_step2:"2. اختر أمر «حفظ باسم…».",n_step3:"3. اختر صيغة PDF.",n_done:"تم حفظ المستند بصيغة PDF ✓",n_new:"جديد",n_open:"فتح…",n_saveas:"حفظ باسم…",n_print:"طباعة…",n_copy:"نسخ",n_paste:"لصق",f_word:"Word (.docx)",f_txt:"نص عادي (.txt)",f_pdf:"PDF (.pdf)",f_png:"صورة PNG (.png)",f_ppt:"عرض تقديمي (.pptx)",f_check:"تحقق",f_task:"اكتب:",f_mail:"البريد الإلكتروني",f_phone:"الهاتف",f_name:"الاسم الكامل",p2_ready:"استعد…",p2_go:"ابدأ!",p2_live:"الوقت",dc_ask:"ما الكتابة الصحيحة؟",dc_count:"الكلمات المصححة",s_tag:"ملء استمارة",s_title:"املأ الاستمارة",s_sub:"في كل خانة، اكتب النص المحدد بالخط العريض تمامًا ثم انقر على «تحقق». تتحول الخانات الصحيحة إلى الأخضر.",s_hint:"نصيحة: مفتاح Tab ينقلك مباشرة من خانة إلى التي تليها.",s_err:"الأخطاء",p2_note:"لديك 5 ثوانٍ للنقر على الأرقام من 1 إلى 9 بالترتيب. كلما كنت أسرع كان ذلك أفضل.",p2_retry:"↺ أعد المحاولة (أرقام جديدة)",p2_last:"آخر محاولة",p2_best:"أفضل زمن",met_best:"أفضل زمن للتصويب",r_synth:"عرض ملخصي"
+  all_done:"اكتملت جميع المراحل.",p2_start:"▶ ابدأ العد التنازلي",p2_timeout:"انتهى الوقت! أعد المحاولة.",p2_ok:"أحسنت، ضمن 5 ثوانٍ!",m_insert:"إدراج",n_step1:"1. افتح القائمة التي تحتوي على أوامر الحفظ.",n_step2:"2. اختر أمر «حفظ باسم…».",n_step3:"3. اختر الصيغة المناسبة.",n_done:"تم حفظ المستند بصيغة PDF ✓",n_new:"جديد",n_open:"فتح…",n_saveas:"حفظ باسم…",n_print:"طباعة…",n_copy:"نسخ",n_paste:"لصق",f_word:"Word (.docx)",f_txt:"نص عادي (.txt)",f_pdf:"PDF (.pdf)",f_png:"صورة PNG (.png)",f_ppt:"عرض تقديمي (.pptx)",f_check:"تحقق",f_task:"اكتب:",f_mail:"البريد الإلكتروني",f_phone:"الهاتف",f_name:"الاسم الكامل",p2_ready:"استعد…",p2_go:"ابدأ!",p2_live:"الوقت",dc_ask:"ما الكتابة الصحيحة؟",dc_count:"الكلمات المصححة",s_tag:"ملء استمارة",s_title:"املأ الاستمارة",s_sub:"في كل خانة، اكتب النص المحدد بالخط العريض تمامًا ثم انقر على «تحقق». تتحول الخانات الصحيحة إلى الأخضر.",s_hint:"نصيحة: مفتاح Tab ينقلك مباشرة من خانة إلى التي تليها.",s_err:"الأخطاء",p2_note:"لديك 5 ثوانٍ للنقر على الأرقام من 1 إلى 9 بالترتيب. كلما كنت أسرع كان ذلك أفضل.",p2_retry:"↺ أعد المحاولة (أرقام جديدة)",p2_last:"آخر محاولة",p2_best:"أفضل زمن",met_best:"أفضل زمن للتصويب",r_synth:"عرض ملخصي"
  },
  zh:{
-  back:"测评库", title:"鼠标协调与精准度",
+  back:"首页", title:"鼠标协调与精准度",
   badge:"测评 · 实操技能",
   intro_title:"让我们测一测您的鼠标操作熟练度",
   intro_sub:"四个简短练习，没有紧张的计时器。没有陷阱：我们只观察您瞄准、拖动和导航的方式。您的回答仅保存在本设备上。",
@@ -590,12 +590,12 @@ const I18N = {
   p2_sub:"从 1 开始，然后 2、3……直到 9。点中方格，不要点到旁边。",
   p3_tag:"双击：修正一个词", p3_title:"双击需要修正的词语",
   p3_sub:"有三个词拼写有误。双击一个词将其选中，然后选择正确的写法。",
-  p4_tag:"导航", p4_title:"将文档保存为 PDF",
-  p4_sub:"找到将此文档保存为 PDF 文件的命令。共有几个步骤。",
+  p4_tag:"导航", p4_title:"保存此文档，以便发送给招聘人员",
+  p4_sub:"找到保存它的命令。共有几个步骤。",
   next:"继续 →", progress:"进度", errors:"误点次数", opened:"已打开的文件夹",
   m_file:"文件", m_edit:"编辑", m_view:"视图", m_export:"导出", m_tools:"工具", m_help:"帮助",
   r_tag:"您的结果", r_score_lbl:"数字操作能力指数",
-  r_back:"↩ 返回测评库", r_restart:"重新测评", r_print:"打印 / PDF",
+  r_back:"↩ 返回首页", r_restart:"重新测评", r_print:"打印 / PDF",
   z_doc:"文档", z_img:"图片", z_dir:"文件夹",
   t_pdf:"PDF", t_world:"文本", t_xls:"表格", t_jpg:"照片", t_png:"示意图", t_zip:"压缩包",
   dc_documents:"文档", dc_photos:"照片", dc_music:"音乐", dc_invoices:"发票",
@@ -608,7 +608,7 @@ const I18N = {
   adv2:"<b>基本熟练。</b>基本动作已经掌握；在双击或菜单操作上略有迟疑。进行 2 至 4 小时的简短强化练习，就足以让您在电脑相关岗位上得心应手。",
   adv1:"<b>建议接受辅导。</b>基础动作仍需多加注意。在从事需要电脑工具的岗位之前，建议参加一次鼠标与菜单的入门工作坊。这不是失败，也不是局限，而是一个起点。",
   toast_ok:"做得好！", toast_err:"差一点——再试一次。",
-  all_done:"所有阶段已完成。",p2_start:"▶ 开始",p2_timeout:"时间到！请重新尝试。",p2_ok:"做得好，在 5 秒内完成！",m_insert:"插入",n_step1:"1. 打开包含保存命令的菜单。",n_step2:"2. 选择“另存为…”命令。",n_step3:"3. 选择 PDF 格式。",n_done:"文档已保存为 PDF ✓",n_new:"新建",n_open:"打开…",n_saveas:"另存为…",n_print:"打印…",n_copy:"复制",n_paste:"粘贴",f_word:"Word (.docx)",f_txt:"纯文本 (.txt)",f_pdf:"PDF (.pdf)",f_png:"PNG 图片 (.png)",f_ppt:"幻灯片 (.pptx)",f_check:"检查",f_task:"请输入：",f_mail:"电子邮箱",f_phone:"电话",f_name:"姓名",p2_ready:"准备…",p2_go:"开始！",p2_live:"用时",dc_ask:"哪个写法是正确的？",dc_count:"已修正的词",s_tag:"填写表格",s_title:"填写表格",s_sub:"在每个输入框中准确输入加粗显示的内容，然后点击“检查”。正确的输入框会变成绿色。",s_hint:"提示：按 Tab 键可直接跳到下一个输入框。",s_err:"错误次数",p2_note:"您有 5 秒钟按顺序点击数字 1 至 9。越快越好。",p2_retry:"↺ 重新尝试（新的数字）",p2_last:"上次用时",p2_best:"最佳用时",met_best:"最佳瞄准用时",r_synth:"查看我的综合结果"
+  all_done:"所有阶段已完成。",p2_start:"▶ 开始倒计时",p2_timeout:"时间到！请重新尝试。",p2_ok:"做得好，在 5 秒内完成！",m_insert:"插入",n_step1:"1. 打开包含保存命令的菜单。",n_step2:"2. 选择“另存为…”命令。",n_step3:"3. 选择合适的格式。",n_done:"文档已保存为 PDF ✓",n_new:"新建",n_open:"打开…",n_saveas:"另存为…",n_print:"打印…",n_copy:"复制",n_paste:"粘贴",f_word:"Word (.docx)",f_txt:"纯文本 (.txt)",f_pdf:"PDF (.pdf)",f_png:"PNG 图片 (.png)",f_ppt:"幻灯片 (.pptx)",f_check:"检查",f_task:"请输入：",f_mail:"电子邮箱",f_phone:"电话",f_name:"姓名",p2_ready:"准备…",p2_go:"开始！",p2_live:"用时",dc_ask:"哪个写法是正确的？",dc_count:"已修正的词",s_tag:"填写表格",s_title:"填写表格",s_sub:"在每个输入框中准确输入加粗显示的内容，然后点击“检查”。正确的输入框会变成绿色。",s_hint:"提示：按 Tab 键可直接跳到下一个输入框。",s_err:"错误次数",p2_note:"您有 5 秒钟按顺序点击数字 1 至 9。越快越好。",p2_retry:"↺ 重新尝试（新的数字）",p2_last:"上次用时",p2_best:"最佳用时",met_best:"最佳瞄准用时",r_synth:"查看我的综合结果"
  }
 };
 
@@ -889,15 +889,29 @@ function showCount(sec, label){
 
 function p2Go(){
   document.getElementById('p2Start').classList.add('hidden');
-  document.getElementById('targetGrid').classList.remove('locked');
-  state.p2.t0 = Date.now();
   clearInterval(state.p2.cdTimer);
+  let n = 3;
+  showInt(n);
   state.p2.cdTimer = setInterval(()=>{
-    const elapsed = Date.now() - state.p2.t0;
-    if(state.p2.next > 9){ clearInterval(state.p2.cdTimer); return; }
-    if(elapsed >= P2_LIMIT){ clearInterval(state.p2.cdTimer); p2TimeOut(); return; }
-    showCount((P2_LIMIT - elapsed)/1000, T('p2_go'));
-  }, 100);
+    n--;
+    if(n > 0){ showInt(n); return; }
+    clearInterval(state.p2.cdTimer);
+    document.getElementById('targetGrid').classList.remove('locked');
+    state.p2.t0 = Date.now();
+    showCount(5, T('p2_go'));
+    state.p2.cdTimer = setInterval(()=>{
+      const elapsed = Date.now() - state.p2.t0;
+      if(state.p2.next > 9){ clearInterval(state.p2.cdTimer); return; }
+      if(elapsed >= P2_LIMIT){ clearInterval(state.p2.cdTimer); p2TimeOut(); return; }
+      showCount((P2_LIMIT - elapsed)/1000, T('p2_go'));
+    }, 100);
+  }, 1000);
+}
+
+function showInt(n){
+  const el = document.getElementById('p2Count');
+  if(!el) return;
+  el.innerHTML = `<div class="cd-num">${n}</div><div class="cd-label">${T('p2_ready')}</div>`;
 }
 
 function p2TimeOut(){
