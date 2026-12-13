@@ -112,7 +112,7 @@
 <body>
 
 <div class="topbar">
-  <a class="back" href="dashboard.html"><span class="arr">←</span> <span data-i18n="back">Bibliothèque</span></a>
+  <a class="back" href="index.html"><span class="arr">←</span> <span data-i18n="back">Bibliothèque</span></a>
   <div>
     <div class="tb-title" data-i18n="title">Test RIASEC</div>
     <div class="tb-sub" id="tbSub" data-i18n="tb_sub">Profil d'intérêts professionnels</div>
@@ -139,7 +139,7 @@
       <p class="sub" data-i18n="intro_s">36 affirmations, 3 réponses possibles : « Oui », « Je ne sais pas », « Non ». Il n'y a pas de bonne réponse : répondez selon ce que vous ressentez réellement, pas selon ce qui « ferait bien » sur un CV. Durée : 10 à 15 minutes.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
         <button class="btn primary" onclick="startTest()" data-i18n="begin">▶ Commencer le questionnaire</button>
-        <button class="btn" onclick="location.href='dashboard.html'" data-i18n="later">Plus tard</button>
+        <button class="btn" onclick="location.href='index.html'" data-i18n="later">Plus tard</button>
       </div>
       <p class="note" data-i18n="intro_note">Vos réponses restent dans votre navigateur. Aucune donnée n'est envoyée.</p>
     </div>
@@ -503,7 +503,7 @@ function compute(){
   const top3 = sorted.slice(0,3);
   const code = top3.map(x=>x.d).join('');
 
-  // Sauvegarde : lue par dashboard.html et resultats.html
+  // Sauvegarde : lue par index.html et resultats.html
   localStorage.setItem('riasec_done','1');
   localStorage.setItem('riasec_results', JSON.stringify({
     code, scores, date: new Date().toISOString()
