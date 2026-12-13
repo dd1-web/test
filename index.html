@@ -468,11 +468,11 @@ function render(){
       const badge = isDone
         ? `<span class="card-badge badge-ready"><span class="dot-live"></span>${t('test')}</span>`
         : isGuide
-          ? `<span class="card-badge badge-new">● ${t('guide')}</span>`
+          ? `<span class="card-badge badge-ready">● ${t('guide')}</span>`
         : isLocked
           ? `<span class="card-badge badge-soon">● ${t('soon')}</span>`
           : x.isNew
-            ? `<span class="card-badge badge-new"><span class="dot-live"></span>${t('test')}</span>`
+            ? `<span class="card-badge badge-ready"><span class="dot-live"></span>${t('test')}</span>`
             : `<span class="card-badge badge-ready"><span class="dot-live"></span>${t('test')}</span>`;
       const goLabel = isGuide ? t('read') : (isLocked ? t('fiche') : (isDone ? t('review') : t('go')));
       return `
@@ -547,7 +547,7 @@ function openPanel(id, keep){
   const isGuide = x.status==='guide';
   const st = document.getElementById('pStatus');
   st.innerHTML = isGuide
-    ? `<span style="color:var(--accent)">● ${t('guide')}</span>`
+    ? `<span style="color:var(--green)">● ${t('guide')}</span>`
     : soon
     ? `<span style="color:var(--amber)">● ${t('prep')}</span>`
     : isDone
