@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="fr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilan professionnel · Studio Orientation</title>
+<style>
+  /* Même palette que les autres pages du studio */
+  :root {
+    --bg:#0b0b0d; --surface:#111114; --surface-1:#1a1a20; --surface-2:#17171c; --card-2:#20202a;
+    --border:#2a2a33; --border-strong:#3a3a47;
+    --text-primary:#f2f2f5; --text-secondary:#9a9aa8; --text-mute:#6a6a7a;
+    --text-accent:#8b7cf6;
+    --fill-accent:#8b7cf6; --fill-secondary:#17171c; --on-accent:#ffffff;
+    --accent-soft:rgba(139,124,246,.14);
+    --color-text-success:#34d399; --color-text-warning:#fbbf24; --color-text-danger:#f87171;
+    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#f5f5f7; --surface:#ffffff; --surface-1:#ffffff; --surface-2:#fbfbfd; --card-2:#f4f4f8;
+    --border:#e4e4ea; --border-strong:#d3d3dd;
+    --text-primary:#15151b; --text-secondary:#5c5c6b; --text-mute:#8a8a99;
+    --text-accent:#6d5ce7; --fill-accent:#6d5ce7; --fill-secondary:#fbfbfd;
+    --accent-soft:rgba(109,92,231,.09);
+  }
+  .icon-btn{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--text-secondary);font-size:15px;border:1px solid transparent;background:none;cursor:pointer}
+  .icon-btn:hover{background:var(--surface-2);color:var(--text-primary);border-color:var(--border)}
+  /* Polices adaptées à l'arabe et au chinois */
+  html[lang="ar"]{--font:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
+  html[lang="zh"]{--font:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background: var(--bg); font-family: var(--font); color: var(--text-primary); -webkit-font-smoothing:antialiased; }
+
+  .topbar{display:flex;align-items:center;gap:14px;padding:13px 24px;border-bottom:1px solid var(--border);background:var(--surface-1);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+  .back{display:flex;align-items:center;gap:7px;color:var(--text-secondary);font-size:13px;font-weight:500;padding:7px 11px;border-radius:8px;text-decoration:none}
+  .back:hover{background:var(--surface-2);color:var(--text-primary)}
+  .arr{display:inline-block}
+  html[dir="rtl"] .arr{transform:scaleX(-1)}
+  .spacer{flex:1}
+  .langs{display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:2px;flex-wrap:wrap}
+  .lang-btn{font-size:11px;font-weight:700;padding:5px 7px;border-radius:6px;color:var(--text-secondary);background:none;border:none;cursor:pointer}
+  .lang-btn:hover{color:var(--text-primary)}
+  .lang-btn.active{background:var(--fill-accent);color:#fff}
+
+  #vis-container { max-width: 900px; margin: 0 auto; padding: 16px 16px 60px; }
+  h2 { font-size: 22px; font-weight: 500; margin: 0 0 0.5rem 0; }
+  .subtitle { font-size: 15px; color: var(--text-secondary); margin: 0 0 1.2rem 0; }
+  .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab-btn { padding: 10px 18px; background: var(--fill-secondary); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .tab-btn.active { background: var(--fill-accent); color: var(--on-accent); border-color: var(--fill-accent); }
+  #questionnaire-container { display: none; }
+  #questions-list { display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 2rem; }
+  #calculate-btn { width: 100%; padding: 12px; background: var(--fill-accent); color: var(--on-accent); border: none; border-radius: 8px; font-size: 16px; font-weight: 500; cursor: pointer; margin-bottom: 1rem; }
+  #results-container { display: none; }
+  #scores-display { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  #interpretation-box { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  #restart-btn { width: 100%; padding: 12px; background: var(--fill-secondary); color: var(--text-primary); border: 0.5px solid var(--border-strong); border-radius: 8px; font-size: 16px; font-weight: 500; cursor: pointer; margin-top: 1rem; }
+
+  .question-item { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+  .question-text { font-size: 15px; color: var(--text-primary); margin: 0 0 1rem 0; font-weight: 500; line-height: 1.5; }
+  .question-type { font-size: 12px; color: var(--text-secondary); font-weight: 500; margin-bottom: 0.75rem; }
+  .types-hidden .type-label { display: none; }
+  .answer-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  button.answer-btn {
+    flex: 1; min-width: 90px; padding: 10px 14px; border: 1px solid var(--border);
+    background: var(--fill-secondary); border-radius: 6px; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: background 0.15s, border-color 0.15s; color: var(--text-primary);
+    appearance: none; -webkit-appearance: none; color-scheme: dark;
+    outline: none; box-shadow: none;
+  }
+  button.answer-btn:hover { background: var(--card-2); border-color: var(--border-strong); outline: none; box-shadow: none; }
+  button.answer-btn:active, button.answer-btn:focus, button.answer-btn:focus-visible { outline: none; box-shadow: none; }
+  button.answer-btn.selected-oui   { background: rgba(52,211,153,.14); border: 2px solid var(--color-text-success); color: var(--color-text-success); outline: none; box-shadow: none; }
+  button.answer-btn.selected-maybe { background: rgba(251,191,36,.13); border: 2px solid var(--color-text-warning); color: var(--color-text-warning); outline: none; box-shadow: none; }
+  button.answer-btn.selected-non   { background: rgba(248,113,113,.13); border: 2px solid var(--color-text-danger); color: var(--color-text-danger); outline: none; box-shadow: none; }
+
+  .score-card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-align: center; }
+  .score-letter { font-size: 32px; font-weight: 500; color: var(--text-accent); margin-bottom: 0.5rem; direction: ltr; }
+  .score-name { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 0.75rem; }
+  .score-bar { width: 100%; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 0.5rem; }
+  .score-fill { height: 100%; background: var(--fill-accent); border-radius: 4px; transition: width 0.3s; }
+  .score-value { font-size: 15px; font-weight: 500; color: var(--text-primary); direction: ltr; }
+  .job-tag { display: inline-block; background: var(--fill-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; margin: 4px; font-size: 13px; color: var(--text-primary); }
+  .value-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); gap: 10px; }
+  .value-name { font-size: 15px; font-weight: 500; }
+  .header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  .toggle-btn { padding: 8px 14px; background: var(--fill-secondary); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; }
+
+  @media(max-width:600px){ .topbar{padding:12px 14px} #vis-container{padding:14px 12px 50px} .lang-btn{padding:4px 5px;font-size:10px} }
+</style></head>
+<body>
+
+<div class="topbar">
+  <a class="back" href="dashboard.html"><span class="arr">←</span> <span id="backLbl">Bibliothèque</span></a>
+  <div class="spacer"></div>
+  <div class="langs" id="langs">
+    <button class="lang-btn active" data-lang="fr" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+    <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+    <button class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button>
+    <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">AR</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+  <button class="icon-btn" onclick="toggleTheme()" title="Thème">◐</button>
+</div>
+
+<div id="vis-container" class="types-hidden">
+  <div class="header-row">
+    <h2 id="h2"></h2>
+    <button id="toggle-types-btn" class="toggle-btn"></button>
+  </div>
+  <p class="subtitle" id="subtitle"></p>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="t1" id="tabBtn1"></button>
+    <button class="tab-btn" data-tab="t2" id="tabBtn2"></button>
+  </div>
+
+  <div id="questionnaire-container">
+    <div id="questions-list"></div>
+    <button id="calculate-btn"></button>
+  </div>
+
+  <div id="results-container">
+    <h3 id="resTitle" style="font-size: 18px; font-weight: 500; margin: 0 0 1.5rem 0;"></h3>
+    <div id="scores-display"></div>
+    <div id="interpretation-box">
+      <h4 id="resAnalysis" style="font-size: 16px; font-weight: 500; margin: 0 0 1rem 0;"></h4>
+      <div id="interpretation-text" style="font-size: 14px; line-height: 1.6;"></div>
+    </div>
+    <button id="restart-btn"></button>
+  </div>
+</div>
+
+<script>
+/* ===================== TRADUCTIONS DE L'INTERFACE ===================== */
+const I18N = {
+ fr:{back:"Bibliothèque",h2:"Bilan professionnel",subtitle:"Découvrez votre profil pour mieux cibler votre recherche d'emploi ou votre reconversion",
+  toggle_show:"Afficher les types",toggle_hide:"Masquer les types",tab1:"Intérêts & Aptitudes",tab2:"Valeurs & Motivations",
+  intro1:"Ce que vous aimez faire et ce que vous savez faire",intro2:"Ce qui compte vraiment pour vous au travail",
+  calc:"Calculer mon profil",restart:"Recommencer",ans_yes:"✓ OUI",ans_maybe:"Je ne sais pas ?",ans_no:"✗ NON",
+  type_lbl:"— Type",cat_interest:"Intérêt",cat_apt:"Aptitude",cat_value:"Valeur",
+  res_title:"Vos résultats",res_analysis:"Analyse & pistes",
+  prof_code:"Profil d'intérêts (code RIASEC) : {code}",apt_dom:"Aptitudes dominantes :",jobs_title:"Pistes métiers concrètes (indicatif) :",
+  jobs_note:"Métiers accessibles et concrets, liés à votre profil {p1}{p2}. À croiser avec vos aptitudes ({apt}) et vos valeurs.",
+  val_top:"Vos 3 valeurs dominantes :",
+  val_note:"Ces valeurs vous aideront à choisir un environnement de travail qui vous correspond (autonomie ou sécurité, créativité ou stabilité, etc.).",
+  sep:", "},
+ en:{back:"Library",h2:"Professional assessment",subtitle:"Discover your profile to better target your job search or career change",
+  toggle_show:"Show types",toggle_hide:"Hide types",tab1:"Interests & Aptitudes",tab2:"Values & Motivations",
+  intro1:"What you enjoy doing and what you are good at",intro2:"What truly matters to you at work",
+  calc:"Calculate my profile",restart:"Start again",ans_yes:"✓ YES",ans_maybe:"Not sure?",ans_no:"✗ NO",
+  type_lbl:"— Type",cat_interest:"Interest",cat_apt:"Aptitude",cat_value:"Value",
+  res_title:"Your results",res_analysis:"Analysis & leads",
+  prof_code:"Interest profile (RIASEC code): {code}",apt_dom:"Dominant aptitudes:",jobs_title:"Concrete job leads (indicative):",
+  jobs_note:"Accessible, concrete jobs linked to your {p1}{p2} profile. Cross-check with your aptitudes ({apt}) and your values.",
+  val_top:"Your 3 dominant values:",
+  val_note:"These values will help you choose a work environment that suits you (autonomy or security, creativity or stability, etc.).",
+  sep:", "},
+ es:{back:"Biblioteca",h2:"Balance profesional",subtitle:"Descubra su perfil para orientar mejor su búsqueda de empleo o su reconversión",
+  toggle_show:"Mostrar tipos",toggle_hide:"Ocultar tipos",tab1:"Intereses y aptitudes",tab2:"Valores y motivaciones",
+  intro1:"Lo que le gusta hacer y lo que sabe hacer",intro2:"Lo que realmente le importa en el trabajo",
+  calc:"Calcular mi perfil",restart:"Volver a empezar",ans_yes:"✓ SÍ",ans_maybe:"¿No lo sé?",ans_no:"✗ NO",
+  type_lbl:"— Tipo",cat_interest:"Interés",cat_apt:"Aptitud",cat_value:"Valor",
+  res_title:"Sus resultados",res_analysis:"Análisis y pistas",
+  prof_code:"Perfil de intereses (código RIASEC): {code}",apt_dom:"Aptitudes dominantes:",jobs_title:"Posibles profesiones concretas (orientativo):",
+  jobs_note:"Profesiones accesibles y concretas, ligadas a su perfil {p1}{p2}. Cruce estos resultados con sus aptitudes ({apt}) y sus valores.",
+  val_top:"Sus 3 valores dominantes:",
+  val_note:"Estos valores le ayudarán a elegir un entorno de trabajo que se ajuste a usted (autonomía o seguridad, creatividad o estabilidad, etc.).",
+  sep:", "},
+ pt:{back:"Biblioteca",h2:"Balanço profissional",subtitle:"Descubra o seu perfil para orientar melhor a sua procura de emprego ou a sua reconversão",
+  toggle_show:"Mostrar tipos",toggle_hide:"Ocultar tipos",tab1:"Interesses e aptidões",tab2:"Valores e motivações",
+  intro1:"O que gosta de fazer e o que sabe fazer",intro2:"O que realmente importa para si no trabalho",
+  calc:"Calcular o meu perfil",restart:"Recomeçar",ans_yes:"✓ SIM",ans_maybe:"Não sei?",ans_no:"✗ NÃO",
+  type_lbl:"— Tipo",cat_interest:"Interesse",cat_apt:"Aptidão",cat_value:"Valor",
+  res_title:"Os seus resultados",res_analysis:"Análise e pistas",
+  prof_code:"Perfil de interesses (código RIASEC): {code}",apt_dom:"Aptidões dominantes:",jobs_title:"Pistas de profissões concretas (indicativo):",
+  jobs_note:"Profissões acessíveis e concretas, ligadas ao seu perfil {p1}{p2}. Cruze com as suas aptidões ({apt}) e os seus valores.",
+  val_top:"Os seus 3 valores dominantes:",
+  val_note:"Estes valores vão ajudá-lo a escolher um ambiente de trabalho que lhe corresponda (autonomia ou segurança, criatividade ou estabilidade, etc.).",
+  sep:", "},
+ tr:{back:"Kütüphane",h2:"Mesleki değerlendirme",subtitle:"İş arayışınızı veya kariyer değişikliğinizi daha iyi hedeflemek için profilinizi keşfedin",
+  toggle_show:"Tipleri göster",toggle_hide:"Tipleri gizle",tab1:"İlgiler ve Yetenekler",tab2:"Değerler ve Motivasyon",
+  intro1:"Yapmayı sevdikleriniz ve yapabildikleriniz",intro2:"İşte gerçekten önemli olanlar",
+  calc:"Profilimi hesapla",restart:"Yeniden başla",ans_yes:"✓ EVET",ans_maybe:"Emin değilim?",ans_no:"✗ HAYIR",
+  type_lbl:"— Tip",cat_interest:"İlgi",cat_apt:"Yetenek",cat_value:"Değer",
+  res_title:"Sonuçlarınız",res_analysis:"Analiz ve öneriler",
+  prof_code:"İlgi profili (RIASEC kodu): {code}",apt_dom:"Baskın yetenekler:",jobs_title:"Somut meslek önerileri (gösterge niteliğinde):",
+  jobs_note:"{p1}{p2} profilinizle bağlantılı, erişilebilir ve somut meslekler. Yeteneklerinizle ({apt}) ve değerlerinizle birlikte değerlendirin.",
+  val_top:"En önemli 3 değeriniz:",
+  val_note:"Bu değerler, size uygun bir çalışma ortamı seçmenize yardımcı olacak (özerklik ya da güvenlik, yaratıcılık ya da istikrar vb.).",
+  sep:", "},
+ ar:{back:"المكتبة",h2:"التقييم المهني",subtitle:"اكتشف ملفك لتحديد وجهتك في البحث عن عمل أو تغيير المسار المهني بشكل أفضل",
+  toggle_show:"إظهار الأنواع",toggle_hide:"إخفاء الأنواع",tab1:"الاهتمامات والقدرات",tab2:"القيم والدوافع",
+  intro1:"ما تحب فعله وما تُجيده",intro2:"ما يهمك حقًا في العمل",
+  calc:"احسب ملفي",restart:"ابدأ من جديد",ans_yes:"✓ نعم",ans_maybe:"لست متأكدًا؟",ans_no:"✗ لا",
+  type_lbl:"— النوع",cat_interest:"اهتمام",cat_apt:"قدرة",cat_value:"قيمة",
+  res_title:"نتائجك",res_analysis:"التحليل والتوجهات",
+  prof_code:"ملف الاهتمامات (رمز RIASEC): {code}",apt_dom:"القدرات الغالبة:",jobs_title:"توجهات مهنية ملموسة (على سبيل الإرشاد):",
+  jobs_note:"مهن واقعية وفي المتناول مرتبطة بملفك {p1}{p2}. قارنها بقدراتك ({apt}) وبقيمك.",
+  val_top:"أهم 3 قيم لديك:",
+  val_note:"ستساعدك هذه القيم على اختيار بيئة عمل تناسبك (الاستقلالية أو الأمان، والإبداع أو الاستقرار، وغير ذلك).",
+  sep:"، "},
+ zh:{back:"测评库",h2:"职业评估",subtitle:"了解您的画像，更精准地规划求职或职业转型",
+  toggle_show:"显示类型",toggle_hide:"隐藏类型",tab1:"兴趣与能力",tab2:"价值观与动机",
+  intro1:"您喜欢做的事情和擅长的能力",intro2:"工作中真正对您重要的东西",
+  calc:"计算我的画像",restart:"重新开始",ans_yes:"✓ 是",ans_maybe:"不确定？",ans_no:"✗ 否",
+  type_lbl:"— 类型",cat_interest:"兴趣",cat_apt:"能力",cat_value:"价值观",
+  res_title:"您的结果",res_analysis:"分析与方向",
+  prof_code:"兴趣画像（RIASEC 代码）：{code}",apt_dom:"主要能力：",jobs_title:"具体职业方向（仅供参考）：",
+  jobs_note:"与您的 {p1}{p2} 画像相关的、切实可行的职业。请结合您的能力（{apt}）和价值观综合考虑。",
+  val_top:"您最突出的 3 项价值观：",
+  val_note:"这些价值观将帮助您选择适合自己的工作环境（如自主与安全、创新与稳定等）。",
+  sep:"、"}
+};
+
+/* Intitulés des onglets (titre + phrase d'introduction) */
+const TAB_TITLE = {
+  t1:{fr:"Intérêts & Aptitudes",en:"Interests & Aptitudes",es:"Intereses y aptitudes",pt:"Interesses e aptidões",tr:"İlgiler ve Yetenekler",ar:"الاهتمامات والقدرات",zh:"兴趣与能力"},
+  t2:{fr:"Valeurs & Motivations",en:"Values & Motivations",es:"Valores y motivaciones",pt:"Valores e motivações",tr:"Değerler ve Motivasyon",ar:"القيم والدوافع",zh:"价值观与动机"}
+};
+
+/* Libellés des dimensions (RIASEC, aptitudes, valeurs) */
+const NAMES = {
+  R:{fr:"Réaliste",en:"Realistic",es:"Realista",pt:"Realista",tr:"Gerçekçi",ar:"الواقعي",zh:"现实型"},
+  I:{fr:"Investigateur",en:"Investigative",es:"Investigador",pt:"Investigador",tr:"Araştırmacı",ar:"الاستقصائي",zh:"研究型"},
+  A:{fr:"Artistique",en:"Artistic",es:"Artístico",pt:"Artístico",tr:"Sanatsal",ar:"الفني",zh:"艺术型"},
+  S:{fr:"Social",en:"Social",es:"Social",pt:"Social",tr:"Sosyal",ar:"الاجتماعي",zh:"社会型"},
+  E:{fr:"Entreprenant",en:"Enterprising",es:"Emprendedor",pt:"Empreendedor",tr:"Girişimci",ar:"الريادي",zh:"企业型"},
+  C:{fr:"Conventionnel",en:"Conventional",es:"Convencional",pt:"Convencional",tr:"Geleneksel",ar:"التقليدي",zh:"常规型"},
+  V:{fr:"Verbal",en:"Verbal",es:"Verbal",pt:"Verbal",tr:"Sözel",ar:"اللغوي",zh:"语言能力"},
+  N:{fr:"Numérique",en:"Numerical",es:"Numérico",pt:"Numérico",tr:"Sayısal",ar:"العددي",zh:"数字能力"},
+  L:{fr:"Logique",en:"Logical",es:"Lógico",pt:"Lógico",tr:"Mantıksal",ar:"المنطقي",zh:"逻辑能力"},
+  M:{fr:"Manuel",en:"Manual",es:"Manual",pt:"Manual",tr:"El becerisi",ar:"اليدوي",zh:"动手能力"},
+  AU:{fr:"Autonomie",en:"Autonomy",es:"Autonomía",pt:"Autonomia",tr:"Özerklik",ar:"الاستقلالية",zh:"自主性"},
+  SE:{fr:"Sécurité",en:"Security",es:"Seguridad",pt:"Segurança",tr:"Güvenlik",ar:"الأمان",zh:"安全感"},
+  CR:{fr:"Créativité",en:"Creativity",es:"Creatividad",pt:"Criatividade",tr:"Yaratıcılık",ar:"الإبداع",zh:"创造力"},
+  CH:{fr:"Contact humain",en:"Human contact",es:"Contacto humano",pt:"Contacto humano",tr:"İnsan ilişkileri",ar:"التواصل الإنساني",zh:"人际接触"},
+  LE:{fr:"Leadership",en:"Leadership",es:"Liderazgo",pt:"Liderança",tr:"Liderlik",ar:"القيادة",zh:"领导力"},
+  ST:{fr:"Stabilité",en:"Stability",es:"Estabilidad",pt:"Estabilidade",tr:"İstikrar",ar:"الاستقرار",zh:"稳定性"}
+};
+
+/* Descriptions des dimensions */
+const DESC = {
+  R:{fr:"Activités concrètes, manuelles, techniques, plein air.",en:"Concrete, manual and technical activities, outdoors.",es:"Actividades concretas, manuales, técnicas, al aire libre.",pt:"Atividades concretas, manuais, técnicas, ao ar livre.",tr:"Somut, elle yapılan, teknik ve açık hava etkinlikleri.",ar:"أنشطة عملية ويدوية وتقنية، في الهواء الطلق.",zh:"具体、动手、技术类及户外活动。"},
+  I:{fr:"Recherche, analyse, résolution de problèmes scientifiques.",en:"Research, analysis, solving scientific problems.",es:"Investigación, análisis, resolución de problemas científicos.",pt:"Investigação, análise, resolução de problemas científicos.",tr:"Araştırma, analiz, bilimsel sorun çözme.",ar:"البحث والتحليل وحل المشكلات العلمية.",zh:"研究、分析与科学问题求解。"},
+  A:{fr:"Créativité, imagination, expression artistique.",en:"Creativity, imagination, artistic expression.",es:"Creatividad, imaginación, expresión artística.",pt:"Criatividade, imaginação, expressão artística.",tr:"Yaratıcılık, hayal gücü, sanatsal ifade.",ar:"الإبداع والخيال والتعبير الفني.",zh:"创造力、想象力与艺术表达。"},
+  S:{fr:"Contact humain, aide, enseignement, accompagnement.",en:"Human contact, helping, teaching, support.",es:"Contacto humano, ayuda, enseñanza, acompañamiento.",pt:"Contacto humano, ajuda, ensino, acompanhamento.",tr:"İnsan ilişkileri, yardım, öğretim, destek.",ar:"التواصل الإنساني والمساعدة والتعليم والمرافقة.",zh:"人际接触、助人、教学与陪伴。"},
+  E:{fr:"Action, leadership, persuasion, gestion de projet.",en:"Action, leadership, persuasion, project management.",es:"Acción, liderazgo, persuasión, gestión de proyectos.",pt:"Ação, liderança, persuasão, gestão de projetos.",tr:"Eylem, liderlik, ikna, proje yönetimi.",ar:"المبادرة والقيادة والإقناع وإدارة المشاريع.",zh:"行动力、领导力、说服力与项目管理。"},
+  C:{fr:"Organisation, rigueur, gestion de données et procédures.",en:"Organisation, rigour, managing data and procedures.",es:"Organización, rigor, gestión de datos y procedimientos.",pt:"Organização, rigor, gestão de dados e procedimentos.",tr:"Organizasyon, titizlik, veri ve prosedür yönetimi.",ar:"التنظيم والدقة وإدارة البيانات والإجراءات.",zh:"组织能力、严谨性，以及数据与流程管理。"},
+  V:{fr:"Expression et compréhension écrite et orale.",en:"Written and oral expression and comprehension.",es:"Expresión y comprensión escrita y oral.",pt:"Expressão e compreensão escrita e oral.",tr:"Yazılı ve sözlü ifade ile anlama.",ar:"التعبير والفهم الكتابي والشفهي.",zh:"书面与口头的表达和理解能力。"},
+  N:{fr:"Calcul, données, analyse quantitative.",en:"Calculation, data, quantitative analysis.",es:"Cálculo, datos, análisis cuantitativo.",pt:"Cálculo, dados, análise quantitativa.",tr:"Hesaplama, veri, nicel analiz.",ar:"الحساب والبيانات والتحليل الكمي.",zh:"计算、数据与定量分析。"},
+  L:{fr:"Raisonnement, logique, résolution de problèmes.",en:"Reasoning, logic, problem solving.",es:"Razonamiento, lógica, resolución de problemas.",pt:"Raciocínio, lógica, resolução de problemas.",tr:"Akıl yürütme, mantık, sorun çözme.",ar:"الاستدلال والمنطق وحل المشكلات.",zh:"推理、逻辑与问题解决。"},
+  M:{fr:"Adresse manuelle, coordination, perception spatiale.",en:"Manual dexterity, coordination, spatial perception.",es:"Destreza manual, coordinación, percepción espacial.",pt:"Destreza manual, coordenação, perceção espacial.",tr:"El becerisi, koordinasyon, uzamsal algı.",ar:"المهارة اليدوية والتنسيق والإدراك المكاني.",zh:"手工灵巧度、协调性与空间感知。"},
+  AU:{fr:"Décider de votre façon de travailler, être responsable de vos résultats.",en:"Deciding how you work, being responsible for your results.",es:"Decidir cómo trabaja y responder de sus resultados.",pt:"Decidir a forma como trabalha e responder pelos seus resultados.",tr:"Nasıl çalışacağınıza karar vermek, sonuçlarınızdan sorumlu olmak.",ar:"تحديد طريقة عملك، وتحمل مسؤولية نتائجك.",zh:"自主决定工作方式，并对结果负责。"},
+  SE:{fr:"Emploi stable, prévisible, rassurant.",en:"Stable, predictable, reassuring job.",es:"Empleo estable, previsible y tranquilizador.",pt:"Emprego estável, previsível e tranquilizador.",tr:"İstikrarlı, öngörülebilir ve güven veren iş.",ar:"عمل مستقر يمكن التنبؤ به ومطمئن.",zh:"稳定、可预期、让人安心的工作。"},
+  CR:{fr:"Créer, innover, éviter la routine.",en:"Creating, innovating, avoiding routine.",es:"Crear, innovar, evitar la rutina.",pt:"Criar, inovar, evitar a rotina.",tr:"Yaratmak, yenilik yapmak, rutinden kaçınmak.",ar:"الإبداع والابتكار وتجنب الروتين.",zh:"创造、创新，远离单调重复。"},
+  CH:{fr:"Contact humain, travail en équipe, accompagnement.",en:"Human contact, teamwork, support.",es:"Contacto humano, trabajo en equipo, acompañamiento.",pt:"Contacto humano, trabalho em equipa, acompanhamento.",tr:"İnsan ilişkileri, ekip çalışması, destek.",ar:"التواصل الإنساني والعمل الجماعي والمرافقة.",zh:"人际接触、团队合作与陪伴。"},
+  LE:{fr:"Diriger, prendre des décisions, motiver.",en:"Leading, making decisions, motivating.",es:"Dirigir, tomar decisiones, motivar.",pt:"Dirigir, tomar decisões, motivar.",tr:"Yönetmek, karar almak, motive etmek.",ar:"القيادة واتخاذ القرار والتحفيز.",zh:"带领他人、做决策、激励团队。"},
+  ST:{fr:"Tâches claires, structurées, répétitives, règles.",en:"Clear, structured, repetitive tasks, rules.",es:"Tareas claras, estructuradas, repetitivas, reglas.",pt:"Tarefas claras, estruturadas, repetitivas, regras.",tr:"Net, yapılandırılmış, tekrarlı görevler, kurallar.",ar:"مهام واضحة ومنظمة ومتكررة، وقواعد محددة.",zh:"清晰、结构化、重复性强的任务与明确规则。"}
+};
+
+/* ===================== QUESTIONS ===================== */
+const TABS = {
+  t1: {
+    questions: [
+      {type:"R", cat:"interest", text:{fr:"J'aime les activités manuelles, techniques ou de plein air.",en:"I enjoy manual, technical or outdoor activities.",es:"Me gustan las actividades manuales, técnicas o al aire libre.",pt:"Gosto de atividades manuais, técnicas ou ao ar livre.",tr:"Elle yapılan, teknik veya açık hava etkinliklerini severim.",ar:"أحب الأنشطة اليدوية والتقنية أو التي تُمارَس في الهواء الطلق.",zh:"我喜欢动手、技术类或户外活动。"}},
+      {type:"R", cat:"interest", text:{fr:"Je préfère travailler avec des outils, des machines ou mes mains.",en:"I prefer working with tools, machines or my hands.",es:"Prefiero trabajar con herramientas, máquinas o con las manos.",pt:"Prefiro trabalhar com ferramentas, máquinas ou com as mãos.",tr:"Araçlar, makineler ya da ellerimle çalışmayı tercih ederim.",ar:"أفضّل العمل بالأدوات أو الآلات أو بيدي.",zh:"我更喜欢使用工具、机器或动手工作。"}},
+      {type:"I", cat:"interest", text:{fr:"J'aime analyser, chercher à comprendre et résoudre des problèmes.",en:"I enjoy analysing, seeking to understand and solving problems.",es:"Me gusta analizar, buscar comprender y resolver problemas.",pt:"Gosto de analisar, procurar compreender e resolver problemas.",tr:"Analiz etmeyi, anlamaya çalışmayı ve sorunları çözmeyi severim.",ar:"أحب التحليل والبحث عن الفهم وحل المشكلات.",zh:"我喜欢分析、探究和解决问题。"}},
+      {type:"I", cat:"interest", text:{fr:"Je suis curieux et j'aime apprendre de nouvelles choses.",en:"I am curious and enjoy learning new things.",es:"Soy curioso y me gusta aprender cosas nuevas.",pt:"Sou curioso e gosto de aprender coisas novas.",tr:"Meraklıyımdır ve yeni şeyler öğrenmeyi severim.",ar:"أنا فضولي وأحب تعلم أشياء جديدة.",zh:"我好奇心强，喜欢学习新事物。"}},
+      {type:"A", cat:"interest", text:{fr:"J'aime créer, imaginer et produire quelque chose d'original.",en:"I enjoy creating, imagining and producing something original.",es:"Me gusta crear, imaginar y producir algo original.",pt:"Gosto de criar, imaginar e produzir algo original.",tr:"Yaratmayı, hayal etmeyi ve özgün bir şey üretmeyi severim.",ar:"أحب الإبداع والتخيل وإنتاج شيء أصيل.",zh:"我喜欢创造、构思并产出原创的东西。"}},
+      {type:"A", cat:"interest", text:{fr:"J'apprécie l'art, le design, l'esthétique et l'expression.",en:"I appreciate art, design, aesthetics and self-expression.",es:"Aprecio el arte, el diseño, la estética y la expresión.",pt:"Aprecio a arte, o design, a estética e a expressão.",tr:"Sanatı, tasarımı, estetiği ve ifadeyi takdir ederim.",ar:"أقدّر الفن والتصميم والجماليات والتعبير.",zh:"我欣赏艺术、设计、美学与表达。"}},
+      {type:"S", cat:"interest", text:{fr:"J'aime aider, accompagner et prendre soin des autres.",en:"I enjoy helping, supporting and caring for others.",es:"Me gusta ayudar, acompañar y cuidar de los demás.",pt:"Gosto de ajudar, acompanhar e cuidar dos outros.",tr:"Yardım etmeyi, eşlik etmeyi ve başkalarına bakmayı severim.",ar:"أحب مساعدة الآخرين ومرافقتهم والاعتناء بهم.",zh:"我喜欢帮助、陪伴和照顾他人。"}},
+      {type:"S", cat:"interest", text:{fr:"Je suis à l'aise dans le contact humain et l'écoute.",en:"I am comfortable with human contact and listening.",es:"Me siento cómodo en el contacto humano y en la escucha.",pt:"Sinto-me à vontade no contacto humano e na escuta.",tr:"İnsan ilişkilerinde ve dinlemede rahatımdır.",ar:"أشعر بالراحة في التواصل الإنساني والإنصات.",zh:"我善于与人接触，也乐于倾听。"}},
+      {type:"E", cat:"interest", text:{fr:"J'aime diriger, convaincre et relever des défis.",en:"I enjoy leading, persuading and taking on challenges.",es:"Me gusta dirigir, convencer y asumir retos.",pt:"Gosto de dirigir, convencer e enfrentar desafios.",tr:"Yönetmeyi, ikna etmeyi ve zorluklara meydan okumayı severim.",ar:"أحب القيادة والإقناع ومواجهة التحديات.",zh:"我喜欢带领他人、说服别人并迎接挑战。"}},
+      {type:"E", cat:"interest", text:{fr:"Je suis motivé par les objectifs, les résultats et le leadership.",en:"I am motivated by goals, results and leadership.",es:"Me motivan los objetivos, los resultados y el liderazgo.",pt:"Sou motivado pelos objetivos, pelos resultados e pela liderança.",tr:"Hedefler, sonuçlar ve liderlik beni motive eder.",ar:"يحفزني تحقيق الأهداف والنتائج والقيادة.",zh:"目标、成果与领导力能激励我。"}},
+      {type:"C", cat:"interest", text:{fr:"J'aime organiser, classer et suivre des procédures.",en:"I enjoy organising, sorting and following procedures.",es:"Me gusta organizar, clasificar y seguir procedimientos.",pt:"Gosto de organizar, classificar e seguir procedimentos.",tr:"Düzenlemeyi, sınıflandırmayı ve prosedürleri izlemeyi severim.",ar:"أحب التنظيم والتصنيف واتباع الإجراءات.",zh:"我喜欢组织、分类并遵循流程。"}},
+      {type:"C", cat:"interest", text:{fr:"Je suis rigoureux, méthodique et j'aime la précision.",en:"I am rigorous, methodical and I value precision.",es:"Soy riguroso, metódico y me gusta la precisión.",pt:"Sou rigoroso, metódico e gosto de precisão.",tr:"Titiz ve metodikimdir, kesinliği severim.",ar:"أنا دقيق ومنهجي وأحب الدقة.",zh:"我做事严谨、有条理，并且注重精确。"}},
+      {type:"V", cat:"apt", text:{fr:"Je m'exprime facilement à l'oral et à l'écrit.",en:"I express myself easily, orally and in writing.",es:"Me expreso con facilidad, de forma oral y escrita.",pt:"Exprimo-me facilmente, oralmente e por escrito.",tr:"Sözlü ve yazılı olarak kolayca kendimi ifade ederim.",ar:"أعبّر عن نفسي بسهولة شفهيًا وكتابيًا.",zh:"我能轻松地进行口头和书面表达。"}},
+      {type:"V", cat:"apt", text:{fr:"Je comprends rapidement des textes ou des consignes complexes.",en:"I quickly understand complex texts or instructions.",es:"Comprendo rápidamente textos o instrucciones complejas.",pt:"Compreendo rapidamente textos ou instruções complexas.",tr:"Karmaşık metinleri veya talimatları hızla anlarım.",ar:"أفهم النصوص أو التعليمات المعقدة بسرعة.",zh:"我能很快理解复杂的文本或指令。"}},
+      {type:"N", cat:"apt", text:{fr:"Je suis à l'aise avec les calculs, les chiffres et les données.",en:"I am comfortable with calculations, numbers and data.",es:"Me manejo bien con cálculos, cifras y datos.",pt:"Sinto-me à vontade com cálculos, números e dados.",tr:"Hesaplamalar, sayılar ve verilerle rahatımdır.",ar:"أتعامل بسهولة مع الحسابات والأرقام والبيانات.",zh:"我擅长计算、数字和数据。"}},
+      {type:"N", cat:"apt", text:{fr:"J'aime analyser des tableaux, des statistiques ou des budgets.",en:"I enjoy analysing tables, statistics or budgets.",es:"Me gusta analizar tablas, estadísticas o presupuestos.",pt:"Gosto de analisar tabelas, estatísticas ou orçamentos.",tr:"Tabloları, istatistikleri veya bütçeleri analiz etmeyi severim.",ar:"أحب تحليل الجداول والإحصاءات والميزانيات.",zh:"我喜欢分析表格、统计数据或预算。"}},
+      {type:"L", cat:"apt", text:{fr:"Je repère facilement les incohérences et je résous des problèmes logiques.",en:"I easily spot inconsistencies and solve logical problems.",es:"Detecto fácilmente las incoherencias y resuelvo problemas lógicos.",pt:"Identifico facilmente incoerências e resolvo problemas lógicos.",tr:"Tutarsızlıkları kolayca fark eder, mantıksal sorunları çözerim.",ar:"ألاحظ التناقضات بسهولة وأحل المشكلات المنطقية.",zh:"我能轻松发现矛盾之处，并解决逻辑问题。"}},
+      {type:"L", cat:"apt", text:{fr:"J'aime les énigmes, les puzzles et la réflexion abstraite.",en:"I enjoy puzzles, riddles and abstract thinking.",es:"Me gustan los acertijos, los puzles y la reflexión abstracta.",pt:"Gosto de enigmas, quebra-cabeças e reflexão abstrata.",tr:"Bilmeceleri, bulmacaları ve soyut düşünmeyi severim.",ar:"أحب الألغاز والأحاجي والتفكير المجرد.",zh:"我喜欢谜题、拼图和抽象思考。"}},
+      {type:"M", cat:"apt", text:{fr:"J'ai une bonne adresse manuelle et une bonne coordination.",en:"I have good manual dexterity and coordination.",es:"Tengo buena destreza manual y buena coordinación.",pt:"Tenho boa destreza manual e boa coordenação.",tr:"El becerim ve koordinasyonum iyidir.",ar:"لديّ مهارة يدوية جيدة وتنسيق حركي جيد.",zh:"我手工灵巧，动作协调。"}},
+      {type:"M", cat:"apt", text:{fr:"Je me repère facilement dans l'espace et avec les objets.",en:"I find my way around space and objects easily.",es:"Me oriento fácilmente en el espacio y con los objetos.",pt:"Oriento-me facilmente no espaço e com os objetos.",tr:"Mekânda ve nesnelerle kolayca yön bulurum.",ar:"أتعامل بسهولة مع المكان والأشياء وأتحرك فيه بوعي.",zh:"我能轻松地辨别空间方位，并与物体配合得当。"}}
+    ],
+    groups: { interet:["R","I","A","S","E","C"], aptitude:["V","N","L","M"] }
+  },
+  t2: {
+    questions: [
+      {type:"AU", cat:"value", text:{fr:"J'aime décider de ma façon de travailler et être autonome.",en:"I like deciding how I work and being autonomous.",es:"Me gusta decidir cómo trabajo y ser autónomo.",pt:"Gosto de decidir a forma como trabalho e de ser autónomo.",tr:"Çalışma biçimime kendim karar vermeyi ve özerk olmayı severim.",ar:"أحب أن أقرر طريقة عملي وأن أكون مستقلًا.",zh:"我喜欢自己决定工作方式，并保持自主。"}},
+      {type:"AU", cat:"value", text:{fr:"Je préfère être responsable de mes résultats plutôt que suivre des consignes.",en:"I prefer being responsible for my results rather than following instructions.",es:"Prefiero ser responsable de mis resultados en lugar de seguir instrucciones.",pt:"Prefiro ser responsável pelos meus resultados a seguir instruções.",tr:"Talimatları izlemek yerine sonuçlarımdan sorumlu olmayı tercih ederim.",ar:"أفضّل أن أكون مسؤولًا عن نتائجي بدلًا من اتباع التعليمات.",zh:"比起照章办事，我更愿意为结果负责。"}},
+      {type:"SE", cat:"value", text:{fr:"La stabilité de l'emploi et la sécurité sont très importantes pour moi.",en:"Job stability and security are very important to me.",es:"La estabilidad laboral y la seguridad son muy importantes para mí.",pt:"A estabilidade do emprego e a segurança são muito importantes para mim.",tr:"İş istikrarı ve güvenlik benim için çok önemlidir.",ar:"استقرار الوظيفة والأمان أمران مهمان جدًا بالنسبة إليّ.",zh:"工作的稳定性和安全感对我非常重要。"}},
+      {type:"SE", cat:"value", text:{fr:"Je préfère un travail prévisible et rassurant.",en:"I prefer predictable, reassuring work.",es:"Prefiero un trabajo previsible y tranquilizador.",pt:"Prefiro um trabalho previsível e tranquilizador.",tr:"Öngörülebilir ve güven veren bir iş tercih ederim.",ar:"أفضّل عملًا يمكن التنبؤ به ويبعث على الاطمئنان.",zh:"我更喜欢可预期、让人安心的工作。"}},
+      {type:"CR", cat:"value", text:{fr:"J'ai besoin de créer, d'innover et de sortir des sentiers battus.",en:"I need to create, innovate and step off the beaten track.",es:"Necesito crear, innovar y salirme de los caminos trillados.",pt:"Preciso de criar, inovar e sair dos caminhos batidos.",tr:"Yaratmaya, yenilik yapmaya ve alışılmışın dışına çıkmaya ihtiyacım var.",ar:"أحتاج إلى الإبداع والابتكار والخروج عن المألوف.",zh:"我需要创造、创新，并走出常规。"}},
+      {type:"CR", cat:"value", text:{fr:"La routine m'ennuie, j'aime la nouveauté.",en:"Routine bores me; I like novelty.",es:"La rutina me aburre; me gusta la novedad.",pt:"A rotina aborrece-me; gosto da novidade.",tr:"Rutin beni sıkar, yeniliği severim.",ar:"الروتين يملّني، وأحب الجديد.",zh:"我讨厌单调重复，喜欢新鲜事物。"}},
+      {type:"CH", cat:"value", text:{fr:"Le contact avec les autres est essentiel à mon épanouissement.",en:"Contact with others is essential to my fulfilment.",es:"El contacto con los demás es esencial para mi realización.",pt:"O contacto com os outros é essencial para o meu bem-estar.",tr:"Başkalarıyla temas, kendimi gerçekleştirmem için şarttır.",ar:"التواصل مع الآخرين ضروري لتحقيقي لذاتي.",zh:"与他人的接触对我的成长和满足感至关重要。"}},
+      {type:"CH", cat:"value", text:{fr:"Je préfère travailler en équipe plutôt qu'isolément.",en:"I prefer working in a team rather than alone.",es:"Prefiero trabajar en equipo que en solitario.",pt:"Prefiro trabalhar em equipa a trabalhar isolado.",tr:"Tek başıma çalışmaktansa ekip halinde çalışmayı tercih ederim.",ar:"أفضّل العمل ضمن فريق على العمل بمفردي.",zh:"比起独自工作，我更喜欢团队合作。"}},
+      {type:"LE", cat:"value", text:{fr:"J'aime diriger, prendre des décisions et motiver les autres.",en:"I enjoy leading, making decisions and motivating others.",es:"Me gusta dirigir, tomar decisiones y motivar a los demás.",pt:"Gosto de dirigir, tomar decisões e motivar os outros.",tr:"Yönetmeyi, karar vermeyi ve başkalarını motive etmeyi severim.",ar:"أحب القيادة واتخاذ القرارات وتحفيز الآخرين.",zh:"我喜欢带领他人、做决定并激励他人。"}},
+      {type:"LE", cat:"value", text:{fr:"Le leadership et la responsabilité me stimulent.",en:"Leadership and responsibility motivate me.",es:"El liderazgo y la responsabilidad me estimulan.",pt:"A liderança e a responsabilidade estimulam-me.",tr:"Liderlik ve sorumluluk beni motive eder.",ar:"تحفزني القيادة والمسؤولية.",zh:"领导与责任感令我充满动力。"}},
+      {type:"ST", cat:"value", text:{fr:"Je préfère des tâches claires, structurées et répétitives.",en:"I prefer clear, structured and repetitive tasks.",es:"Prefiero tareas claras, estructuradas y repetitivas.",pt:"Prefiro tarefas claras, estruturadas e repetitivas.",tr:"Net, yapılandırılmış ve tekrarlı görevleri tercih ederim.",ar:"أفضّل مهامًا واضحة ومنظمة ومتكررة.",zh:"我更喜欢清晰、结构化、重复性的任务。"}},
+      {type:"ST", cat:"value", text:{fr:"Les règles et procédures me rassurent et m'aident.",en:"Rules and procedures reassure me and help me.",es:"Las reglas y los procedimientos me tranquilizan y me ayudan.",pt:"As regras e os procedimentos tranquilizam-me e ajudam-me.",tr:"Kurallar ve prosedürler beni rahatlatır ve bana yardımcı olur.",ar:"القواعد والإجراءات تطمئنني وتساعدني.",zh:"明确的规则和流程让我安心，也对我有帮助。"}}
+    ],
+    groups: { valeur:["AU","SE","CR","CH","LE","ST"] }
+  }
+};
+
+/* ===================== MÉTIERS PAR DIMENSION RIASEC ===================== */
+const JOBS = {
+  R:{fr:["Mécanicien auto","Électricien bâtiment","Technicien de maintenance","Jardinier","Cuisinier","Chauffeur-livreur","Maçon","Soudeur","Agent d'entretien","Magasinier","Cariste","Ingénieur mécanique","Architecte","Pilote","Technicien supérieur"],
+     en:["Car mechanic","Building electrician","Maintenance technician","Gardener","Cook","Delivery driver","Bricklayer","Welder","Cleaning operative","Warehouse operative","Forklift driver","Mechanical engineer","Architect","Pilot","Senior technician"],
+     es:["Mecánico de automóviles","Electricista de edificios","Técnico de mantenimiento","Jardinero","Cocinero","Conductor repartidor","Albañil","Soldador","Agente de limpieza","Mozo de almacén","Conductor de carretilla","Ingeniero mecánico","Arquitecto","Piloto","Técnico superior"],
+     pt:["Mecânico auto","Eletricista de edifícios","Técnico de manutenção","Jardineiro","Cozinheiro","Motorista-entregador","Pedreiro","Soldador","Auxiliar de limpeza","Armazenista","Operador de empilhador","Engenheiro mecânico","Arquiteto","Piloto","Técnico superior"],
+     tr:["Oto tamircisi","Bina elektrikçisi","Bakım teknisyeni","Bahçıvan","Aşçı","Teslimatçı şoför","Duvar ustası","Kaynakçı","Temizlik görevlisi","Depo görevlisi","Forklift operatörü","Makine mühendisi","Mimar","Pilot","Üst düzey teknisyen"],
+     ar:["ميكانيكي سيارات","كهربائي مبانٍ","فني صيانة","بستاني","طاهٍ","سائق توصيل","بنّاء","لحّام","عامل نظافة","عامل مستودع","سائق رافعة شوكية","مهندس ميكانيك","مهندس معماري","طيار","فني أول"],
+     zh:["汽车维修技师","建筑电工","维修技术员","园丁","厨师","配送司机","砌筑工","焊工","保洁员","仓库管理员","叉车司机","机械工程师","建筑师","飞行员","高级技术员"]},
+  I:{fr:["Technicien de laboratoire","Assistant qualité","Technicien informatique","Contrôleur qualité","Opérateur de production","Technicien SAV","Chercheur","Ingénieur","Pharmacien","Développeur","Data analyst","Médecin","Vétérinaire"],
+     en:["Lab technician","Quality assistant","IT technician","Quality controller","Production operator","After-sales technician","Researcher","Engineer","Pharmacist","Developer","Data analyst","Doctor","Veterinarian"],
+     es:["Técnico de laboratorio","Asistente de calidad","Técnico informático","Controlador de calidad","Operario de producción","Técnico posventa","Investigador","Ingeniero","Farmacéutico","Desarrollador","Analista de datos","Médico","Veterinario"],
+     pt:["Técnico de laboratório","Assistente de qualidade","Técnico informático","Controlador de qualidade","Operador de produção","Técnico de pós-venda","Investigador","Engenheiro","Farmacêutico","Programador","Analista de dados","Médico","Veterinário"],
+     tr:["Laboratuvar teknisyeni","Kalite asistanı","Bilgi işlem teknisyeni","Kalite kontrol uzmanı","Üretim operatörü","Satış sonrası teknisyeni","Araştırmacı","Mühendis","Eczacı","Yazılım geliştirici","Veri analisti","Doktor","Veteriner"],
+     ar:["فني مختبر","مساعد جودة","فني معلوماتية","مراقب جودة","مشغّل إنتاج","فني ما بعد البيع","باحث","مهندس","صيدلي","مطوّر برمجيات","محلل بيانات","طبيب","طبيب بيطري"],
+     zh:["实验室技术员","质量助理","IT 技术员","质量检验员","生产操作员","售后技术员","研究员","工程师","药剂师","开发工程师","数据分析师","医生","兽医"]},
+  A:{fr:["Graphiste junior","Rédacteur web","Animateur socio-culturel","Photographe","Décorateur","Infographiste","Créateur de contenu","Designer","Architecte d'intérieur","Réalisateur","Écrivain","Musicien"],
+     en:["Junior graphic designer","Web writer","Socio-cultural facilitator","Photographer","Decorator","Digital graphic artist","Content creator","Designer","Interior architect","Director","Writer","Musician"],
+     es:["Diseñador gráfico junior","Redactor web","Animador sociocultural","Fotógrafo","Decorador","Infografista","Creador de contenido","Diseñador","Arquitecto de interiores","Realizador","Escritor","Músico"],
+     pt:["Designer gráfico júnior","Redator web","Animador sociocultural","Fotógrafo","Decorador","Infografista","Criador de conteúdos","Designer","Arquiteto de interiores","Realizador","Escritor","Músico"],
+     tr:["Junior grafik tasarımcı","Web içerik yazarı","Sosyo-kültürel animatör","Fotoğrafçı","Dekoratör","İnfografik tasarımcı","İçerik üreticisi","Tasarımcı","İç mimar","Yönetmen","Yazar","Müzisyen"],
+     ar:["مصمم جرافيك مبتدئ","كاتب محتوى ويب","منشط اجتماعي وثقافي","مصور فوتوغرافي","مصمم ديكور","مصمم إنفوجرافيك","صانع محتوى","مصمم","مهندس ديكور داخلي","مخرج","كاتب","موسيقي"],
+     zh:["初级平面设计师","网络撰稿人","社会文化活动策划","摄影师","装饰设计师","信息图设计师","内容创作者","设计师","室内设计师","导演","作家","音乐人"]},
+  S:{fr:["Aide-soignant","Auxiliaire de vie","Animateur","Conseiller clientèle","Vendeur","Agent d'accueil","Moniteur éducateur","Accompagnant","Infirmier","Enseignant","Psychologue","Travailleur social","RH","Coach"],
+     en:["Care assistant","Home carer","Activity leader","Customer adviser","Sales assistant","Receptionist","Educator","Support worker","Nurse","Teacher","Psychologist","Social worker","HR officer","Coach"],
+     es:["Auxiliar de enfermería","Auxiliar de ayuda a domicilio","Animador","Asesor de clientes","Vendedor","Recepcionista","Monitor educador","Acompañante","Enfermero","Profesor","Psicólogo","Trabajador social","Recursos humanos","Coach"],
+     pt:["Auxiliar de saúde","Auxiliar de apoio domiciliário","Animador","Consultor de clientes","Vendedor","Rececionista","Monitor educativo","Acompanhante","Enfermeiro","Professor","Psicólogo","Assistente social","Recursos humanos","Coach"],
+     tr:["Bakım personeli","Evde bakım görevlisi","Etkinlik sorumlusu","Müşteri danışmanı","Satış danışmanı","Resepsiyonist","Eğitim görevlisi","Refakatçi","Hemşire","Öğretmen","Psikolog","Sosyal hizmet uzmanı","İK uzmanı","Koç"],
+     ar:["مساعد رعاية صحية","مساعد رعاية منزلية","منشط أنشطة","مستشار عملاء","بائع","موظف استقبال","مربٍّ مختص","مرافق","ممرض","معلم","أخصائي نفسي","أخصائي اجتماعي","موظف موارد بشرية","مدرب"],
+     zh:["护理员","居家护理员","活动组织者","客户顾问","销售员","前台接待","教育辅导员","陪护人员","护士","教师","心理学家","社会工作者","人力资源专员","教练"]},
+  E:{fr:["Commercial","Téléconseiller","Chef d'équipe","Responsable de rayon","Agent immobilier","Animateur commercial","Chargé d'accueil","Manager","Entrepreneur","Directeur","Chef de projet","Négociateur","Consultant"],
+     en:["Sales representative","Telesales adviser","Team leader","Department manager","Estate agent","Sales promoter","Front-desk officer","Manager","Entrepreneur","Director","Project manager","Negotiator","Consultant"],
+     es:["Comercial","Teleoperador","Jefe de equipo","Responsable de sección","Agente inmobiliario","Promotor comercial","Responsable de recepción","Gerente","Emprendedor","Director","Jefe de proyecto","Negociador","Consultor"],
+     pt:["Comercial","Telemarketing","Chefe de equipa","Responsável de secção","Agente imobiliário","Promotor comercial","Responsável de receção","Gestor","Empreendedor","Diretor","Gestor de projetos","Negociador","Consultor"],
+     tr:["Satış temsilcisi","Telesatış danışmanı","Ekip lideri","Bölüm sorumlusu","Emlak danışmanı","Satış animatörü","Resepsiyon sorumlusu","Yönetici","Girişimci","Müdür","Proje yöneticisi","Müzakereci","Danışman"],
+     ar:["مندوب مبيعات","موظف مبيعات هاتفية","قائد فريق","مسؤول قسم","وسيط عقاري","منشط مبيعات","مسؤول استقبال","مدير","رائد أعمال","مدير عام","مدير مشروع","مفاوض","مستشار"],
+     zh:["销售代表","电话销售专员","团队负责人","部门主管","房产经纪人","促销专员","前台主管","经理","创业者","总监","项目经理","谈判专员","顾问"]},
+  C:{fr:["Secrétaire","Assistant administratif","Agent de saisie","Magasinier-gestionnaire","Facturier","Agent de tri","Gestionnaire de stock","Comptable","Contrôleur de gestion","Archiviste","Assistant RH","Gestionnaire paie"],
+     en:["Secretary","Administrative assistant","Data-entry clerk","Stock controller","Billing clerk","Sorting clerk","Stock manager","Accountant","Management controller","Archivist","HR assistant","Payroll officer"],
+     es:["Secretario","Asistente administrativo","Operador de datos","Gestor de almacén","Facturista","Clasificador","Gestor de inventario","Contable","Controller de gestión","Archivero","Asistente de RRHH","Gestor de nóminas"],
+     pt:["Secretário","Assistente administrativo","Operador de introdução de dados","Gestor de armazém","Faturista","Operador de triagem","Gestor de stock","Contabilista","Controller de gestão","Arquivista","Assistente de RH","Gestor de salários"],
+     tr:["Sekreter","İdari asistan","Veri giriş elemanı","Depo sorumlusu","Faturacı","Ayırma görevlisi","Stok sorumlusu","Muhasebeci","Yönetim denetçisi","Arşivci","İK asistanı","Bordro sorumlusu"],
+     ar:["سكرتير","مساعد إداري","مدخل بيانات","أمين مخزون","موظف فواتير","موظف فرز","مسؤول المخزون","محاسب","مراقب تسيير","أمين أرشيف","مساعد موارد بشرية","مسؤول رواتب"],
+     zh:["秘书","行政助理","数据录入员","仓库主管","开票员","分拣员","库存管理员","会计","管理会计","档案管理员","人事助理","薪资专员"]}
+};
+
+/* ===================== ÉTAT ===================== */
+const LANGS = ["fr","en","es","pt","tr","ar","zh"];
+let LANG = localStorage.getItem('so_lang');
+if(!LANGS.includes(LANG)) LANG = 'fr';
+let currentTab = "t1";
+const responses = {};
+let lastScores = null;     // scores du dernier calcul, pour réafficher dans une autre langue
+
+const T = k => (I18N[LANG]||I18N.fr)[k] || I18N.fr[k] || k;
+const L = o => (o && (o[LANG] || o.fr)) || '';
+const nameOf = k => L(NAMES[k]);
+
+/* ===================== LANGUE ===================== */
+function setLang(l){
+  if(!LANGS.includes(l)) l='fr';
+  LANG = l; localStorage.setItem('so_lang', l);
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l==='ar') ? 'rtl' : 'ltr';
+  document.title = T('h2') + ' · Studio Orientation';
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===l));
+  document.getElementById('backLbl').textContent = T('back');
+  document.getElementById('h2').textContent = T('h2');
+  document.getElementById('subtitle').textContent = T('subtitle');
+  document.getElementById('tabBtn1').textContent = '1. ' + L(TAB_TITLE.t1);
+  document.getElementById('tabBtn2').textContent = '2. ' + L(TAB_TITLE.t2);
+  document.getElementById('calculate-btn').textContent = T('calc');
+  document.getElementById('restart-btn').textContent = T('restart');
+  document.getElementById('resTitle').textContent = T('res_title');
+  document.getElementById('resAnalysis').textContent = T('res_analysis');
+  updateToggleBtn();
+  renderQuestions();
+  if(lastScores && document.getElementById('results-container').style.display==='block') displayResults(false);
+}
+
+function updateToggleBtn(){
+  const hidden = document.getElementById('vis-container').classList.contains('types-hidden');
+  document.getElementById('toggle-types-btn').textContent = hidden ? T('toggle_show') : T('toggle_hide');
+}
+
+/* ===================== QUESTIONNAIRE ===================== */
+function renderQuestions() {
+  const container = document.getElementById('questions-list');
+  const tab = TABS[currentTab];
+  container.innerHTML = tab.questions.map((q, idx)=>{
+    const a = responses[idx];
+    const catKey = q.cat==='interest' ? 'cat_interest' : (q.cat==='apt' ? 'cat_apt' : 'cat_value');
+    const catLbl = T(catKey);
+    return `
+      <div class="question-item">
+        <div class="question-type">${catLbl}<span class="type-label"> ${T('type_lbl')} ${q.type}</span></div>
+        <div class="question-text">${L(q.text)}</div>
+        <div class="answer-buttons">
+          <button class="answer-btn ${a==='oui'?'selected-oui':''}" onclick="answerQuestion(${idx}, 'oui')" style="color: var(--color-text-success);">${T('ans_yes')}</button>
+          <button class="answer-btn ${a==='maybe'?'selected-maybe':''}" onclick="answerQuestion(${idx}, 'maybe')" style="color: var(--color-text-warning);">${T('ans_maybe')}</button>
+          <button class="answer-btn ${a==='non'?'selected-non':''}" onclick="answerQuestion(${idx}, 'non')" style="color: var(--color-text-danger);">${T('ans_no')}</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function answerQuestion(idx, answer) {
+  responses[idx] = answer;
+  const items = document.querySelectorAll('#questions-list .question-item');
+  const buttons = items[idx].querySelectorAll('.answer-btn');
+  buttons.forEach(b => b.classList.remove('selected-oui', 'selected-maybe', 'selected-non'));
+  if (answer === 'oui') buttons[0].classList.add('selected-oui');
+  else if (answer === 'maybe') buttons[1].classList.add('selected-maybe');
+  else buttons[2].classList.add('selected-non');
+}
+
+function calculateProfile() {
+  const tab = TABS[currentTab];
+  const scores = {};
+  tab.questions.forEach(q => scores[q.type] = scores[q.type] ?? 0);
+  tab.questions.forEach((q, idx) => {
+    const response = responses[idx];
+    if (response === 'oui') scores[q.type] += 1;
+    else if (response === 'non') scores[q.type] -= 1;
+  });
+  return scores;
+}
+
+/* save = true : enregistre les résultats (uniquement au calcul) */
+function displayResults(save) {
+  const scores = calculateProfile();
+  lastScores = scores;
+  const tab = TABS[currentTab];
+  const scoresDisplay = document.getElementById('scores-display');
+  scoresDisplay.innerHTML = '';
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+
+  const cards = (types, letterStyle='') => types.forEach(type => {
+    const score = scores[type];
+    const percentage = ((score + 2) / 4) * 100;
+    const card = document.createElement('div');
+    card.className = 'score-card';
+    card.innerHTML = `
+      <div class="score-letter" style="${letterStyle}">${type}</div>
+      <div class="score-name">${nameOf(type)}</div>
+      <div class="score-bar"><div class="score-fill" style="width: ${Math.max(0, Math.min(100, percentage))}%"></div></div>
+      <div class="score-value">${score > 0 ? '+' : ''}${score}</div>`;
+    scoresDisplay.appendChild(card);
+  });
+
+  let html = '';
+  if (currentTab === "t1") {
+    cards(tab.groups.interet);
+    cards(tab.groups.aptitude);
+
+    const interetSorted = Object.entries(scores).filter(([k]) => tab.groups.interet.includes(k)).sort((a,b) => b[1]-a[1]);
+    const aptSorted = Object.entries(scores).filter(([k]) => tab.groups.aptitude.includes(k)).sort((a,b) => b[1]-a[1]);
+    const [p1, p2, p3] = [interetSorted[0][0], interetSorted[1][0], interetSorted[2][0]];
+    const code = p1 + p2 + p3;
+    const apts = aptSorted.slice(0,2).map(([k]) => nameOf(k)).join(T('sep'));
+    html += `<p style="margin:0 0 1rem 0;"><strong>${T('prof_code').replace('{code}', code)}</strong></p>`;
+    [p1,p2,p3].forEach(k=>{
+      html += `<p style="margin:0 0 0.5rem 0; font-size:13px;">• <strong>${k} - ${nameOf(k)}</strong> : ${L(DESC[k])}</p>`;
+    });
+    html += `<p style="margin:1rem 0 0.5rem 0; font-size:13px; color:var(--text-secondary);"><strong>${T('apt_dom')}</strong></p>`;
+    html += `<p style="margin:0 0 1rem 0; font-size:13px;">${apts}</p>`;
+    const jobs1 = (JOBS[p1] ? L2(JOBS[p1]) : []);
+    const jobs2 = (JOBS[p2] ? L2(JOBS[p2]) : []).slice(0, 3);
+    const allJobs = [...new Set([...jobs1, ...jobs2])].slice(0, 14);
+    html += `<p style="margin:1rem 0 0.5rem 0; font-size:13px; color:var(--text-secondary);"><strong>${T('jobs_title')}</strong></p>`;
+    html += `<div style="margin-bottom:1rem;">${allJobs.map(j => `<span class="job-tag">${j}</span>`).join(' ')}</div>`;
+    html += `<p style="margin:0; font-size:12px; color:var(--text-secondary); font-style:italic;">${T('jobs_note').replace('{p1}',p1).replace('{p2}',p2).replace('{apt}',apts)}</p>`;
+  } else {
+    cards(tab.groups.valeur, 'font-size:24px;');
+    const valSorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+    html += `<p style="margin:0 0 1rem 0;"><strong>${T('val_top')}</strong></p>`;
+    valSorted.slice(0,3).forEach(([k,v],i) => {
+      html += `<div class="value-row"><span class="value-name">${i+1}. ${nameOf(k)}</span><span style="font-size:13px; color:var(--text-secondary); direction:ltr;">${v > 0 ? '+' : ''}${v}</span></div>`;
+      html += `<p style="margin:0 0 0.75rem 0; font-size:13px; color:var(--text-secondary);">${L(DESC[k])}</p>`;
+    });
+    html += `<p style="margin:1rem 0 0; font-size:12px; color:var(--text-secondary); font-style:italic;">${T('val_note')}</p>`;
+
+    if (save) {
+      // Le bilan des valeurs est terminé : il alimente le tableau de bord
+      localStorage.setItem('valeurs_done', '1');
+      localStorage.setItem('valeurs_results', JSON.stringify({
+        top3: valSorted.slice(0,3).map(([k,v])=>({type:k, score:v})), date: new Date().toISOString()
+      }));
+    }
+  }
+
+  document.getElementById('interpretation-text').innerHTML = html;
+  document.getElementById('questionnaire-container').style.display = 'none';
+  document.getElementById('results-container').style.display = 'block';
+}
+
+/* Tableau de métiers dans la langue courante (repli sur le français) */
+function L2(obj){ return obj[LANG] || obj.fr; }
+
+/* ===================== ÉVÉNEMENTS ===================== */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTab = btn.dataset.tab;
+    Object.keys(responses).forEach(k => delete responses[k]);
+    lastScores = null;
+    document.getElementById('results-container').style.display = 'none';
+    document.getElementById('questionnaire-container').style.display = 'block';
+    renderQuestions();
+  });
+});
+
+document.getElementById('calculate-btn').addEventListener('click', ()=>displayResults(true));
+
+document.getElementById('restart-btn').addEventListener('click', () => {
+  Object.keys(responses).forEach(key => delete responses[key]);
+  lastScores = null;
+  renderQuestions();
+  document.getElementById('questionnaire-container').style.display = 'block';
+  document.getElementById('results-container').style.display = 'none';
+});
+
+document.getElementById('toggle-types-btn').addEventListener('click', () => {
+  document.getElementById('vis-container').classList.toggle('types-hidden');
+  updateToggleBtn();
+});
+
+/* ===================== DÉMARRAGE ===================== */
+document.getElementById('questionnaire-container').style.display = 'block';
+let THEME = localStorage.getItem('so_theme') || 'dark';
+document.documentElement.setAttribute('data-theme', THEME);
+function toggleTheme(){
+  THEME = THEME==='dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', THEME);
+  localStorage.setItem('so_theme', THEME);
+}
+setLang(LANG);
+</script>
+</body></html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test RIASEC · Studio Orientation</title>
+<style>
+  :root{
+    --bg:#0b0b0d;--surface:#111114;--surface-2:#17171c;--card:#1a1a20;--card-2:#20202a;
+    --border:#2a2a33;--border-strong:#3a3a47;--text:#f2f2f5;--text-dim:#9a9aa8;--text-mute:#6a6a7a;
+    --accent:#8b7cf6;--accent-soft:rgba(139,124,246,.14);
+    --green:#34d399;--amber:#fbbf24;--red:#f87171;--blue:#5b8def;
+    --radius:14px;--font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#f5f5f7;--surface:#fff;--surface-2:#fbfbfd;--card:#fff;--card-2:#f4f4f8;
+    --border:#e4e4ea;--border-strong:#d3d3dd;--text:#15151b;--text-dim:#5c5c6b;--text-mute:#8a8a99;
+    --accent:#6d5ce7;--accent-soft:rgba(109,92,231,.09);
+  }
+  /* Polices adaptées à l'arabe et au chinois */
+  html[lang="ar"]{--font:'Noto Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif}
+  html[lang="zh"]{--font:'PingFang SC','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  .topbar{display:flex;align-items:center;gap:14px;padding:13px 24px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+  .back{display:flex;align-items:center;gap:7px;color:var(--text-dim);font-size:13px;font-weight:550;padding:7px 11px;border-radius:8px;text-decoration:none}
+  .back:hover{background:var(--surface-2);color:var(--text)}
+  .arr{display:inline-block}
+  html[dir="rtl"] .arr{transform:scaleX(-1)}
+  .tb-title{font-size:14px;font-weight:620}
+  .tb-sub{font-size:11.5px;color:var(--text-mute)}
+  .spacer{flex:1}
+  .langs{display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:2px;flex-wrap:wrap}
+  .lang-btn{font-size:11px;font-weight:700;padding:5px 7px;border-radius:6px;color:var(--text-mute)}
+  .lang-btn:hover{color:var(--text)}
+  .lang-btn.active{background:var(--accent);color:#fff}
+  .icon-btn{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--text-dim);font-size:15px;border:1px solid transparent}
+  .icon-btn:hover{background:var(--surface-2);color:var(--text);border-color:var(--border)}
+
+  .wrap{max-width:780px;margin:0 auto;padding:26px 20px 80px}
+
+  .sticky-progress{position:sticky;top:62px;z-index:20;background:var(--bg);padding:10px 0 12px;margin-bottom:8px}
+  .track{height:6px;border-radius:4px;background:var(--border);overflow:hidden}
+  .fill{height:100%;width:0%;border-radius:4px;background:linear-gradient(90deg,#8b7cf6,#5b8def);transition:width .3s ease}
+  .pinfo{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-mute);margin-top:7px;gap:10px}
+
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin-bottom:14px}
+  h1{font-size:22px;font-weight:650;letter-spacing:-.5px;margin-bottom:7px}
+  .sub{font-size:13.5px;color:var(--text-dim);line-height:1.65}
+  .tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:5px 11px;border-radius:20px;margin-bottom:14px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:9px;font-size:13.5px;font-weight:600;border:1px solid var(--border);transition:.15s}
+  .btn:hover{background:var(--surface-2);border-color:var(--border-strong)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(139,124,246,.28)}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.wide{width:100%;padding:13px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .hidden{display:none!important}
+
+  /* questions */
+  .q{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:13px;transition:.2s}
+  .q.answered{border-color:rgba(139,124,246,.4)}
+  .q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;gap:10px}
+  .q-num{font-size:11px;font-weight:700;color:var(--text-mute);letter-spacing:.6px}
+  .q-dim{font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:20px;letter-spacing:.3px}
+  .q-text{font-size:14.5px;line-height:1.6;margin-bottom:16px;font-weight:500}
+  .q-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .ans{padding:11px 8px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);font-size:12.5px;font-weight:600;color:var(--text-dim);transition:.15s;display:flex;align-items:center;justify-content:center;gap:6px}
+  .ans:hover{border-color:var(--border-strong);color:var(--text)}
+  .ans.sel-yes{background:rgba(52,211,153,.14);border-color:var(--green);color:var(--green)}
+  .ans.sel-mid{background:rgba(251,191,36,.13);border-color:var(--amber);color:var(--amber)}
+  .ans.sel-no{background:rgba(248,113,113,.13);border-color:var(--red);color:var(--red)}
+
+  /* results */
+  .hero{text-align:center;padding:8px 0 4px}
+  .code{font-size:58px;font-weight:780;letter-spacing:2px;line-height:1;background:linear-gradient(90deg,#8b7cf6,#5b8def);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;direction:ltr}
+  .code-lbl{font-size:12px;color:var(--text-mute);margin-top:6px;letter-spacing:.4px}
+  .bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:24px 0}
+  .bar-item{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px}
+  .bar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+  .bar-letter{font-size:13px;font-weight:750;color:var(--accent);direction:ltr}
+  .bar-name{font-size:10.5px;color:var(--text-mute);text-align:end}
+  .bar-track{height:6px;border-radius:3px;background:var(--border);overflow:hidden;position:relative}
+  .bar-fill{height:100%;border-radius:3px;background:var(--accent);transition:width .6s ease}
+  .bar-item.top{border-color:rgba(139,124,246,.45);background:var(--accent-soft)}
+  .bar-val{font-size:10.5px;color:var(--text-mute);margin-top:6px;text-align:end;direction:ltr}
+
+  .block{background:var(--surface-2);border-radius:12px;padding:18px;margin-bottom:13px}
+  .block h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--text-mute);margin-bottom:12px}
+  .dim-row{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--border)}
+  .dim-row:last-child{border-bottom:none}
+  .dim-badge{width:30px;height:30px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:750;font-size:13px;flex-shrink:0;direction:ltr}
+  .dim-txt{font-size:12.5px;line-height:1.6;color:var(--text-dim)}
+  .dim-txt b{color:var(--text);display:block;margin-bottom:2px;font-size:13px}
+  .jobs{display:flex;flex-wrap:wrap;gap:7px}
+  .job{font-size:11.5px;padding:6px 11px;border-radius:20px;background:var(--card-2);border:1px solid var(--border);color:var(--text-dim)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .note{font-size:11.5px;color:var(--text-mute);line-height:1.6;margin-top:14px;font-style:italic}
+
+  @media(max-width:600px){
+    .q-actions{grid-template-columns:1fr}
+    .wrap{padding:18px 14px 60px}
+    .card{padding:20px 16px}
+    .code{font-size:44px}
+    .topbar{padding:12px 14px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="back" href="dashboard.html"><span class="arr">←</span> <span data-i18n="back">Bibliothèque</span></a>
+  <div>
+    <div class="tb-title" data-i18n="title">Test RIASEC</div>
+    <div class="tb-sub" id="tbSub" data-i18n="tb_sub">Profil d'intérêts professionnels</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="langs" id="langs">
+    <button class="lang-btn active" data-lang="fr" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+    <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+    <button class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button>
+    <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">AR</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+  <button class="icon-btn" onclick="toggleTheme()">◐</button>
+</div>
+
+<div class="wrap">
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="card">
+      <div class="tag">🧠 <span data-i18n="tag">Bilan · Projet &amp; Aspirations</span></div>
+      <h1 data-i18n="intro_t">Quels environnements vous attirent ?</h1>
+      <p class="sub" data-i18n="intro_s">36 affirmations, 3 réponses possibles : « Oui », « Je ne sais pas », « Non ». Il n'y a pas de bonne réponse : répondez selon ce que vous ressentez réellement, pas selon ce qui « ferait bien » sur un CV. Durée : 10 à 15 minutes.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+        <button class="btn primary" onclick="startTest()" data-i18n="begin">▶ Commencer le questionnaire</button>
+        <button class="btn" onclick="location.href='dashboard.html'" data-i18n="later">Plus tard</button>
+      </div>
+      <p class="note" data-i18n="intro_note">Vos réponses restent dans votre navigateur. Aucune donnée n'est envoyée.</p>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section id="quiz" class="hidden">
+    <div class="sticky-progress">
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <div class="pinfo">
+        <span><span data-i18n="answered">Répondu</span> : <b id="pAnswered" style="color:var(--text)">0 / 36</b></span>
+        <span id="pRemain">36 restantes</span>
+      </div>
+    </div>
+    <div id="questions"></div>
+    <div class="card" style="margin-top:18px">
+      <button class="btn primary wide" id="calcBtn" disabled onclick="compute()">
+        <span data-i18n="see_result">Voir mon profil →</span>
+      </button>
+      <p class="note" id="calcHint" data-i18n="calc_hint">Répondez à toutes les questions pour accéder au résultat.</p>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="res" class="hidden">
+    <div class="card">
+      <div class="tag">📊 <span data-i18n="r_tag">Votre profil</span></div>
+      <div class="hero">
+        <div class="code" id="rCode">—</div>
+        <div class="code-lbl" data-i18n="r_code_lbl">code RIASEC — vos trois dimensions dominantes</div>
+      </div>
+      <div class="bars" id="rBars"></div>
+
+      <div class="block">
+        <h4 data-i18n="r_three">Vos trois dimensions</h4>
+        <div id="rDims"></div>
+      </div>
+
+      <div class="block">
+        <h4 data-i18n="r_jobs">Pistes de métiers à explorer</h4>
+        <div class="jobs" id="rJobs"></div>
+      </div>
+
+      <div class="block" style="background:transparent;border:1px solid var(--border)">
+        <h4 data-i18n="r_next">Et maintenant ?</h4>
+        <p class="sub" style="font-size:12.5px" data-i18n="r_next_txt">Ce profil est un point de départ, pas une étiquette. Croisez-le avec vos valeurs professionnelles, vos contraintes réelles (mobilité, horaires, santé) et les offres de votre territoire. Un conseiller peut vous aider à le traduire en plan d'action.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" onclick="location.href='bilan_motrices.html'" data-i18n="r_motrices">🖱️ Passer au bilan motrices →</button>
+        <button class="btn" onclick="retake()" data-i18n="r_retake">↺ Refaire le test</button>
+        <button class="btn" onclick="location.href='resultats.html'" data-i18n="r_synth">Voir ma synthèse</button>
+      </div>
+      <p class="note" data-i18n="r_note">Outil d'aide à l'orientation. Il ne remplace pas un bilan de compétences réalisé avec un professionnel.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ===================== TRADUCTIONS DE L'INTERFACE ===================== */
+const I18N = {
+ fr:{back:"Bibliothèque",title:"Test RIASEC",tb_sub:"Profil d'intérêts professionnels",tag:"Bilan · Projet & Aspirations",
+  intro_t:"Quels environnements vous attirent ?",
+  intro_s:"36 affirmations, 3 réponses possibles : « Oui », « Je ne sais pas », « Non ». Il n'y a pas de bonne réponse : répondez selon ce que vous ressentez réellement, pas selon ce qui « ferait bien » sur un CV. Durée : 10 à 15 minutes.",
+  begin:"▶ Commencer le questionnaire",later:"Plus tard",
+  intro_note:"Vos réponses restent dans votre navigateur. Aucune donnée n'est envoyée.",
+  answered:"Répondu",remaining:"restantes",see_result:"Voir mon profil →",
+  calc_hint:"Répondez à toutes les questions pour accéder au résultat.",
+  r_tag:"Votre profil",r_code_lbl:"code RIASEC — vos trois dimensions dominantes",
+  r_three:"Vos trois dimensions",r_jobs:"Pistes de métiers à explorer",r_next:"Et maintenant ?",
+  r_next_txt:"Ce profil est un point de départ, pas une étiquette. Croisez-le avec vos valeurs professionnelles, vos contraintes réelles (mobilité, horaires, santé) et les offres de votre territoire. Un conseiller peut vous aider à le traduire en plan d'action.",
+  r_motrices:"🖱️ Passer au bilan motrices →",r_retake:"↺ Refaire le test",r_print:"Imprimer / PDF",r_synth:"Voir ma synthèse",
+  r_note:"Outil d'aide à l'orientation. Il ne remplace pas un bilan de compétences réalisé avec un professionnel.",
+  yes:"Oui",mid:"Je ne sais pas",no:"Non",q:"Question",
+  dim_R:"Réaliste",dim_I:"Investigateur",dim_A:"Artistique",dim_S:"Social",dim_E:"Entreprenant",dim_C:"Conventionnel",
+  d_R:"Vous aimez les activités concrètes, manuelles ou techniques : manipuler, construire, réparer, travailler en extérieur.",
+  d_I:"Vous aimez chercher, comprendre, analyser et résoudre des problèmes complexes. Apprendre est un moteur.",
+  d_A:"Vous aimez créer, imaginer, exprimer une sensibilité. L'originalité et l'esthétique comptent pour vous.",
+  d_S:"Vous aimez aider, écouter, transmettre, prendre soin. Le contact humain donne du sens à votre travail.",
+  d_E:"Vous aimez convaincre, diriger, relever des défis et assumer des responsabilités.",
+  d_C:"Vous aimez organiser, classer, vérifier, suivre des procédures avec rigueur et méthode."},
+
+ en:{back:"Library",title:"RIASEC test",tb_sub:"Career interest profile",tag:"Assessment · Project & Aspirations",
+  intro_t:"Which environments appeal to you?",
+  intro_s:"36 statements, 3 possible answers: “Yes”, “Not sure”, “No”. There is no right answer: reply from what you genuinely feel, not from what would look good on a CV. Duration: 10 to 15 minutes.",
+  begin:"▶ Start the questionnaire",later:"Later",
+  intro_note:"Your answers stay in your browser. No data is sent.",
+  answered:"Answered",remaining:"remaining",see_result:"See my profile →",
+  calc_hint:"Answer every question to unlock your result.",
+  r_tag:"Your profile",r_code_lbl:"RIASEC code — your three dominant dimensions",
+  r_three:"Your three dimensions",r_jobs:"Career paths to explore",r_next:"What next?",
+  r_next_txt:"This profile is a starting point, not a label. Cross it with your work values, your real constraints (mobility, hours, health) and local job offers. An adviser can help turn it into an action plan.",
+  r_motrices:"🖱️ Go to the motor-skills assessment →",r_retake:"↺ Retake the test",r_print:"Print / PDF",r_synth:"View my summary",
+  r_note:"Career guidance tool. It does not replace a skills assessment carried out with a professional.",
+  yes:"Yes",mid:"Not sure",no:"No",q:"Question",
+  dim_R:"Realistic",dim_I:"Investigative",dim_A:"Artistic",dim_S:"Social",dim_E:"Enterprising",dim_C:"Conventional",
+  d_R:"You enjoy concrete, manual or technical activities: handling, building, repairing, working outdoors.",
+  d_I:"You enjoy researching, understanding, analysing and solving complex problems. Learning drives you.",
+  d_A:"You enjoy creating, imagining, expressing sensitivity. Originality and aesthetics matter to you.",
+  d_S:"You enjoy helping, listening, teaching, caring. Human contact gives your work meaning.",
+  d_E:"You enjoy persuading, leading, taking on challenges and responsibility.",
+  d_C:"You enjoy organising, sorting, checking and following procedures with rigour and method."},
+
+ es:{back:"Biblioteca",title:"Prueba RIASEC",tb_sub:"Perfil de intereses profesionales",tag:"Evaluación · Proyecto y Aspiraciones",
+  intro_t:"¿Qué entornos le atraen?",
+  intro_s:"36 afirmaciones, 3 respuestas posibles: «Sí», «No sé», «No». No hay respuesta correcta: responda según lo que siente realmente. Duración: 10 a 15 minutos.",
+  begin:"▶ Comenzar el cuestionario",later:"Más tarde",
+  intro_note:"Sus respuestas permanecen en su navegador. No se envían datos.",
+  answered:"Respondido",remaining:"restantes",see_result:"Ver mi perfil →",
+  calc_hint:"Responda todas las preguntas para desbloquear el resultado.",
+  r_tag:"Su perfil",r_code_lbl:"código RIASEC — sus tres dimensiones dominantes",
+  r_three:"Sus tres dimensiones",r_jobs:"Posibles profesiones",r_next:"¿Y ahora?",
+  r_next_txt:"Este perfil es un punto de partida, no una etiqueta. Crúcelo con sus valores, sus limitaciones reales y las ofertas de su territorio. Un asesor puede ayudarle a convertirlo en un plan de acción.",
+  r_motrices:"🖱️ Ir a la evaluación motriz →",r_retake:"↺ Repetir la prueba",r_print:"Imprimir / PDF",r_synth:"Ver mi síntesis",
+  r_note:"Herramienta de orientación. No sustituye una evaluación de competencias con un profesional.",
+  yes:"Sí",mid:"No sé",no:"No",q:"Pregunta",
+  dim_R:"Realista",dim_I:"Investigador",dim_A:"Artístico",dim_S:"Social",dim_E:"Emprendedor",dim_C:"Convencional",
+  d_R:"Le gustan las actividades concretas, manuales o técnicas: manipular, construir, reparar, trabajar al aire libre.",
+  d_I:"Le gusta investigar, comprender, analizar y resolver problemas complejos. Aprender le motiva.",
+  d_A:"Le gusta crear, imaginar, expresar sensibilidad. La originalidad y la estética le importan.",
+  d_S:"Le gusta ayudar, escuchar, transmitir, cuidar. El contacto humano da sentido a su trabajo.",
+  d_E:"Le gusta convencer, dirigir, asumir retos y responsabilidades.",
+  d_C:"Le gusta organizar, clasificar, verificar y seguir procedimientos con rigor y método."},
+
+ pt:{back:"Biblioteca",title:"Teste RIASEC",tb_sub:"Perfil de interesses profissionais",tag:"Avaliação · Projeto e Aspirações",
+  intro_t:"Que ambientes o atraem?",
+  intro_s:"36 afirmações, 3 respostas possíveis: «Sim», «Não sei», «Não». Não há resposta certa: responda segundo o que realmente sente, e não segundo o que ficaria bem num CV. Duração: 10 a 15 minutos.",
+  begin:"▶ Começar o questionário",later:"Mais tarde",
+  intro_note:"As suas respostas ficam no seu navegador. Nenhum dado é enviado.",
+  answered:"Respondida",remaining:"restantes",see_result:"Ver o meu perfil →",
+  calc_hint:"Responda a todas as perguntas para aceder ao resultado.",
+  r_tag:"O seu perfil",r_code_lbl:"código RIASEC — as suas três dimensões dominantes",
+  r_three:"As suas três dimensões",r_jobs:"Pistas de profissões a explorar",r_next:"E agora?",
+  r_next_txt:"Este perfil é um ponto de partida, não um rótulo. Cruze-o com os seus valores profissionais, as suas limitações reais (mobilidade, horários, saúde) e as ofertas da sua região. Um conselheiro pode ajudá-lo a transformá-lo num plano de ação.",
+  r_motrices:"🖱️ Passar à avaliação motora →",r_retake:"↺ Refazer o teste",r_print:"Imprimir / PDF",r_synth:"Ver a minha síntese",
+  r_note:"Ferramenta de orientação. Não substitui um balanço de competências realizado com um profissional.",
+  yes:"Sim",mid:"Não sei",no:"Não",q:"Pergunta",
+  dim_R:"Realista",dim_I:"Investigador",dim_A:"Artístico",dim_S:"Social",dim_E:"Empreendedor",dim_C:"Convencional",
+  d_R:"Gosta de atividades concretas, manuais ou técnicas: manipular, construir, reparar, trabalhar ao ar livre.",
+  d_I:"Gosta de investigar, compreender, analisar e resolver problemas complexos. Aprender é um motor para si.",
+  d_A:"Gosta de criar, imaginar e exprimir sensibilidade. A originalidade e a estética são importantes para si.",
+  d_S:"Gosta de ajudar, ouvir, transmitir e cuidar. O contacto humano dá sentido ao seu trabalho.",
+  d_E:"Gosta de convencer, dirigir, enfrentar desafios e assumir responsabilidades.",
+  d_C:"Gosta de organizar, classificar, verificar e seguir procedimentos com rigor e método."},
+
+ tr:{back:"Kütüphane",title:"RIASEC testi",tb_sub:"Mesleki ilgi profili",tag:"Değerlendirme · Proje ve Hedefler",
+  intro_t:"Hangi ortamlar sizi çekiyor?",
+  intro_s:"36 ifade, 3 olası yanıt: “Evet”, “Emin değilim”, “Hayır”. Doğru bir yanıt yoktur: CV'de iyi görünecek olana göre değil, gerçekten hissettiğinize göre yanıtlayın. Süre: 10 ila 15 dakika.",
+  begin:"▶ Ankete başla",later:"Daha sonra",
+  intro_note:"Yanıtlarınız tarayıcınızda kalır. Hiçbir veri gönderilmez.",
+  answered:"Yanıtlanan",remaining:"kaldı",see_result:"Profilimi gör →",
+  calc_hint:"Sonucu görmek için tüm soruları yanıtlayın.",
+  r_tag:"Profiliniz",r_code_lbl:"RIASEC kodu — baskın üç boyutunuz",
+  r_three:"Üç boyutunuz",r_jobs:"Keşfedilecek meslek önerileri",r_next:"Şimdi ne?",
+  r_next_txt:"Bu profil bir etiket değil, bir başlangıç noktasıdır. Mesleki değerlerinizle, gerçek kısıtlarınızla (hareket kabiliyeti, çalışma saatleri, sağlık) ve bölgenizdeki iş fırsatlarıyla birlikte değerlendirin. Bir danışman bunu bir eylem planına dönüştürmenize yardımcı olabilir.",
+  r_motrices:"🖱️ Motor beceri değerlendirmesine geç →",r_retake:"↺ Testi tekrarla",r_print:"Yazdır / PDF",r_synth:"Özetimi gör",
+  r_note:"Mesleki yönlendirme aracıdır. Bir uzmanla yapılan yetkinlik değerlendirmesinin yerini tutmaz.",
+  yes:"Evet",mid:"Emin değilim",no:"Hayır",q:"Soru",
+  dim_R:"Gerçekçi",dim_I:"Araştırmacı",dim_A:"Sanatsal",dim_S:"Sosyal",dim_E:"Girişimci",dim_C:"Geleneksel",
+  d_R:"Somut, elle yapılan veya teknik etkinlikleri seversiniz: kullanmak, inşa etmek, onarmak, açık havada çalışmak.",
+  d_I:"Araştırmayı, anlamayı, analiz etmeyi ve karmaşık sorunları çözmeyi seversiniz. Öğrenmek sizi harekete geçirir.",
+  d_A:"Yaratmayı, hayal etmeyi ve duyarlılığınızı ifade etmeyi seversiniz. Özgünlük ve estetik sizin için önemlidir.",
+  d_S:"Yardım etmeyi, dinlemeyi, bilgi aktarmayı ve ilgilenmeyi seversiniz. İnsan teması işinize anlam katar.",
+  d_E:"İkna etmeyi, yönetmeyi, zorluklara meydan okumayı ve sorumluluk almayı seversiniz.",
+  d_C:"Düzenlemeyi, sınıflandırmayı, kontrol etmeyi ve prosedürleri titizlik ve yöntemle izlemeyi seversiniz."},
+
+ ar:{back:"المكتبة",title:"اختبار RIASEC",tb_sub:"ملف الاهتمامات المهنية",tag:"تقييم · المشروع والتطلعات",
+  intro_t:"ما البيئات التي تجذبك؟",
+  intro_s:"36 عبارة، و3 إجابات ممكنة: «نعم»، «لست متأكدًا»، «لا». لا توجد إجابة صحيحة واحدة: أجب بحسب ما تشعر به فعلًا، لا بحسب ما يبدو حسنًا في السيرة الذاتية. المدة: من 10 إلى 15 دقيقة.",
+  begin:"▶ ابدأ الاستبيان",later:"لاحقًا",
+  intro_note:"تبقى إجاباتك في متصفحك. لا تُرسل أي بيانات.",
+  answered:"تمت الإجابة",remaining:"متبقية",see_result:"عرض ملفي ←",
+  calc_hint:"أجب عن جميع الأسئلة للوصول إلى النتيجة.",
+  r_tag:"ملفك",r_code_lbl:"رمز RIASEC — أبعادك الثلاثة الغالبة",
+  r_three:"أبعادك الثلاثة",r_jobs:"مسارات مهنية مقترحة للاستكشاف",r_next:"ماذا بعد؟",
+  r_next_txt:"هذا الملف نقطة انطلاق وليس تصنيفًا نهائيًا. قارنه بقيمك المهنية وقيودك الواقعية (التنقل، ساعات العمل، الصحة) وبفرص العمل في منطقتك. يمكن لمستشار أن يساعدك في تحويله إلى خطة عمل.",
+  r_motrices:"🖱️ الانتقال إلى تقييم المهارات الحركية ←",r_retake:"↺ أعد الاختبار",r_print:"طباعة / PDF",r_synth:"عرض ملخصي",
+  r_note:"أداة للتوجيه المهني. لا تحل محل تقييم الكفاءات الذي يجريه مختص.",
+  yes:"نعم",mid:"لست متأكدًا",no:"لا",q:"السؤال",
+  dim_R:"الواقعي",dim_I:"الاستقصائي",dim_A:"الفني",dim_S:"الاجتماعي",dim_E:"الريادي",dim_C:"التقليدي",
+  d_R:"تحب الأنشطة الملموسة واليدوية أو التقنية: المناولة والبناء والإصلاح والعمل في الهواء الطلق.",
+  d_I:"تحب البحث والفهم والتحليل وحل المشكلات المعقدة. التعلم محرّكك.",
+  d_A:"تحب الإبداع والتخيل والتعبير عن حساسيتك. الأصالة والجمال مهمان بالنسبة إليك.",
+  d_S:"تحب المساعدة والاستماع والتعليم والرعاية. التواصل الإنساني يمنح عملك معنى.",
+  d_E:"تحب الإقناع والقيادة ومواجهة التحديات وتحمل المسؤوليات.",
+  d_C:"تحب التنظيم والتصنيف والتحقق واتباع الإجراءات بدقة ومنهجية."},
+
+ zh:{back:"测评库",title:"RIASEC 测评",tb_sub:"职业兴趣画像",tag:"测评 · 职业规划与志向",
+  intro_t:"哪些环境吸引您？",
+  intro_s:"共 36 条陈述，每题可选：“是”“不确定”“否”。没有标准答案：请依据您真实的感受作答，而不是依据简历上“看起来好”的回答。时长：10 至 15 分钟。",
+  begin:"▶ 开始问卷",later:"稍后再说",
+  intro_note:"您的回答仅保存在浏览器中，不会发送任何数据。",
+  answered:"已答",remaining:"题未答",see_result:"查看我的画像 →",
+  calc_hint:"请回答全部题目以查看结果。",
+  r_tag:"您的画像",r_code_lbl:"RIASEC 代码——您的三个主导维度",
+  r_three:"您的三个维度",r_jobs:"可以探索的职业方向",r_next:"接下来做什么？",
+  r_next_txt:"此画像是一个起点，而不是标签。请结合您的职业价值观、实际限制（如流动性、工作时间、健康状况）以及您所在地区的岗位机会综合考虑。顾问可以帮助您将其转化为行动计划。",
+  r_motrices:"🖱️ 进入鼠标操作测评 →",r_retake:"↺ 重新测评",r_print:"打印 / PDF",r_synth:"查看我的综合结果",
+  r_note:"这是职业辅导工具，不能替代与专业人士进行的能力评估。",
+  yes:"是",mid:"不确定",no:"否",q:"题目",
+  dim_R:"现实型",dim_I:"研究型",dim_A:"艺术型",dim_S:"社会型",dim_E:"企业型",dim_C:"常规型",
+  d_R:"您喜欢具体的、动手或技术性的活动：操作、建造、维修、户外工作。",
+  d_I:"您喜欢探究、理解、分析并解决复杂问题。学习是您的动力。",
+  d_A:"您喜欢创造、想象并表达感受。独创性和美感对您很重要。",
+  d_S:"您喜欢助人、倾听、传授与关怀。与人的接触让您的工作更有意义。",
+  d_E:"您喜欢说服他人、带领团队、迎接挑战并勇于担当。",
+  d_C:"您喜欢以严谨和条理的方式进行组织、分类、核验并遵循流程。"}
+};
+
+/* ===================== QUESTIONS (36) ===================== */
+const DIMS = ['R','I','A','S','E','C'];
+
+const QS = [
+  {d:'R', text:{fr:"J'aime effectuer des tâches pratiques et voir le résultat concret de mon travail.",en:"I like doing practical tasks and seeing the concrete result of my work.",es:"Me gusta realizar tareas prácticas y ver el resultado concreto de mi trabajo.",pt:"Gosto de fazer tarefas práticas e ver o resultado concreto do meu trabalho.",tr:"Pratik işler yapmayı ve işimin somut sonucunu görmeyi severim.",ar:"أحب القيام بمهام عملية ورؤية النتيجة الملموسة لعملي.",zh:"我喜欢做实际操作的工作，并能看到工作的具体成果。"}},
+  {d:'I', text:{fr:"J'aime faire du travail intellectuel et apprendre de nouvelles choses.",en:"I like intellectual work and learning new things.",es:"Me gusta el trabajo intelectual y aprender cosas nuevas.",pt:"Gosto de trabalho intelectual e de aprender coisas novas.",tr:"Zihinsel çalışmayı ve yeni şeyler öğrenmeyi severim.",ar:"أحب العمل الفكري وتعلم أشياء جديدة.",zh:"我喜欢需要动脑的工作，也喜欢学习新事物。"}},
+  {d:'A', text:{fr:"J'aime utiliser mon imagination au quotidien.",en:"I like using my imagination every day.",es:"Me gusta usar mi imaginación a diario.",pt:"Gosto de usar a minha imaginação no dia a dia.",tr:"Günlük hayatta hayal gücümü kullanmayı severim.",ar:"أحب استخدام خيالي في حياتي اليومية.",zh:"我喜欢在日常中运用想象力。"}},
+  {d:'S', text:{fr:"J'aime prendre soin des autres, physiquement et/ou psychologiquement.",en:"I like caring for others, physically and/or psychologically.",es:"Me gusta cuidar de los demás, física y/o psicológicamente.",pt:"Gosto de cuidar dos outros, física e/ou psicologicamente.",tr:"Başkalarına fiziksel ve/veya psikolojik olarak bakmayı severim.",ar:"أحب الاعتناء بالآخرين جسديًا و/أو نفسيًا.",zh:"我喜欢在身体和/或心理上照顾他人。"}},
+  {d:'E', text:{fr:"J'aime négocier, argumenter et influencer les autres en faisant preuve de leadership.",en:"I like negotiating, arguing and influencing others with leadership.",es:"Me gusta negociar, argumentar e influir en los demás con liderazgo.",pt:"Gosto de negociar, argumentar e influenciar os outros com liderança.",tr:"Liderlik göstererek müzakere etmeyi, savunmayı ve başkalarını etkilemeyi severim.",ar:"أحب التفاوض والحجاج والتأثير في الآخرين بروح قيادية.",zh:"我喜欢以领导力去谈判、论证并影响他人。"}},
+  {d:'C', text:{fr:"J'aime effectuer mon travail selon des consignes claires et précises.",en:"I like doing my work according to clear, precise instructions.",es:"Me gusta realizar mi trabajo según instrucciones claras y precisas.",pt:"Gosto de fazer o meu trabalho segundo instruções claras e precisas.",tr:"İşimi açık ve kesin talimatlara göre yapmayı severim.",ar:"أحب إنجاز عملي وفق تعليمات واضحة ودقيقة.",zh:"我喜欢按照清晰、准确的指令完成工作。"}},
+  {d:'R', text:{fr:"J'aime me servir d'objets, d'outils ou de machines pour effectuer des tâches manuelles.",en:"I like using objects, tools or machines for manual tasks.",es:"Me gusta usar objetos, herramientas o máquinas para tareas manuales.",pt:"Gosto de usar objetos, ferramentas ou máquinas para tarefas manuais.",tr:"Elle yapılan işler için nesne, alet veya makine kullanmayı severim.",ar:"أحب استخدام الأدوات والآلات في المهام اليدوية.",zh:"我喜欢使用工具或机器完成手工任务。"}},
+  {d:'I', text:{fr:"J'aime me documenter, observer et analyser divers éléments et situations.",en:"I like researching, observing and analysing various elements and situations.",es:"Me gusta documentarme, observar y analizar diversos elementos y situaciones.",pt:"Gosto de pesquisar, observar e analisar elementos e situações diversas.",tr:"Çeşitli unsurları ve durumları araştırmayı, gözlemlemeyi ve analiz etmeyi severim.",ar:"أحب البحث والملاحظة وتحليل عناصر وأوضاع متنوعة.",zh:"我喜欢调研、观察并分析各种事物和情境。"}},
+  {d:'A', text:{fr:"J'aime l'aventure, le changement, la nouveauté et la diversité.",en:"I like adventure, change, novelty and diversity.",es:"Me gustan la aventura, el cambio, la novedad y la diversidad.",pt:"Gosto de aventura, mudança, novidade e diversidade.",tr:"Macerayı, değişimi, yeniliği ve çeşitliliği severim.",ar:"أحب المغامرة والتغيير والجديد والتنوع.",zh:"我喜欢冒险、变化、新鲜事物和多样性。"}},
+  {d:'S', text:{fr:"J'aime les tâches relationnelles : écouter, conseiller, informer, éduquer, animer.",en:"I like relational tasks: listening, advising, informing, educating, facilitating.",es:"Me gustan las tareas relacionales: escuchar, aconsejar, informar, educar, animar.",pt:"Gosto de tarefas relacionais: ouvir, aconselhar, informar, educar, animar.",tr:"İlişki odaklı işleri severim: dinlemek, danışmanlık yapmak, bilgilendirmek, eğitmek, etkinlik yönetmek.",ar:"أحب المهام القائمة على العلاقات: الاستماع، والإرشاد، والإعلام، والتعليم، والتنشيط.",zh:"我喜欢与人打交道的工作：倾听、咨询、告知、教育、组织活动。"}},
+  {d:'E', text:{fr:"J'aime être responsable d'un groupe, donner les directives et prendre les décisions.",en:"I like being in charge of a group, giving directions and making decisions.",es:"Me gusta ser responsable de un grupo, dar directrices y tomar decisiones.",pt:"Gosto de ser responsável por um grupo, dar orientações e tomar decisões.",tr:"Bir grubun sorumluluğunu almayı, yönergeler vermeyi ve karar almayı severim.",ar:"أحب أن أكون مسؤولًا عن مجموعة، وأن أوجّه وأتخذ القرارات.",zh:"我喜欢负责一个团队，给出指示并做出决策。"}},
+  {d:'C', text:{fr:"J'aime avoir une routine et exécuter des tâches que je connais bien.",en:"I like having a routine and performing tasks I know well.",es:"Me gusta tener una rutina y realizar tareas que conozco bien.",pt:"Gosto de ter uma rotina e de executar tarefas que conheço bem.",tr:"Bir rutinim olmasını ve iyi bildiğim görevleri yapmayı severim.",ar:"أحب أن يكون لي روتين، وأن أنفذ مهامًا أعرفها جيدًا.",zh:"我喜欢有规律的节奏，并执行自己熟悉的任务。"}},
+  {d:'R', text:{fr:"J'aime les activités de plein air, le sport ou les travaux physiques.",en:"I like outdoor activities, sport or physical work.",es:"Me gustan las actividades al aire libre, el deporte o el trabajo físico.",pt:"Gosto de atividades ao ar livre, desporto ou trabalhos físicos.",tr:"Açık hava etkinliklerini, sporu veya fiziksel işleri severim.",ar:"أحب الأنشطة في الهواء الطلق والرياضة والأعمال البدنية.",zh:"我喜欢户外活动、运动或体力劳动。"}},
+  {d:'I', text:{fr:"J'aime les sciences, les mathématiques ou toute démarche scientifique.",en:"I like science, mathematics or any scientific approach.",es:"Me gustan las ciencias, las matemáticas o cualquier enfoque científico.",pt:"Gosto de ciências, matemática ou de qualquer abordagem científica.",tr:"Bilimi, matematiği veya her türlü bilimsel yaklaşımı severim.",ar:"أحب العلوم والرياضيات وأي منهج علمي.",zh:"我喜欢科学、数学或任何科学方法。"}},
+  {d:'A', text:{fr:"J'aime créer et/ou interpréter des œuvres artistiques (écriture, design, musique).",en:"I like creating and/or performing artistic works (writing, design, music).",es:"Me gusta crear y/o interpretar obras artísticas (escritura, diseño, música).",pt:"Gosto de criar e/ou interpretar obras artísticas (escrita, design, música).",tr:"Sanatsal eserler yaratmayı ve/veya icra etmeyi severim (yazarlık, tasarım, müzik).",ar:"أحب إبداع الأعمال الفنية و/أو أدائها (الكتابة، التصميم، الموسيقى).",zh:"我喜欢创作和/或演绎艺术作品（写作、设计、音乐）。"}},
+  {d:'S', text:{fr:"J'aime répondre aux besoins des autres, les aider, les comprendre et les soutenir.",en:"I like meeting others' needs, helping, understanding and supporting them.",es:"Me gusta responder a las necesidades de los demás, ayudarles y apoyarles.",pt:"Gosto de responder às necessidades dos outros, ajudá-los, compreendê-los e apoiá-los.",tr:"Başkalarının ihtiyaçlarını karşılamayı, onlara yardım etmeyi, onları anlamayı ve desteklemeyi severim.",ar:"أحب تلبية احتياجات الآخرين ومساعدتهم وفهمهم ودعمهم.",zh:"我喜欢回应他人的需求，帮助、理解并支持他们。"}},
+  {d:'E', text:{fr:"J'aime l'administration, la politique, l'économie et/ou les finances.",en:"I like administration, politics, economics and/or finance.",es:"Me gustan la administración, la política, la economía y/o las finanzas.",pt:"Gosto de administração, política, economia e/ou finanças.",tr:"Yönetim, politika, ekonomi ve/veya finans ilgilerimi çeker.",ar:"أحب الإدارة والسياسة والاقتصاد و/أو المالية.",zh:"我喜欢管理、政治、经济和/或金融。"}},
+  {d:'C', text:{fr:"J'aime travailler dans un environnement structuré et calme.",en:"I like working in a structured, calm environment.",es:"Me gusta trabajar en un entorno estructurado y tranquilo.",pt:"Gosto de trabalhar num ambiente estruturado e calmo.",tr:"Düzenli ve sakin bir ortamda çalışmayı severim.",ar:"أحب العمل في بيئة منظمة وهادئة.",zh:"我喜欢在结构清晰、安静的环境中工作。"}},
+  {d:'R', text:{fr:"J'aime les activités qui comportent un certain risque et procurent des sensations fortes.",en:"I like activities that involve some risk and give a thrill.",es:"Me gustan las actividades con cierto riesgo que producen emociones fuertes.",pt:"Gosto de atividades com algum risco e que proporcionem sensações fortes.",tr:"Biraz risk içeren ve heyecan veren etkinlikleri severim.",ar:"أحب الأنشطة التي تنطوي على بعض المخاطرة وتمنح إثارة.",zh:"我喜欢有一定风险、能带来刺激感的活动。"}},
+  {d:'I', text:{fr:"J'aime étudier des phénomènes en faisant des recherches.",en:"I like studying phenomena through research.",es:"Me gusta estudiar fenómenos mediante la investigación.",pt:"Gosto de estudar fenómenos através da investigação.",tr:"Olguları araştırarak incelemeyi severim.",ar:"أحب دراسة الظواهر من خلال البحث.",zh:"我喜欢通过研究来探索各种现象。"}},
+  {d:'A', text:{fr:"J'aime réaliser des tâches créatives et diversifiées qui me sortent de la routine.",en:"I like creative, varied tasks that break the routine.",es:"Me gustan las tareas creativas y variadas que rompen la rutina.",pt:"Gosto de tarefas criativas e variadas que quebram a rotina.",tr:"Rutini bozan yaratıcı ve çeşitli görevleri severim.",ar:"أحب المهام الإبداعية والمتنوعة التي تكسر الروتين.",zh:"我喜欢能打破常规的创意性、多样化任务。"}},
+  {d:'S', text:{fr:"J'aime participer à des activités sociales et prendre part à leur organisation.",en:"I like taking part in social activities and helping organise them.",es:"Me gusta participar en actividades sociales y en su organización.",pt:"Gosto de participar em atividades sociais e na sua organização.",tr:"Sosyal etkinliklere katılmayı ve bunların organizasyonuna destek olmayı severim.",ar:"أحب المشاركة في الأنشطة الاجتماعية والمساهمة في تنظيمها.",zh:"我喜欢参与社会活动，并协助组织。"}},
+  {d:'E', text:{fr:"J'aime prendre part à des projets et avoir des responsabilités importantes.",en:"I like being part of projects and holding significant responsibility.",es:"Me gusta participar en proyectos y tener responsabilidades importantes.",pt:"Gosto de participar em projetos e ter responsabilidades importantes.",tr:"Projelerde yer almayı ve önemli sorumluluklar üstlenmeyi severim.",ar:"أحب المشاركة في المشاريع وتحمل مسؤوليات مهمة.",zh:"我喜欢参与项目并承担重要职责。"}},
+  {d:'C', text:{fr:"J'aime les tâches liées à l'organisation d'espaces, de documents et de données.",en:"I like tasks involving the organisation of spaces, documents and data.",es:"Me gustan las tareas de organización de espacios, documentos y datos.",pt:"Gosto de tarefas de organização de espaços, documentos e dados.",tr:"Alanların, belgelerin ve verilerin düzenlenmesiyle ilgili işleri severim.",ar:"أحب المهام المتعلقة بتنظيم المساحات والمستندات والبيانات.",zh:"我喜欢整理空间、文件和数据的工作。"}},
+  {d:'R', text:{fr:"J'aime utiliser mon discernement pour trouver des solutions pratiques à des problèmes concrets.",en:"I like using judgement to find practical solutions to concrete problems.",es:"Me gusta usar mi criterio para hallar soluciones prácticas a problemas concretos.",pt:"Gosto de usar o meu discernimento para encontrar soluções práticas para problemas concretos.",tr:"Somut sorunlara pratik çözümler bulmak için sağduyumu kullanmayı severim.",ar:"أحب استخدام حسي العملي لإيجاد حلول عملية لمشكلات ملموسة.",zh:"我喜欢运用判断力，为具体问题找到切实可行的解决办法。"}},
+  {d:'I', text:{fr:"J'aime réfléchir pour trouver des solutions à des problèmes complexes et abstraits.",en:"I like thinking through solutions to complex, abstract problems.",es:"Me gusta reflexionar para encontrar soluciones a problemas complejos y abstractos.",pt:"Gosto de refletir para encontrar soluções para problemas complexos e abstratos.",tr:"Karmaşık ve soyut sorunlara çözüm bulmak için düşünmeyi severim.",ar:"أحب التفكير لإيجاد حلول لمشكلات معقدة ومجردة.",zh:"我喜欢深入思考，解决复杂而抽象的问题。"}},
+  {d:'A', text:{fr:"J'aime mettre en valeur les arts et la culture.",en:"I like promoting arts and culture.",es:"Me gusta valorar las artes y la cultura.",pt:"Gosto de valorizar as artes e a cultura.",tr:"Sanatı ve kültürü öne çıkarmayı severim.",ar:"أحب إبراز الفنون والثقافة.",zh:"我喜欢推广艺术与文化。"}},
+  {d:'S', text:{fr:"J'aime étudier l'être humain dans son comportement individuel ou en société.",en:"I like studying human behaviour, individually or in society.",es:"Me gusta estudiar el comportamiento humano, individual o en sociedad.",pt:"Gosto de estudar o ser humano, no seu comportamento individual ou em sociedade.",tr:"İnsanı bireysel ya da toplumsal davranışları içinde incelemeyi severim.",ar:"أحب دراسة الإنسان في سلوكه الفردي أو المجتمعي.",zh:"我喜欢研究人的个体行为或社会行为。"}},
+  {d:'E', text:{fr:"J'aime relever des défis, gérer les risques et composer avec les imprévus.",en:"I like taking on challenges, managing risk and handling the unexpected.",es:"Me gusta asumir retos, gestionar riesgos y lidiar con lo imprevisto.",pt:"Gosto de enfrentar desafios, gerir riscos e lidar com o imprevisto.",tr:"Zorluklarla yüzleşmeyi, riskleri yönetmeyi ve beklenmedik durumlarla başa çıkmayı severim.",ar:"أحب مواجهة التحديات وإدارة المخاطر والتعامل مع المفاجآت.",zh:"我喜欢迎接挑战、管理风险，并应对突发情况。"}},
+  {d:'C', text:{fr:"J'aime les activités qui demandent de la précision et de la méthode.",en:"I like activities requiring precision and method.",es:"Me gustan las actividades que exigen precisión y método.",pt:"Gosto de atividades que exigem precisão e método.",tr:"Hassasiyet ve yöntem gerektiren işleri severim.",ar:"أحب الأنشطة التي تتطلب الدقة والمنهجية.",zh:"我喜欢需要精确和条理的工作。"}},
+  {d:'R', text:{fr:"J'aime travailler avec mes mains et créer des choses tangibles.",en:"I like working with my hands and creating tangible things.",es:"Me gusta trabajar con las manos y crear cosas tangibles.",pt:"Gosto de trabalhar com as mãos e de criar coisas tangíveis.",tr:"Ellerimle çalışmayı ve somut şeyler yaratmayı severim.",ar:"أحب العمل بيدي وإنشاء أشياء ملموسة.",zh:"我喜欢动手操作，创造看得见摸得着的东西。"}},
+  {d:'I', text:{fr:"J'aime analyser, chercher à comprendre comment les choses fonctionnent.",en:"I like analysing and trying to understand how things work.",es:"Me gusta analizar y entender cómo funcionan las cosas.",pt:"Gosto de analisar e procurar compreender como as coisas funcionam.",tr:"Şeylerin nasıl işlediğini analiz etmeyi ve anlamaya çalışmayı severim.",ar:"أحب تحليل الأشياء ومحاولة فهم كيفية عملها.",zh:"我喜欢分析事物，并探究它们是如何运作的。"}},
+  {d:'A', text:{fr:"J'aime exprimer mes émotions et mon originalité.",en:"I like expressing my emotions and originality.",es:"Me gusta expresar mis emociones y mi originalidad.",pt:"Gosto de exprimir as minhas emoções e a minha originalidade.",tr:"Duygularımı ve özgünlüğümü ifade etmeyi severim.",ar:"أحب التعبير عن مشاعري وأصالتي.",zh:"我喜欢表达自己的情感和独特个性。"}},
+  {d:'S', text:{fr:"J'aime écouter, conseiller et contribuer au bien-être des autres.",en:"I like listening, advising and contributing to others' well-being.",es:"Me gusta escuchar, aconsejar y contribuir al bienestar de los demás.",pt:"Gosto de ouvir, aconselhar e contribuir para o bem-estar dos outros.",tr:"Dinlemeyi, danışmanlık yapmayı ve başkalarının iyilik haline katkıda bulunmayı severim.",ar:"أحب الاستماع والإرشاد والمساهمة في رفاهية الآخرين.",zh:"我喜欢倾听、给予建议，并为他人的福祉做出贡献。"}},
+  {d:'E', text:{fr:"J'aime convaincre, motiver et mener des projets ambitieux.",en:"I like convincing, motivating and leading ambitious projects.",es:"Me gusta convencer, motivar y liderar proyectos ambiciosos.",pt:"Gosto de convencer, motivar e liderar projetos ambiciosos.",tr:"İkna etmeyi, motive etmeyi ve iddialı projelere liderlik etmeyi severim.",ar:"أحب الإقناع والتحفيز وقيادة مشاريع طموحة.",zh:"我喜欢说服、激励他人，并带领有挑战性的项目。"}},
+  {d:'C', text:{fr:"J'aime être organisé et respecter les règles et procédures établies.",en:"I like being organised and following established rules and procedures.",es:"Me gusta ser organizado y respetar las reglas y procedimientos.",pt:"Gosto de ser organizado e de respeitar as regras e os procedimentos estabelecidos.",tr:"Düzenli olmayı ve belirlenmiş kurallara ve prosedürlere uymayı severim.",ar:"أحب أن أكون منظمًا وأن ألتزم بالقواعد والإجراءات المعتمدة.",zh:"我喜欢做事有条理，并遵守既定的规则和流程。"}}
+];
+
+/* ===================== MÉTIERS PAR DIMENSION ===================== */
+const JOBS = {
+  R:{fr:["Technicien de maintenance","Électricien","Mécanicien auto","Jardinier paysagiste","Cuisinier","Agent de logistique","Conducteur d'engins"],en:["Maintenance technician","Electrician","Car mechanic","Landscape gardener","Cook","Logistics operator","Machine operator"],es:["Técnico de mantenimiento","Electricista","Mecánico","Jardinero","Cocinero","Operario logístico","Conductor de maquinaria"],pt:["Técnico de manutenção","Eletricista","Mecânico auto","Jardineiro paisagista","Cozinheiro","Agente de logística","Operador de máquinas"],tr:["Bakım teknisyeni","Elektrikçi","Oto tamircisi","Peyzaj bahçıvanı","Aşçı","Lojistik görevlisi","İş makinesi operatörü"],ar:["فني صيانة","كهربائي","ميكانيكي سيارات","بستاني تنسيق حدائق","طاهٍ","عامل لوجستيات","مشغّل آلات"],zh:["维修技术员","电工","汽车维修技师","园林绿化工","厨师","物流专员","工程机械操作员"]},
+  I:{fr:["Technicien de laboratoire","Analyste de données","Développeur informatique","Contrôleur qualité","Chargé d'études","Technicien SAV"],en:["Lab technician","Data analyst","Software developer","Quality controller","Research officer","After-sales technician"],es:["Técnico de laboratorio","Analista de datos","Desarrollador","Control de calidad","Responsable de estudios","Técnico posventa"],pt:["Técnico de laboratório","Analista de dados","Programador informático","Controlador de qualidade","Técnico de estudos","Técnico de pós-venda"],tr:["Laboratuvar teknisyeni","Veri analisti","Yazılım geliştirici","Kalite kontrol uzmanı","Araştırma görevlisi","Satış sonrası teknisyeni"],ar:["فني مختبر","محلل بيانات","مطوّر برمجيات","مراقب جودة","مسؤول دراسات","فني ما بعد البيع"],zh:["实验室技术员","数据分析师","软件开发工程师","质量检验员","研究助理","售后技术员"]},
+  A:{fr:["Graphiste","Rédacteur web","Photographe","Animateur culturel","Décorateur","Créateur de contenu"],en:["Graphic designer","Web writer","Photographer","Cultural facilitator","Decorator","Content creator"],es:["Diseñador gráfico","Redactor web","Fotógrafo","Animador cultural","Decorador","Creador de contenido"],pt:["Designer gráfico","Redator web","Fotógrafo","Animador cultural","Decorador","Criador de conteúdos"],tr:["Grafik tasarımcı","Web içerik yazarı","Fotoğrafçı","Kültürel animatör","Dekoratör","İçerik üreticisi"],ar:["مصمم جرافيك","كاتب محتوى ويب","مصور فوتوغرافي","منشط ثقافي","مصمم ديكور","صانع محتوى"],zh:["平面设计师","网络撰稿人","摄影师","文化活动策划","室内装饰师","内容创作者"]},
+  S:{fr:["Aide-soignant","Conseiller clientèle","Agent d'accueil","Animateur","Assistant social","Formateur"],en:["Care assistant","Customer adviser","Receptionist","Activity leader","Social worker","Trainer"],es:["Auxiliar de enfermería","Asesor de clientes","Recepcionista","Animador","Trabajador social","Formador"],pt:["Auxiliar de saúde","Consultor de clientes","Rececionista","Animador","Assistente social","Formador"],tr:["Bakım personeli","Müşteri danışmanı","Resepsiyonist","Etkinlik sorumlusu","Sosyal hizmet uzmanı","Eğitmen"],ar:["مساعد رعاية صحية","مستشار عملاء","موظف استقبال","منشط أنشطة","أخصائي اجتماعي","مدرب"],zh:["护理员","客户顾问","前台接待","活动组织者","社会工作者","培训师"]},
+  E:{fr:["Commercial","Chef d'équipe","Responsable de rayon","Chargé de projet","Négociateur","Entrepreneur"],en:["Sales representative","Team leader","Department manager","Project officer","Negotiator","Entrepreneur"],es:["Comercial","Jefe de equipo","Responsable de sección","Gestor de proyectos","Negociador","Emprendedor"],pt:["Comercial","Chefe de equipa","Responsável de secção","Gestor de projetos","Negociador","Empreendedor"],tr:["Satış temsilcisi","Ekip lideri","Bölüm sorumlusu","Proje sorumlusu","Müzakereci","Girişimci"],ar:["مندوب مبيعات","قائد فريق","مسؤول قسم","مسؤول مشاريع","مفاوض","رائد أعمال"],zh:["销售代表","团队负责人","部门主管","项目专员","谈判专员","创业者"]},
+  C:{fr:["Assistant administratif","Comptable","Gestionnaire de paie","Magasinier-gestionnaire","Agent de saisie","Archiviste"],en:["Administrative assistant","Accountant","Payroll officer","Stock controller","Data-entry clerk","Archivist"],es:["Asistente administrativo","Contador","Gestor de nóminas","Gestor de almacén","Operador de datos","Archivero"],pt:["Assistente administrativo","Contabilista","Gestor de salários","Gestor de armazém","Operador de introdução de dados","Arquivista"],tr:["İdari asistan","Muhasebeci","Bordro sorumlusu","Depo sorumlusu","Veri giriş elemanı","Arşivci"],ar:["مساعد إداري","محاسب","مسؤول رواتب","أمين مخزون","مدخل بيانات","أمين أرشيف"],zh:["行政助理","会计","薪资专员","仓库主管","数据录入员","档案管理员"]}
+};
+
+/* ===================== ÉTAT ===================== */
+const LANGS = ["fr","en","es","pt","tr","ar","zh"];
+let LANG = localStorage.getItem('so_lang');
+if(!LANGS.includes(LANG)) LANG = 'fr';
+let THEME = localStorage.getItem('so_theme') || 'dark';
+let answers = {};
+let started = false;
+let lastResult = null;   // dernier résultat calculé (pour relire dans la nouvelle langue)
+
+const T = k => (I18N[LANG]||I18N.fr)[k] || I18N.fr[k] || k;
+const SEP = () => LANG==='ar' ? '، ' : (LANG==='zh' ? '、' : ', ');
+const jobsFor = d => (JOBS[d][LANG] || JOBS[d].fr);
+const qText = q => q.text[LANG] || q.text.fr;
+
+/* ===================== LANGUE / THÈME ===================== */
+function setLang(l){
+  if(!LANGS.includes(l)) l='fr';
+  LANG = l; localStorage.setItem('so_lang', l);
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l==='ar') ? 'rtl' : 'ltr';
+  document.title = T('title') + ' · Studio Orientation';
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===l));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML = T(el.dataset.i18n); });
+  if(started && !document.getElementById('quiz').classList.contains('hidden')) renderQuestions();
+  if(lastResult && !document.getElementById('res').classList.contains('hidden')) showResult(lastResult);
+  updateProgress();
+}
+
+function toggleTheme(){
+  THEME = THEME==='dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', THEME);
+  localStorage.setItem('so_theme', THEME);
+}
+
+/* ===================== QUIZ ===================== */
+function startTest(){
+  started = true;
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  document.getElementById('res').classList.add('hidden');
+  renderQuestions();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderQuestions(){
+  const box = document.getElementById('questions');
+  box.innerHTML = QS.map((q,i)=>{
+    const a = answers[i];
+    return `<div class="q ${a?'answered':''}" id="q${i}">
+      <div class="q-top">
+        <span class="q-num">${T('q')} ${i+1} / 36</span>
+      </div>
+      <div class="q-text">${qText(q)}</div>
+      <div class="q-actions">
+        <button class="ans ${a==='y'?'sel-yes':''}" onclick="answer(${i},'y')">✓ ${T('yes')}</button>
+        <button class="ans ${a==='m'?'sel-mid':''}" onclick="answer(${i},'m')">? ${T('mid')}</button>
+        <button class="ans ${a==='n'?'sel-no':''}" onclick="answer(${i},'n')">✕ ${T('no')}</button>
+      </div>
+    </div>`;
+  }).join('');
+  updateProgress();
+}
+
+function answer(i, val){
+  answers[i] = val;
+  const card = document.getElementById('q'+i);
+  card.classList.add('answered');
+  const btn = card.querySelectorAll('.ans');
+  btn.forEach(b=>{ b.className = 'ans'; });
+  const idx = val==='y'?0:val==='m'?1:2;
+  btn[idx].classList.add(val==='y'?'sel-yes':val==='m'?'sel-mid':'sel-no');
+  updateProgress();
+}
+
+function updateProgress(){
+  const n = Object.keys(answers).length;
+  const pct = Math.round(n/36*100);
+  const fill = document.getElementById('fill');
+  if(fill) fill.style.width = pct+'%';
+  const pa = document.getElementById('pAnswered');
+  if(pa) pa.textContent = `${n} / 36`;
+  const pr = document.getElementById('pRemain');
+  if(pr) pr.textContent = `${36-n} ${T('remaining')}`;
+  const cb = document.getElementById('calcBtn');
+  if(cb) cb.disabled = n < 36;
+  const ch = document.getElementById('calcHint');
+  if(ch) ch.style.display = n<36 ? 'block' : 'none';
+}
+
+/* ===================== CALCUL ===================== */
+function compute(){
+  const scores = {R:0,I:0,A:0,S:0,E:0,C:0};
+  QS.forEach((q,i)=>{
+    const a = answers[i];
+    if(a==='y') scores[q.d] += 1;
+    else if(a==='n') scores[q.d] -= 1;
+    // 'm' = 0
+  });
+  const sorted = DIMS.map(d=>({d, s:scores[d]})).sort((a,b)=>b.s-a.s);
+  const top3 = sorted.slice(0,3);
+  const code = top3.map(x=>x.d).join('');
+
+  // Sauvegarde : lue par dashboard.html et resultats.html
+  localStorage.setItem('riasec_done','1');
+  localStorage.setItem('riasec_results', JSON.stringify({
+    code, scores, date: new Date().toISOString()
+  }));
+
+  lastResult = {code, scores, sorted, top3};
+  showResult(lastResult);
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('res').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* Affiche le résultat dans la langue courante (sans recalculer ni réenregistrer) */
+function showResult(r){
+  const {code, sorted, top3} = r;
+  document.getElementById('rCode').textContent = code;
+
+  document.getElementById('rBars').innerHTML = sorted.map(x=>{
+    const pct = ((x.s + 6) / 12) * 100;
+    return `<div class="bar-item ${top3.some(t=>t.d===x.d)?'top':''}">
+      <div class="bar-head">
+        <span class="bar-letter">${x.d}</span>
+        <span class="bar-name">${T('dim_'+x.d)}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(0,Math.min(100,pct))}%"></div></div>
+      <div class="bar-val">${x.s>0?'+':''}${x.s} / 6</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('rDims').innerHTML = top3.map((x,i)=>`
+    <div class="dim-row">
+      <div class="dim-badge">${x.d}</div>
+      <div class="dim-txt">
+        <b>${i+1}. ${T('dim_'+x.d)} — ${x.s>0?'+':''}${x.s}</b>
+        ${T('d_'+x.d)}
+      </div>
+    </div>`).join('');
+
+  const jobs = [];
+  top3.forEach(x=>{
+    jobsFor(x.d).forEach(j=>{ if(!jobs.includes(j)) jobs.push(j); });
+  });
+  document.getElementById('rJobs').innerHTML = jobs.slice(0,16).map(j=>`<span class="job">${j}</span>`).join('');
+}
+
+function retake(){
+  answers = {};
+  started = true;
+  document.getElementById('res').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  renderQuestions();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ===================== DÉMARRAGE ===================== */
+document.documentElement.setAttribute('data-theme', THEME);
+setLang(LANG);
+</script>
+</body>
+</html>

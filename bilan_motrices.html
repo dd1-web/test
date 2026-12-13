@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coordination souris & précision · Studio Orientation</title>
+<style>
+  :root{
+    --bg:#0b0b0d;--surface:#111114;--surface-2:#17171c;--card:#1a1a20;--card-2:#20202a;
+    --border:#2a2a33;--border-strong:#3a3a47;--text:#f2f2f5;--text-dim:#9a9aa8;--text-mute:#6a6a7a;
+    --accent:#8b7cf6;--accent-soft:rgba(139,124,246,.14);
+    --green:#34d399;--amber:#fbbf24;--red:#f87171;--blue:#5b8def;
+    --radius:14px;--font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#f5f5f7;--surface:#fff;--surface-2:#fbfbfd;--card:#fff;--card-2:#f4f4f8;
+    --border:#e4e4ea;--border-strong:#d3d3dd;--text:#15151b;--text-dim:#5c5c6b;--text-mute:#8a8a99;
+    --accent:#6d5ce7;--accent-soft:rgba(109,92,231,.09);
+  }
+  /* Polices adaptées à l'arabe et au chinois */
+  html[lang="ar"]{--font:'Noto Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif}
+  html[lang="zh"]{--font:'PingFang SC','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  .topbar{display:flex;align-items:center;gap:14px;padding:13px 24px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+  .back{display:flex;align-items:center;gap:7px;color:var(--text-dim);font-size:13px;font-weight:550;padding:7px 11px;border-radius:8px;text-decoration:none}
+  .back:hover{background:var(--surface-2);color:var(--text)}
+  .arr{display:inline-block}
+  html[dir="rtl"] .arr{transform:scaleX(-1)}
+  .tb-title{font-size:14px;font-weight:620;letter-spacing:-.2px}
+  .tb-sub{font-size:11.5px;color:var(--text-mute)}
+  .spacer{flex:1}
+  .langs{display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:2px;flex-wrap:wrap}
+  .lang-btn{font-size:11px;font-weight:700;padding:5px 7px;border-radius:6px;color:var(--text-mute)}
+  .lang-btn:hover{color:var(--text)}
+  .lang-btn.active{background:var(--accent);color:#fff}
+  .icon-btn{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--text-dim);font-size:15px;border:1px solid transparent}
+  .icon-btn:hover{background:var(--surface-2);color:var(--text);border-color:var(--border)}
+
+  .wrap{max-width:920px;margin:0 auto;padding:26px 20px 70px}
+
+  /* progress steps */
+  .steps{display:flex;align-items:center;gap:8px;margin-bottom:24px}
+  .step-dot{flex:1;height:5px;border-radius:3px;background:var(--border);transition:.3s}
+  .step-dot.active{background:var(--accent)}
+  .step-dot.done{background:var(--green)}
+
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin-bottom:18px}
+  .phase-tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:5px 11px;border-radius:20px;margin-bottom:14px}
+  h1{font-size:22px;font-weight:650;letter-spacing:-.5px;margin-bottom:6px}
+  .sub{font-size:13.5px;color:var(--text-dim);line-height:1.6;max-width:640px}
+  .sub b{color:var(--text);font-weight:600}
+
+  /* illustration */
+  .illus{display:flex;justify-content:center;margin:22px 0}
+  .illus svg{max-width:100%;height:auto}
+
+  /* generic button */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:9px;font-size:13.5px;font-weight:600;border:1px solid var(--border);transition:.15s}
+  .btn:hover{background:var(--surface-2);border-color:var(--border-strong)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(139,124,246,.28)}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent}
+  .btn.wide{width:100%;padding:13px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  /* ---------- PHASE 1 ---------- */
+  .pool{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:18px;background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:12px;min-height:104px;margin-bottom:16px}
+  .tile{width:72px;height:72px;border-radius:12px;background:var(--card-2);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:26px;cursor:grab;transition:.18s;user-select:none}
+  .tile span{font-size:9.5px;color:var(--text-mute);font-weight:600;letter-spacing:.2px}
+  .tile:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .tile.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);transform:translateY(-2px)}
+  .tile.dragging{opacity:.4;transform:rotate(4deg)}
+  .pool-done{color:var(--text-mute);font-size:12.5px;align-self:center}
+  .zones{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .zone{border:2px dashed var(--border-strong);border-radius:12px;padding:12px;min-height:132px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:.18s;background:var(--surface-2)}
+  .zone .zh{font-size:11.5px;font-weight:650;color:var(--text-dim);display:flex;align-items:center;gap:6px}
+  .zone .zbody{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:52px;align-items:center;width:100%}
+  .zone.over{border-color:var(--accent);background:var(--accent-soft)}
+  .zone.ok{border-color:var(--green);background:rgba(52,211,153,.08)}
+  .zone.err{border-color:var(--red);background:rgba(248,113,113,.08);animation:shake .3s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .placed{width:52px;height:52px;border-radius:9px;background:var(--card);border:1px solid var(--border);display:grid;place-items:center;font-size:22px}
+  .hintline{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--text-mute);margin-top:14px;line-height:1.55}
+  .hintline b{color:var(--text-dim)}
+
+  /* ---------- PHASE 2 ---------- */
+  .target-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:0 auto}
+  .tbtn{aspect-ratio:1;border-radius:12px;background:var(--card-2);border:1px solid var(--border);font-size:22px;font-weight:700;color:var(--text-dim);display:grid;place-items:center;transition:.14s}
+  .tbtn:hover{border-color:var(--accent);color:var(--text)}
+  .tbtn.hit{background:rgba(52,211,153,.14);border-color:var(--green);color:var(--green)}
+  .tbtn.miss{animation:shake .3s;border-color:var(--red)}
+  .tbtn.next{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+
+  /* ---------- PHASE 3 ---------- */
+  .dc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+  .dc{position:relative;background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center;transition:.15s;user-select:none}
+  .dc:hover{border-color:var(--accent)}
+  .dc.target{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+  .dc .mk{position:absolute;top:-7px;inset-inline-end:-7px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  .dc .e{font-size:26px;display:block;margin-bottom:4px}
+  .dc .l{font-size:9.5px;color:var(--text-mute);font-weight:600}
+  .dc.opened{border-color:var(--green);background:rgba(52,211,153,.12)}
+  .dc.opened .l{color:var(--green)}
+
+  /* ---------- PHASE 4 ---------- */
+  .menu-demo{max-width:300px;margin:0 auto;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card-2)}
+  .menu-row{padding:11px 14px;font-size:12.5px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--border);transition:.12s;cursor:pointer;width:100%;text-align:start;color:var(--text-dim)}
+  .menu-row:last-child{border-bottom:none}
+  .menu-row:hover{background:var(--card);color:var(--text)}
+  .menu-row.found{background:rgba(52,211,153,.12);color:var(--green);font-weight:600}
+  .menu-row .k{font-size:15px;width:18px;text-align:center}
+  .sel-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px}
+  .sel-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:var(--card-2);border:1px solid var(--border);font-size:13px;color:var(--text-dim);text-align:start;transition:.15s}
+  .sel-row:hover{border-color:var(--accent);color:var(--text)}
+  .sel-row .k{font-size:18px;width:24px;text-align:center}
+  .sel-row .tick{margin-inline-start:auto;color:var(--green);opacity:0;font-weight:700}
+  .sel-row.picked{background:rgba(52,211,153,.12);border-color:var(--green);color:var(--text)}
+  .sel-row.picked .tick{opacity:1}
+  .form-box{display:grid;gap:14px}
+  .f-row{display:grid;gap:6px}
+  .f-lbl{font-size:12.5px;color:var(--text-dim);font-weight:600}
+  .f-task{font-size:13px;color:var(--text)}
+  .f-task b{color:var(--accent)}
+  .f-in{padding:11px 13px;border-radius:9px;background:var(--card-2);border:1px solid var(--border);color:var(--text);font-size:14px;font-family:inherit;outline:none}
+  .f-in:focus{border-color:var(--accent)}
+  .f-in.ok{border-color:var(--green)}
+  .f-in.err{border-color:var(--red)}
+  .nav-steps{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:14px}
+  .nav-bar{display:flex;gap:4px;flex-wrap:wrap;padding:6px;border-radius:10px;background:var(--card-2);border:1px solid var(--border)}
+  .nav-menu{padding:8px 12px;border-radius:7px;font-size:13px;color:var(--text-dim)}
+  .nav-menu:hover,.nav-menu.on{background:var(--surface-2);color:var(--text)}
+  .nav-drop{margin-top:6px;width:260px;max-width:100%;display:flex;flex-direction:column;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden}
+  .nav-sub{margin-left:20px}
+  .nav-item-btn{padding:10px 14px;text-align:start;font-size:13px;color:var(--text);border-bottom:1px solid var(--border)}
+  .nav-item-btn:last-child{border-bottom:none}
+  .nav-item-btn:hover{background:var(--card-2)}
+  .p2-count{text-align:center;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:8px}
+  .cd-num{font-size:96px;font-weight:800;color:var(--accent);line-height:1;direction:ltr;font-variant-numeric:tabular-nums}
+  .cd-label{font-size:16px;color:var(--text);margin-top:10px;font-weight:600}
+  .p2-live{text-align:center;font-size:15px;font-weight:600;margin-top:12px;direction:ltr;min-height:22px}
+  .target-grid.locked{opacity:.35;pointer-events:none}
+  .dc-text{font-size:16px;line-height:2.2;padding:20px;border-radius:12px;background:var(--card-2);border:1px solid var(--border);user-select:none;-webkit-user-select:none}
+  .dw{cursor:pointer;border-bottom:2px dotted var(--red);padding:0 3px;border-radius:4px;color:var(--text)}
+  .dw:hover{background:rgba(248,113,113,.12)}
+  .dw.sel{background:var(--accent-soft);border-bottom:2px solid var(--accent)}
+  .dw.fixed{border-bottom:2px solid var(--green);color:var(--green);background:rgba(52,211,153,.08);cursor:default}
+  .dc-choices{margin-top:14px;padding:14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+  .dc-ask{font-size:12.5px;color:var(--text-dim);margin-bottom:10px}
+  .dc-opts{display:flex;gap:8px;flex-wrap:wrap}
+  .dc-opt{padding:10px 16px;border-radius:9px;background:var(--card-2);border:1px solid var(--border);font-size:14px;color:var(--text);transition:.15s}
+  .dc-opt:hover{border-color:var(--accent)}
+  .dc-opt.miss{border-color:var(--red);animation:shake .3s}
+
+  /* ---------- RESULTS ---------- */
+  .score-hero{text-align:center;padding:10px 0 4px}
+  .score-big{font-size:56px;font-weight:750;letter-spacing:-2px;line-height:1;background:linear-gradient(90deg,#8b7cf6,#5b8def);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;direction:ltr}
+  .score-lbl{font-size:12px;color:var(--text-mute);margin-top:4px}
+  .score-lvl{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:20px;font-size:12.5px;font-weight:650}
+  .lvl-3{background:rgba(52,211,153,.14);color:var(--green)}
+  .lvl-2{background:rgba(251,191,36,.14);color:var(--amber)}
+  .lvl-1{background:rgba(248,113,113,.14);color:var(--red)}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:11px;margin:22px 0}
+  .metric{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+  .metric b{display:block;font-size:20px;font-weight:700;margin-bottom:3px;direction:ltr}
+  .metric span{font-size:11px;color:var(--text-mute)}
+  .advice{background:var(--surface-2);border-inline-start:3px solid var(--accent);border-radius:10px;padding:14px 16px;font-size:12.5px;line-height:1.7;color:var(--text-dim)}
+  .advice b{color:var(--text)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+  .hidden{display:none!important}
+  .float-alert{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--card);border:1px solid var(--border-strong);padding:12px 20px;border-radius:10px;font-size:12.5px;box-shadow:0 10px 40px rgba(0,0,0,.5);opacity:0;transition:.3s;z-index:80}
+  .float-alert.show{transform:translate(-50%,0);opacity:1}
+
+  @media(max-width:680px){
+    .zones{grid-template-columns:1fr}
+    .zone{min-height:96px;flex-direction:row;justify-content:space-between;flex-wrap:wrap}
+    .zone .zbody{justify-content:flex-end;width:auto}
+    .card{padding:20px 16px}
+    .wrap{padding:18px 14px 60px}
+    .topbar{padding:12px 14px}
+    .lang-btn{padding:4px 5px;font-size:10px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="back" href="dashboard.html"><span class="arr">←</span> <span data-i18n="back">Bibliothèque</span></a>
+  <div>
+    <div class="tb-title" data-i18n="title">Coordination souris &amp; précision</div>
+    <div class="tb-sub" id="tbSub">Phase 1 sur 5</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="langs" id="langs">
+    <button class="lang-btn active" data-lang="fr" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+    <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+    <button class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button>
+    <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">AR</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+  <button class="icon-btn" onclick="toggleTheme()">◐</button>
+</div>
+
+<div class="wrap">
+  <div class="steps" id="steps"></div>
+
+  <!-- ============ INTRO ============ -->
+  <section id="intro" class="card">
+    <div class="phase-tag">🖱️ <span data-i18n="badge">Bilan · Savoir-faire Opérationnel</span></div>
+    <h1 data-i18n="intro_title">Mesurons votre aisance avec la souris</h1>
+    <p class="sub" data-i18n="intro_sub">Quatre petits ateliers, sans chronomètre stressant. Il n'y a pas de piège : nous observons seulement votre façon de viser, glisser et naviguer. Vos réponses restent sur votre appareil.</p>
+
+    <div class="illus">
+      <svg width="420" height="130" viewBox="0 0 420 130" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration souris et cible">
+        <rect x="1" y="1" width="418" height="128" rx="14" stroke="var(--border)" stroke-width="1.5" fill="var(--surface-2)"/>
+        <g opacity=".9">
+          <rect x="40" y="40" width="46" height="46" rx="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <path d="M52 63h22M63 52v22" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <path d="M100 63h70" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="6 6"/>
+        <path d="M164 57l8 6-8 6" stroke="var(--border-strong)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g>
+          <circle cx="230" cy="63" r="34" stroke="var(--green)" stroke-width="2" fill="none"/>
+          <circle cx="230" cy="63" r="20" stroke="var(--green)" stroke-width="1.5" fill="none" opacity=".6"/>
+          <circle cx="230" cy="63" r="6" fill="var(--green)"/>
+        </g>
+        <path d="M280 63h44" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="6 6"/>
+        <path d="M318 57l8 6-8 6" stroke="var(--border-strong)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g>
+          <rect x="338" y="40" width="40" height="46" rx="16" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <path d="M358 40v18" stroke="var(--accent)" stroke-width="1.6"/>
+          <rect x="350" y="43" width="7" height="10" rx="3.5" fill="var(--accent)" opacity=".55"/>
+        </g>
+      </svg>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn primary" onclick="startPhase(1)" data-i18n="begin">▶ Commencer la phase 1</button>
+      <button class="btn" onclick="skipToResults()" data-i18n="skip">Voir un exemple de résultat</button>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 1 ============ -->
+  <section id="p1" class="card hidden">
+    <div class="phase-tag">1 · 🎯 <span data-i18n="p1_tag">Glisser-déposer</span></div>
+    <h1 data-i18n="p1_title">Rangez chaque élément dans la bonne case</h1>
+    <p class="sub" data-i18n="p1_sub">Faites glisser l'icône vers la case correspondante. <b>Autre méthode :</b> cliquez une fois sur l'icône, puis cliquez sur la case.</p>
+
+    <div class="pool" id="pool"></div>
+    <div class="zones" id="zones"></div>
+
+    <div class="hintline"><span>ⓘ</span><span data-i18n="p1_hint">3 familles, 6 éléments. Prenez le temps qu'il vous faut : nous mesurons la précision, pas la vitesse.</span></div>
+
+    <div style="margin-top:18px"><button class="btn primary wide" id="p1Next" disabled onclick="finishPhase1()" data-i18n="next">Continuer →</button></div>
+  </section>
+
+  <!-- ============ ATELIER 2 : FORMULAIRE ============ -->
+  <section id="pS" class="card hidden">
+    <div class="phase-tag">2 · 🎯 <span data-i18n="s_tag">Remplir un formulaire</span></div>
+    <h1 data-i18n="s_title">Remplissez le formulaire</h1>
+    <p class="sub" data-i18n="s_sub">Dans chaque case, tapez exactement le texte indiqué en gras, puis cliquez sur « Vérifier ».</p>
+
+    <div class="form-box" id="formBox"></div>
+    <div class="hintline"><span>ⓘ</span><span data-i18n="s_hint">Astuce : la touche Tab permet de passer directement d'une case à la suivante.</span></div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:16px;font-size:12px;color:var(--text-mute);gap:10px">
+      <span><span data-i18n="progress">Progression</span> : <b id="sProg" style="color:var(--text)">0 / 3</b></span>
+      <span><span data-i18n="s_err">Erreurs</span> : <b id="sErr" style="color:var(--text)">0</b></span>
+    </div>
+    <div style="margin-top:14px"><button class="btn" onclick="checkForm()" data-i18n="f_check">Vérifier</button></div>
+    <div style="margin-top:12px"><button class="btn primary wide" id="sNext" disabled onclick="finishSel()" data-i18n="next">Continuer →</button></div>
+  </section>
+
+  <!-- ============ PHASE 2 ============ -->
+  <section id="p2" class="card hidden">
+    <div class="phase-tag">3 · 🎯 <span data-i18n="p2_tag">Viser juste</span></div>
+    <h1 data-i18n="p2_title">Cliquez sur les numéros dans l'ordre</h1>
+    <p class="sub" data-i18n="p2_sub">Commencez par 1, puis 2, puis 3… jusqu'à 9. Visez la case sans cliquer à côté.</p>
+    <p class="sub" style="margin-top:8px" data-i18n="p2_note">Les chiffres de 1 à 9 changent de place à chaque essai : vous pouvez recommencer pour aller plus vite.</p>
+
+    <div class="illus">
+      <svg width="300" height="90" viewBox="0 0 300 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cible précision">
+        <rect x="1" y="1" width="298" height="88" rx="12" stroke="var(--border)" stroke-width="1.5" fill="var(--surface-2)"/>
+        <circle cx="70" cy="45" r="6" fill="var(--accent)"/>
+        <circle cx="70" cy="45" r="18" stroke="var(--accent)" stroke-width="1.4" opacity=".5"/>
+        <circle cx="70" cy="45" r="30" stroke="var(--accent)" stroke-width="1.2" opacity=".25"/>
+        <path d="M120 45h52" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="5 5"/>
+        <path d="M166 39l7 6-7 6" stroke="var(--border-strong)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g>
+          <rect x="190" y="27" width="34" height="34" rx="8" stroke="var(--green)" stroke-width="2" fill="none"/>
+          <text x="207" y="50" text-anchor="middle" fill="var(--green)" font-size="16" font-family="Inter,sans-serif" font-weight="700">3</text>
+        </g>
+        <g opacity=".55">
+          <rect x="234" y="27" width="34" height="34" rx="8" stroke="var(--border-strong)" stroke-width="1.6" fill="none"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="p2-count" id="p2Count"></div>
+    <div style="text-align:center;margin-bottom:6px"><button class="btn primary" id="p2Start" onclick="p2Go()" data-i18n="p2_start">▶ Commencer</button></div>
+    <div class="target-grid" id="targetGrid"></div>
+    <div id="p2Live" class="p2-live"></div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:16px;font-size:12px;color:var(--text-mute);gap:10px">
+      <span><span data-i18n="progress">Progression</span> : <b id="p2Prog" style="color:var(--text)">0 / 9</b></span>
+      <span><span data-i18n="errors">Clics à côté</span> : <b id="p2Err" style="color:var(--text)">0</b></span>
+    </div>
+    <div id="p2Time" style="margin-top:10px;font-size:12px;color:var(--text-mute)"></div>
+    <div style="margin-top:14px"><button class="btn hidden" id="p2Retry" onclick="p2Begin()" data-i18n="p2_retry">↺ Refaire l'atelier (nouveaux chiffres)</button></div>
+    <div style="margin-top:16px"><button class="btn primary wide" id="p2Next" disabled onclick="finishPhase2()" data-i18n="next">Continuer →</button></div>
+  </section>
+
+  <!-- ============ PHASE 3 ============ -->
+  <section id="p3" class="card hidden">
+    <div class="phase-tag">4 · 🎯 <span data-i18n="p3_tag">Double-clic : corriger un mot</span></div>
+    <h1 data-i18n="p3_title">Double-cliquez sur les mots à corriger</h1>
+    <p class="sub" data-i18n="p3_sub">Trois mots sont mal orthographiés. Double-cliquez sur un mot pour le sélectionner, puis choisissez la bonne orthographe.</p>
+
+    <div class="dc-text" id="dcText"></div>
+
+    <div class="dc-choices hidden" id="dcChoices">
+      <div class="dc-ask" data-i18n="dc_ask">Quelle est la bonne orthographe ?</div>
+      <div class="dc-opts" id="dcOpts"></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:16px;font-size:12px;color:var(--text-mute);gap:10px">
+      <span><span data-i18n="dc_count">Mots corrigés</span> : <b id="dcCount" style="color:var(--text)">0 / 3</b></span>
+      <span><span data-i18n="s_err">Erreurs</span> : <b id="dcErr" style="color:var(--text)">0</b></span>
+    </div>
+    <div style="margin-top:16px"><button class="btn primary wide" id="p3Next" disabled onclick="finishPhase3()" data-i18n="next">Continuer →</button></div>
+  </section>
+
+  <!-- ============ PHASE 4 : NAVIGATION ============ -->
+  <section id="p4" class="card hidden">
+    <div class="phase-tag">5 · 🎯 <span data-i18n="p4_tag">Navigation</span></div>
+    <h1 data-i18n="p4_title">Enregistrez le document en PDF</h1>
+    <p class="sub" data-i18n="p4_sub">Trouvez la commande qui permet d'enregistrer ce document sous forme de fichier PDF. Il y a plusieurs étapes.</p>
+
+    <div class="nav-steps" id="navSteps"></div>
+    <div class="nav-bar" id="navBar"></div>
+    <div class="nav-drop hidden" id="navDrop"></div>
+    <div class="nav-drop nav-sub hidden" id="navSub"></div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:16px;font-size:12px;color:var(--text-mute);gap:10px">
+      <span><span data-i18n="s_err">Erreurs</span> : <b id="navErr" style="color:var(--text)">0</b></span>
+    </div>
+    <div style="margin-top:16px"><button class="btn primary wide" id="p4Next" disabled onclick="finishPhase4()" data-i18n="next">Continuer →</button></div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="results" class="card hidden">
+    <div class="phase-tag">📊 <span data-i18n="r_tag">Votre résultat</span></div>
+    <div class="score-hero">
+      <div class="score-big" id="rScore">—</div>
+      <div class="score-lbl" data-i18n="r_score_lbl">indice de dextérité numérique</div>
+      <div><span class="score-lvl" id="rLevel">—</span></div>
+    </div>
+
+    <div class="metrics" id="rMetrics"></div>
+
+    <div class="advice" id="rAdvice"></div>
+
+    <div class="actions">
+      <button class="btn primary" onclick="location.href='dashboard.html'" data-i18n="r_back">↩ Retour à la bibliothèque</button>
+      <button class="btn" onclick="restart()" data-i18n="r_restart">Refaire le bilan</button>
+      <button class="btn ghost" onclick="location.href='resultats.html'" data-i18n="r_synth">Voir ma synthèse</button>
+    </div>
+  </section>
+</div>
+
+<div class="float-alert" id="toast"></div>
+
+<script>
+/* ===================== TRADUCTIONS ===================== */
+const I18N = {
+ fr:{
+  back:"Bibliothèque", title:"Coordination souris & précision",
+  badge:"Bilan · Savoir-faire Opérationnel",
+  intro_title:"Mesurons votre aisance avec la souris",
+  intro_sub:"Quatre petits ateliers, sans chronomètre stressant. Il n'y a pas de piège : nous observons seulement votre façon de viser, glisser et naviguer. Vos réponses restent sur votre appareil.",
+  begin:"▶ Commencer la phase 1", skip:"Voir un exemple de résultat",
+  p1_tag:"Glisser-déposer", p1_title:"Rangez chaque élément dans la bonne case",
+  p1_sub:"Faites glisser l'icône vers la case correspondante. <b>Autre méthode :</b> cliquez une fois sur l'icône, puis cliquez sur la case.",
+  p1_hint:"3 familles, 6 éléments. Prenez le temps qu'il vous faut : nous mesurons la précision, pas la vitesse.",
+  p2_tag:"Viser juste", p2_title:"Cliquez sur les numéros dans l'ordre",
+  p2_sub:"Commencez par 1, puis 2, puis 3… jusqu'à 9. Visez la case sans cliquer à côté.",
+  p3_tag:"Double-clic : corriger un mot", p3_title:"Double-cliquez sur les mots à corriger",
+  p3_sub:"Trois mots sont mal orthographiés. Double-cliquez sur un mot pour le sélectionner, puis choisissez la bonne orthographe.",
+  p4_tag:"Navigation", p4_title:"Enregistrez le document en PDF",
+  p4_sub:"Trouvez la commande qui permet d'enregistrer ce document sous forme de fichier PDF. Il y a plusieurs étapes.",
+  next:"Continuer →", progress:"Progression", errors:"Clics à côté", opened:"Dossiers ouverts",
+  m_file:"Fichier", m_edit:"Édition", m_view:"Affichage", m_export:"Exporter", m_tools:"Outils", m_help:"Aide",
+  r_tag:"Votre résultat", r_score_lbl:"indice de dextérité numérique",
+  r_back:"↩ Retour à la bibliothèque", r_restart:"Refaire le bilan", r_print:"Imprimer / PDF",
+  z_doc:"Documents", z_img:"Images", z_dir:"Dossiers",
+  t_pdf:"PDF", t_world:"Texte", t_xls:"Tableur", t_jpg:"Photo", t_png:"Schéma", t_zip:"Archive",
+  dc_documents:"documents", dc_photos:"photos", dc_music:"musique", dc_invoices:"factures",
+  dc_holidays:"vacances", dc_projects:"projets", dc_backups:"sauvegardes", dc_archives:"archives",
+  svg_click:"clic", svg_open:"OUVERT",
+  tb_phase:"Phase {n} sur 5", tb_result:"Résultat", pool_done:"Tout est rangé ✓",
+  lvl3:"À l'aise", lvl2:"En consolidation", lvl1:"À accompagner",
+  met_time:"Temps total", met_err:"Erreurs", met_drag:"Glisser-déposer", met_dc:"Double-clic",
+  adv3:"<b>Très bonne maîtrise.</b> Vous visez juste, vous enchaînez les gestes sans hésiter. Les postes nécessitant un usage intensif de l'ordinateur (saisie, accueil, logistique informatisée, assistance administrative) vous sont accessibles sans adaptation.",
+  adv2:"<b>Maîtrise fonctionnelle.</b> Les gestes essentiels sont acquis ; quelques hésitations sur le double-clic ou les menus. Une courte mise à niveau (2 à 4 heures) suffit pour être pleinement à l'aise sur un poste informatisé.",
+  adv1:"<b>Besoin d'accompagnement.</b> Les gestes de base demandent encore de l'attention. Un atelier d'initiation à la souris et aux menus est recommandé avant un poste nécessitant l'outil informatique. Ce n'est ni un échec ni une limite : c'est un point de départ.",
+  toast_ok:"Bien joué !", toast_err:"Presque — réessayez.",
+  all_done:"Toutes les phases sont terminées.",p2_start:"▶ Commencer",p2_timeout:"Temps dépassé ! Refaites l'atelier.",p2_ok:"Bravo, dans les 5 secondes !",m_insert:"Insertion",n_step1:"1. Ouvrez le menu qui contient les commandes d'enregistrement.",n_step2:"2. Choisissez la commande « Enregistrer sous… ».",n_step3:"3. Choisissez le format PDF.",n_done:"Document enregistré en PDF ✓",n_new:"Nouveau",n_open:"Ouvrir…",n_saveas:"Enregistrer sous…",n_print:"Imprimer…",n_copy:"Copier",n_paste:"Coller",f_word:"Word (.docx)",f_txt:"Texte brut (.txt)",f_pdf:"PDF (.pdf)",f_png:"Image PNG (.png)",f_ppt:"Diaporama (.pptx)",f_check:"Vérifier",f_task:"Saisissez :",f_mail:"Adresse e-mail",f_phone:"Téléphone",f_name:"Nom complet",p2_ready:"Préparez-vous…",p2_go:"Partez !",p2_live:"Temps",dc_ask:"Quelle est la bonne orthographe ?",dc_count:"Mots corrigés",s_tag:"Remplir un formulaire",s_title:"Remplissez le formulaire",s_sub:"Dans chaque case, tapez exactement le texte indiqué en gras, puis cliquez sur « Vérifier ». Les cases correctes deviennent vertes.",s_hint:"Astuce : la touche Tab permet de passer directement d'une case à la suivante.",s_err:"Erreurs",p2_note:"Vous avez 5 secondes pour cliquer les chiffres de 1 à 9, dans l'ordre. Plus c'est rapide, mieux c'est.",p2_retry:"↺ Refaire l'atelier (nouveaux chiffres)",p2_last:"Dernier essai",p2_best:"Meilleur temps",met_best:"Meilleur temps de visée",r_synth:"Voir ma synthèse"
+ },
+ en:{
+  back:"Library", title:"Mouse coordination & precision",
+  badge:"Assessment · Practical Skills",
+  intro_title:"Let's measure your comfort with a mouse",
+  intro_sub:"Four short workshops, no stressful timer. There are no traps: we simply observe how you aim, drag and navigate. Your answers stay on your device.",
+  begin:"▶ Start phase 1", skip:"See a sample result",
+  p1_tag:"Drag & drop", p1_title:"Place each item in the right box",
+  p1_sub:"Drag the icon to the matching box. <b>Alternative:</b> click the icon once, then click the box.",
+  p1_hint:"3 families, 6 items. Take all the time you need: we measure precision, not speed.",
+  p2_tag:"Aim right", p2_title:"Click the numbers in order",
+  p2_sub:"Start with 1, then 2, then 3… up to 9. Hit the box without clicking beside it.",
+  p3_tag:"Double-click: correct a word", p3_title:"Double-click the words to correct",
+  p3_sub:"Three words are misspelled. Double-click a word to select it, then choose the correct spelling.",
+  p4_tag:"Navigation", p4_title:"Save the document as a PDF",
+  p4_sub:"Find the command that saves this document as a PDF file. There are several steps.",
+  next:"Continue →", progress:"Progress", errors:"Mis-clicks", opened:"Folders opened",
+  m_file:"File", m_edit:"Edit", m_view:"View", m_export:"Export", m_tools:"Tools", m_help:"Help",
+  r_tag:"Your result", r_score_lbl:"digital dexterity index",
+  r_back:"↩ Back to library", r_restart:"Retake assessment", r_print:"Print / PDF",
+  z_doc:"Documents", z_img:"Images", z_dir:"Folders",
+  t_pdf:"PDF", t_world:"Text", t_xls:"Spreadsheet", t_jpg:"Photo", t_png:"Diagram", t_zip:"Archive",
+  dc_documents:"documents", dc_photos:"photos", dc_music:"music", dc_invoices:"invoices",
+  dc_holidays:"holidays", dc_projects:"projects", dc_backups:"backups", dc_archives:"archives",
+  svg_click:"click", svg_open:"OPEN",
+  tb_phase:"Phase {n} of 5", tb_result:"Result", pool_done:"All sorted ✓",
+  lvl3:"Comfortable", lvl2:"Consolidating", lvl1:"Needs support",
+  met_time:"Total time", met_err:"Errors", met_drag:"Drag & drop", met_dc:"Double-click",
+  adv3:"<b>Very good command.</b> You aim accurately and chain gestures without hesitation. Roles requiring intensive computer use (data entry, reception, computerised logistics, admin support) are accessible without adaptation.",
+  adv2:"<b>Functional command.</b> Essential gestures are acquired; a few hesitations with double-click or menus. A short refresher (2–4 hours) is enough to feel fully comfortable in a computerised role.",
+  adv1:"<b>Support recommended.</b> Basic gestures still require attention. An introductory workshop on mouse and menus is recommended before a role requiring computer tools. This is not a failure: it is a starting point.",
+  toast_ok:"Well done!", toast_err:"Almost — try again.",
+  all_done:"All phases completed.",p2_start:"▶ Start",p2_timeout:"Time's up! Try again.",p2_ok:"Well done, within 5 seconds!",m_insert:"Insert",n_step1:"1. Open the menu that contains the save commands.",n_step2:"2. Choose the “Save as…” command.",n_step3:"3. Choose the PDF format.",n_done:"Document saved as PDF ✓",n_new:"New",n_open:"Open…",n_saveas:"Save as…",n_print:"Print…",n_copy:"Copy",n_paste:"Paste",f_word:"Word (.docx)",f_txt:"Plain text (.txt)",f_pdf:"PDF (.pdf)",f_png:"PNG image (.png)",f_ppt:"Slideshow (.pptx)",f_check:"Check",f_task:"Type:",f_mail:"Email address",f_phone:"Phone",f_name:"Full name",p2_ready:"Get ready…",p2_go:"Go!",p2_live:"Time",dc_ask:"Which spelling is correct?",dc_count:"Words corrected",s_tag:"Filling in a form",s_title:"Fill in the form",s_sub:"In each box, type exactly the text shown in bold, then click “Check”. Correct boxes turn green.",s_hint:"Tip: the Tab key moves you directly from one box to the next.",s_err:"Errors",p2_note:"You have 5 seconds to click the numbers 1 to 9, in order. The faster, the better.",p2_retry:"↺ Try again (new numbers)",p2_last:"Last try",p2_best:"Best time",met_best:"Best aiming time",r_synth:"View my summary"
+ },
+ es:{
+  back:"Biblioteca", title:"Coordinación del ratón y precisión",
+  badge:"Evaluación · Habilidades Prácticas",
+  intro_title:"Midamos su soltura con el ratón",
+  intro_sub:"Cuatro talleres breves, sin cronómetro estresante. No hay trampas: solo observamos cómo apunta, arrastra y navega. Sus respuestas quedan en su dispositivo.",
+  begin:"▶ Empezar la fase 1", skip:"Ver un resultado de ejemplo",
+  p1_tag:"Arrastrar y soltar", p1_title:"Coloque cada elemento en la casilla correcta",
+  p1_sub:"Arrastre el icono a la casilla correspondiente. <b>Otra opción:</b> haga clic en el icono y luego en la casilla.",
+  p1_hint:"3 familias, 6 elementos. Tómese el tiempo necesario: medimos la precisión, no la velocidad.",
+  p2_tag:"Apuntar bien", p2_title:"Haga clic en los números en orden",
+  p2_sub:"Empiece por 1, luego 2, luego 3… hasta 9. Acierte sin hacer clic al lado.",
+  p3_tag:"Doble clic: corregir una palabra", p3_title:"Haga doble clic en las palabras a corregir",
+  p3_sub:"Hay tres palabras mal escritas. Haga doble clic en una palabra para seleccionarla y elija la ortografía correcta.",
+  p4_tag:"Navegación", p4_title:"Guarde el documento en PDF",
+  p4_sub:"Encuentre el comando que guarda este documento como archivo PDF. Hay varios pasos.",
+  next:"Continuar →", progress:"Progreso", errors:"Clics fallidos", opened:"Carpetas abiertas",
+  m_file:"Archivo", m_edit:"Edición", m_view:"Ver", m_export:"Exportar", m_tools:"Herramientas", m_help:"Ayuda",
+  r_tag:"Su resultado", r_score_lbl:"índice de destreza digital",
+  r_back:"↩ Volver a la biblioteca", r_restart:"Repetir la evaluación", r_print:"Imprimir / PDF",
+  z_doc:"Documentos", z_img:"Imágenes", z_dir:"Carpetas",
+  t_pdf:"PDF", t_world:"Texto", t_xls:"Hoja de cálculo", t_jpg:"Foto", t_png:"Esquema", t_zip:"Archivo comprimido",
+  dc_documents:"documentos", dc_photos:"fotos", dc_music:"música", dc_invoices:"facturas",
+  dc_holidays:"vacaciones", dc_projects:"proyectos", dc_backups:"copias de seguridad", dc_archives:"archivos",
+  svg_click:"clic", svg_open:"ABIERTA",
+  tb_phase:"Fase {n} de 5", tb_result:"Resultado", pool_done:"Todo ordenado ✓",
+  lvl3:"Con soltura", lvl2:"En consolidación", lvl1:"Requiere apoyo",
+  met_time:"Tiempo total", met_err:"Errores", met_drag:"Arrastrar y soltar", met_dc:"Doble clic",
+  adv3:"<b>Muy buen dominio.</b> Apunta con precisión y encadena gestos sin dudar. Los puestos que requieren uso intensivo del ordenador son accesibles sin adaptación.",
+  adv2:"<b>Dominio funcional.</b> Los gestos esenciales están adquiridos; algunas dudas con el doble clic o los menús. Un breve refuerzo (2–4 horas) basta para estar cómodo.",
+  adv1:"<b>Se recomienda apoyo.</b> Los gestos básicos aún requieren atención. Se recomienda un taller de iniciación antes de un puesto informatizado. No es un fracaso: es un punto de partida.",
+  toast_ok:"¡Bien hecho!", toast_err:"Casi — inténtelo de nuevo.",
+  all_done:"Todas las fases completadas.",p2_start:"▶ Comenzar",p2_timeout:"¡Tiempo agotado! Repita el ejercicio.",p2_ok:"¡Bien, dentro de los 5 segundos!",m_insert:"Insertar",n_step1:"1. Abra el menú que contiene los comandos de guardado.",n_step2:"2. Elija el comando «Guardar como…».",n_step3:"3. Elija el formato PDF.",n_done:"Documento guardado en PDF ✓",n_new:"Nuevo",n_open:"Abrir…",n_saveas:"Guardar como…",n_print:"Imprimir…",n_copy:"Copiar",n_paste:"Pegar",f_word:"Word (.docx)",f_txt:"Texto sin formato (.txt)",f_pdf:"PDF (.pdf)",f_png:"Imagen PNG (.png)",f_ppt:"Presentación (.pptx)",f_check:"Comprobar",f_task:"Escriba:",f_mail:"Correo electrónico",f_phone:"Teléfono",f_name:"Nombre completo",p2_ready:"Prepárese…",p2_go:"¡Ya!",p2_live:"Tiempo",dc_ask:"¿Cuál es la ortografía correcta?",dc_count:"Palabras corregidas",s_tag:"Rellenar un formulario",s_title:"Rellene el formulario",s_sub:"En cada casilla, escriba exactamente el texto indicado en negrita y haga clic en «Comprobar». Las casillas correctas se vuelven verdes.",s_hint:"Consejo: la tecla Tab le permite pasar directamente de una casilla a la siguiente.",s_err:"Errores",p2_note:"Tiene 5 segundos para hacer clic en los números del 1 al 9, en orden. Cuanto más rápido, mejor.",p2_retry:"↺ Repetir (nuevos números)",p2_last:"Último intento",p2_best:"Mejor tiempo",met_best:"Mejor tiempo de puntería",r_synth:"Ver mi síntesis"
+ },
+ pt:{
+  back:"Biblioteca", title:"Coordenação do rato e precisão",
+  badge:"Avaliação · Competências Práticas",
+  intro_title:"Vamos medir o seu à-vontade com o rato",
+  intro_sub:"Quatro pequenas oficinas, sem cronómetro stressante. Não há armadilhas: observamos apenas a sua forma de apontar, arrastar e navegar. As suas respostas ficam no seu dispositivo.",
+  begin:"▶ Começar a fase 1", skip:"Ver um exemplo de resultado",
+  p1_tag:"Arrastar e largar", p1_title:"Arrume cada elemento na caixa certa",
+  p1_sub:"Arraste o ícone para a caixa correspondente. <b>Outro método:</b> clique uma vez no ícone e depois na caixa.",
+  p1_hint:"3 famílias, 6 elementos. Tome o tempo que precisar: medimos a precisão, não a velocidade.",
+  p2_tag:"Apontar com precisão", p2_title:"Clique nos números por ordem",
+  p2_sub:"Comece por 1, depois 2, depois 3… até 9. Acerte na caixa sem clicar ao lado.",
+  p3_tag:"Duplo clique: corrigir uma palavra", p3_title:"Faça duplo clique nas palavras a corrigir",
+  p3_sub:"Há três palavras mal escritas. Faça duplo clique numa palavra para a selecionar e escolha a grafia correta.",
+  p4_tag:"Navegação", p4_title:"Guarde o documento em PDF",
+  p4_sub:"Encontre o comando que guarda este documento como ficheiro PDF. Há vários passos.",
+  next:"Continuar →", progress:"Progresso", errors:"Cliques ao lado", opened:"Pastas abertas",
+  m_file:"Ficheiro", m_edit:"Editar", m_view:"Ver", m_export:"Exportar", m_tools:"Ferramentas", m_help:"Ajuda",
+  r_tag:"O seu resultado", r_score_lbl:"índice de destreza digital",
+  r_back:"↩ Voltar à biblioteca", r_restart:"Refazer a avaliação", r_print:"Imprimir / PDF",
+  z_doc:"Documentos", z_img:"Imagens", z_dir:"Pastas",
+  t_pdf:"PDF", t_world:"Texto", t_xls:"Folha de cálculo", t_jpg:"Foto", t_png:"Esquema", t_zip:"Arquivo",
+  dc_documents:"documentos", dc_photos:"fotos", dc_music:"música", dc_invoices:"faturas",
+  dc_holidays:"férias", dc_projects:"projetos", dc_backups:"cópias", dc_archives:"arquivos",
+  svg_click:"clique", svg_open:"ABERTA",
+  tb_phase:"Fase {n} de 5", tb_result:"Resultado", pool_done:"Tudo arrumado ✓",
+  lvl3:"À vontade", lvl2:"Em consolidação", lvl1:"Precisa de apoio",
+  met_time:"Tempo total", met_err:"Erros", met_drag:"Arrastar e largar", met_dc:"Duplo clique",
+  adv3:"<b>Muito bom domínio.</b> Aponta com precisão e encadeia os gestos sem hesitar. As funções que exigem uso intensivo do computador (introdução de dados, receção, logística informatizada, apoio administrativo) são-lhe acessíveis sem adaptação.",
+  adv2:"<b>Domínio funcional.</b> Os gestos essenciais estão adquiridos; algumas hesitações no duplo clique ou nos menus. Uma breve atualização (2 a 4 horas) basta para se sentir totalmente à vontade num posto informatizado.",
+  adv1:"<b>Precisa de acompanhamento.</b> Os gestos básicos ainda pedem atenção. Recomenda-se uma oficina de iniciação ao rato e aos menus antes de um posto que exija o computador. Não é um fracasso nem um limite: é um ponto de partida.",
+  toast_ok:"Muito bem!", toast_err:"Quase — tente outra vez.",
+  all_done:"Todas as fases concluídas.",p2_start:"▶ Começar",p2_timeout:"Tempo esgotado! Tente de novo.",p2_ok:"Muito bem, dentro dos 5 segundos!",m_insert:"Inserir",n_step1:"1. Abra o menu que contém os comandos de guardar.",n_step2:"2. Escolha o comando «Guardar como…».",n_step3:"3. Escolha o formato PDF.",n_done:"Documento guardado em PDF ✓",n_new:"Novo",n_open:"Abrir…",n_saveas:"Guardar como…",n_print:"Imprimir…",n_copy:"Copiar",n_paste:"Colar",f_word:"Word (.docx)",f_txt:"Texto simples (.txt)",f_pdf:"PDF (.pdf)",f_png:"Imagem PNG (.png)",f_ppt:"Apresentação (.pptx)",f_check:"Verificar",f_task:"Escreva:",f_mail:"Endereço de e-mail",f_phone:"Telefone",f_name:"Nome completo",p2_ready:"Prepare-se…",p2_go:"Já!",p2_live:"Tempo",dc_ask:"Qual é a grafia correta?",dc_count:"Palavras corrigidas",s_tag:"Preencher um formulário",s_title:"Preencha o formulário",s_sub:"Em cada campo, escreva exatamente o texto indicado em negrito e clique em «Verificar». Os campos corretos ficam verdes.",s_hint:"Dica: a tecla Tab permite passar diretamente de um campo para o seguinte.",s_err:"Erros",p2_note:"Tem 5 segundos para clicar nos números de 1 a 9, por ordem. Quanto mais depressa, melhor.",p2_retry:"↺ Tentar de novo (novos números)",p2_last:"Última tentativa",p2_best:"Melhor tempo",met_best:"Melhor tempo de pontaria",r_synth:"Ver a minha síntese"
+ },
+ tr:{
+  back:"Kütüphane", title:"Fare koordinasyonu ve hassasiyet",
+  badge:"Değerlendirme · Pratik Beceriler",
+  intro_title:"Fareyle rahatlığınızı ölçelim",
+  intro_sub:"Dört kısa atölye, stresli bir süre sayacı yok. Tuzak yok: yalnızca nasıl hedef aldığınızı, sürüklediğinizi ve gezindiğinizi gözlemliyoruz. Yanıtlarınız cihazınızda kalır.",
+  begin:"▶ 1. aşamaya başla", skip:"Örnek bir sonucu gör",
+  p1_tag:"Sürükle-bırak", p1_title:"Her öğeyi doğru kutuya yerleştirin",
+  p1_sub:"Simgeyi ilgili kutuya sürükleyin. <b>Diğer yöntem:</b> simgeye bir kez tıklayıp ardından kutuya tıklayın.",
+  p1_hint:"3 aile, 6 öğe. İhtiyacınız olan kadar zaman ayırın: hızı değil, doğruluğu ölçüyoruz.",
+  p2_tag:"Doğru hedefleme", p2_title:"Numaralara sırayla tıklayın",
+  p2_sub:"1'den başlayın, sonra 2, sonra 3… 9'a kadar. Kutuyu yanına tıklamadan vurun.",
+  p3_tag:"Çift tıklama: bir kelimeyi düzeltme", p3_title:"Düzeltilecek kelimelere çift tıklayın",
+  p3_sub:"Üç kelime yanlış yazılmış. Bir kelimeye çift tıklayıp seçin, sonra doğru yazımı seçin.",
+  p4_tag:"Gezinme", p4_title:"Belgeyi PDF olarak kaydedin",
+  p4_sub:"Bu belgeyi PDF dosyası olarak kaydeden komutu bulun. Birkaç adım var.",
+  next:"Devam →", progress:"İlerleme", errors:"Yanlış tıklamalar", opened:"Açılan klasörler",
+  m_file:"Dosya", m_edit:"Düzenle", m_view:"Görünüm", m_export:"Dışa aktar", m_tools:"Araçlar", m_help:"Yardım",
+  r_tag:"Sonucunuz", r_score_lbl:"dijital beceri endeksi",
+  r_back:"↩ Kütüphaneye dön", r_restart:"Değerlendirmeyi yenile", r_print:"Yazdır / PDF",
+  z_doc:"Belgeler", z_img:"Görseller", z_dir:"Klasörler",
+  t_pdf:"PDF", t_world:"Metin", t_xls:"Tablo", t_jpg:"Fotoğraf", t_png:"Şema", t_zip:"Arşiv",
+  dc_documents:"belgeler", dc_photos:"fotoğraflar", dc_music:"müzik", dc_invoices:"faturalar",
+  dc_holidays:"tatil", dc_projects:"projeler", dc_backups:"yedekler", dc_archives:"arşivler",
+  svg_click:"tıklama", svg_open:"AÇIK",
+  tb_phase:"Aşama {n} / 5", tb_result:"Sonuç", pool_done:"Hepsi yerleşti ✓",
+  lvl3:"Rahat", lvl2:"Pekiştiriliyor", lvl1:"Destek gerekli",
+  met_time:"Toplam süre", met_err:"Hatalar", met_drag:"Sürükle-bırak", met_dc:"Çift tıklama",
+  adv3:"<b>Çok iyi hâkimiyet.</b> Hedefi doğru vuruyor, hareketleri tereddütsüz art arda yapıyorsunuz. Bilgisayarı yoğun kullanan işler (veri girişi, resepsiyon, bilgisayarlı lojistik, idari destek) size uyum gerekmeden açıktır.",
+  adv2:"<b>İşlevsel hâkimiyet.</b> Temel hareketler kazanılmış; çift tıklama ve menülerde birkaç tereddüt var. Kısa bir tazeleme (2 ila 4 saat) bilgisayarlı bir işte tamamen rahat olmanız için yeterlidir.",
+  adv1:"<b>Destek önerilir.</b> Temel hareketler hâlâ dikkat gerektiriyor. Bilgisayar aracı gerektiren bir işten önce fare ve menülerle ilgili bir tanıtım atölyesi önerilir. Bu bir başarısızlık değil: bir başlangıç noktasıdır.",
+  toast_ok:"Aferin!", toast_err:"Neredeyse — tekrar deneyin.",
+  all_done:"Tüm aşamalar tamamlandı.",p2_start:"▶ Başla",p2_timeout:"Süre doldu! Tekrar deneyin.",p2_ok:"Harika, 5 saniye içinde!",m_insert:"Ekle",n_step1:"1. Kaydetme komutlarını içeren menüyü açın.",n_step2:"2. «Farklı kaydet…» komutunu seçin.",n_step3:"3. PDF biçimini seçin.",n_done:"Belge PDF olarak kaydedildi ✓",n_new:"Yeni",n_open:"Aç…",n_saveas:"Farklı kaydet…",n_print:"Yazdır…",n_copy:"Kopyala",n_paste:"Yapıştır",f_word:"Word (.docx)",f_txt:"Düz metin (.txt)",f_pdf:"PDF (.pdf)",f_png:"PNG görsel (.png)",f_ppt:"Sunum (.pptx)",f_check:"Kontrol et",f_task:"Yazın:",f_mail:"E-posta adresi",f_phone:"Telefon",f_name:"Ad soyad",p2_ready:"Hazır olun…",p2_go:"Başla!",p2_live:"Süre",dc_ask:"Doğru yazım hangisi?",dc_count:"Düzeltilen kelimeler",s_tag:"Form doldurmak",s_title:"Formu doldurun",s_sub:"Her kutuya kalın yazılan metni tam olarak yazın, sonra «Kontrol et» düğmesine tıklayın. Doğru kutular yeşile döner.",s_hint:"İpucu: Tab tuşu, bir kutudan doğrudan sonrakine geçmenizi sağlar.",s_err:"Hatalar",p2_note:"1'den 9'a kadar olan sayılara sırayla tıklamak için 5 saniyeniz var. Ne kadar hızlıysanız o kadar iyi.",p2_retry:"↺ Yeniden dene (yeni sayılar)",p2_last:"Son deneme",p2_best:"En iyi süre",met_best:"En iyi nişan süresi",r_synth:"Özetimi gör"
+ },
+ ar:{
+  back:"المكتبة", title:"تنسيق الفأرة والدقة",
+  badge:"تقييم · المهارات العملية",
+  intro_title:"لنقس مدى راحتك مع الفأرة",
+  intro_sub:"أربع ورش قصيرة بلا مؤقت مُقلق. لا توجد أفخاخ: نلاحظ فقط طريقة توجيهك للفأرة وسحبك للعناصر وتصفحك. تبقى إجاباتك على جهازك.",
+  begin:"▶ ابدأ المرحلة 1", skip:"عرض نتيجة نموذجية",
+  p1_tag:"السحب والإفلات", p1_title:"ضع كل عنصر في المربع الصحيح",
+  p1_sub:"اسحب الأيقونة إلى المربع المناسب. <b>طريقة أخرى:</b> انقر مرة على الأيقونة ثم انقر على المربع.",
+  p1_hint:"3 فئات و6 عناصر. خذ وقتك كما تشاء: نقيس الدقة لا السرعة.",
+  p2_tag:"التصويب الدقيق", p2_title:"انقر على الأرقام بالترتيب",
+  p2_sub:"ابدأ بالرقم 1 ثم 2 ثم 3… حتى 9. أصِب المربع دون النقر بجانبه.",
+  p3_tag:"النقر المزدوج: تصحيح كلمة", p3_title:"انقر نقرًا مزدوجًا على الكلمات الخاطئة لتصحيحها",
+  p3_sub:"هناك ثلاث كلمات مكتوبة بشكل خاطئ. انقر نقرًا مزدوجًا على الكلمة لتحديدها، ثم اختر الكتابة الصحيحة.",
+  p4_tag:"التصفح", p4_title:"احفظ المستند بصيغة PDF",
+  p4_sub:"اعثر على الأمر الذي يحفظ هذا المستند كملف PDF. هناك عدة خطوات.",
+  next:"متابعة ←", progress:"التقدم", errors:"نقرات خاطئة", opened:"المجلدات المفتوحة",
+  m_file:"ملف", m_edit:"تحرير", m_view:"عرض", m_export:"تصدير", m_tools:"أدوات", m_help:"مساعدة",
+  r_tag:"نتيجتك", r_score_lbl:"مؤشر المهارة الرقمية",
+  r_back:"↩ العودة إلى المكتبة", r_restart:"إعادة التقييم", r_print:"طباعة / PDF",
+  z_doc:"مستندات", z_img:"صور", z_dir:"مجلدات",
+  t_pdf:"PDF", t_world:"نص", t_xls:"جدول بيانات", t_jpg:"صورة", t_png:"مخطط", t_zip:"أرشيف",
+  dc_documents:"مستندات", dc_photos:"صور", dc_music:"موسيقى", dc_invoices:"فواتير",
+  dc_holidays:"عطلات", dc_projects:"مشاريع", dc_backups:"نسخ احتياطية", dc_archives:"أرشيف",
+  svg_click:"نقرة", svg_open:"مفتوح",
+  tb_phase:"المرحلة {n} من 5", tb_result:"النتيجة", pool_done:"تم ترتيب الكل ✓",
+  lvl3:"مرتاح", lvl2:"قيد التعزيز", lvl1:"يحتاج إلى دعم",
+  met_time:"الوقت الإجمالي", met_err:"الأخطاء", met_drag:"السحب والإفلات", met_dc:"النقر المزدوج",
+  adv3:"<b>إتقان ممتاز.</b> تصيب الهدف بدقة وتتابع الحركات دون تردد. الوظائف التي تتطلب استخدامًا مكثفًا للحاسوب (إدخال البيانات، والاستقبال، والخدمات اللوجستية المحوسبة، والدعم الإداري) متاحة لك دون حاجة إلى تكييف.",
+  adv2:"<b>إتقان وظيفي.</b> الحركات الأساسية مكتسبة، مع بعض التردد في النقر المزدوج أو القوائم. تكفي دورة تنشيط قصيرة (من ساعتين إلى 4 ساعات) لتشعر براحة كاملة في وظيفة محوسبة.",
+  adv1:"<b>يُنصح بالمرافقة.</b> الحركات الأساسية ما زالت تحتاج إلى انتباه. يُنصح بورشة تعريفية بالفأرة والقوائم قبل تولي وظيفة تتطلب الحاسوب. هذا ليس فشلًا ولا حدًّا، بل نقطة انطلاق.",
+  toast_ok:"أحسنت!", toast_err:"كدت — حاول مرة أخرى.",
+  all_done:"اكتملت جميع المراحل.",p2_start:"▶ ابدأ",p2_timeout:"انتهى الوقت! أعد المحاولة.",p2_ok:"أحسنت، ضمن 5 ثوانٍ!",m_insert:"إدراج",n_step1:"1. افتح القائمة التي تحتوي على أوامر الحفظ.",n_step2:"2. اختر أمر «حفظ باسم…».",n_step3:"3. اختر صيغة PDF.",n_done:"تم حفظ المستند بصيغة PDF ✓",n_new:"جديد",n_open:"فتح…",n_saveas:"حفظ باسم…",n_print:"طباعة…",n_copy:"نسخ",n_paste:"لصق",f_word:"Word (.docx)",f_txt:"نص عادي (.txt)",f_pdf:"PDF (.pdf)",f_png:"صورة PNG (.png)",f_ppt:"عرض تقديمي (.pptx)",f_check:"تحقق",f_task:"اكتب:",f_mail:"البريد الإلكتروني",f_phone:"الهاتف",f_name:"الاسم الكامل",p2_ready:"استعد…",p2_go:"ابدأ!",p2_live:"الوقت",dc_ask:"ما الكتابة الصحيحة؟",dc_count:"الكلمات المصححة",s_tag:"ملء استمارة",s_title:"املأ الاستمارة",s_sub:"في كل خانة، اكتب النص المحدد بالخط العريض تمامًا ثم انقر على «تحقق». تتحول الخانات الصحيحة إلى الأخضر.",s_hint:"نصيحة: مفتاح Tab ينقلك مباشرة من خانة إلى التي تليها.",s_err:"الأخطاء",p2_note:"لديك 5 ثوانٍ للنقر على الأرقام من 1 إلى 9 بالترتيب. كلما كنت أسرع كان ذلك أفضل.",p2_retry:"↺ أعد المحاولة (أرقام جديدة)",p2_last:"آخر محاولة",p2_best:"أفضل زمن",met_best:"أفضل زمن للتصويب",r_synth:"عرض ملخصي"
+ },
+ zh:{
+  back:"测评库", title:"鼠标协调与精准度",
+  badge:"测评 · 实操技能",
+  intro_title:"让我们测一测您的鼠标操作熟练度",
+  intro_sub:"四个简短练习，没有紧张的计时器。没有陷阱：我们只观察您瞄准、拖动和导航的方式。您的回答仅保存在本设备上。",
+  begin:"▶ 开始第 1 阶段", skip:"查看结果示例",
+  p1_tag:"拖放", p1_title:"将每个元素放入正确的方格",
+  p1_sub:"将图标拖到对应的方格中。<b>其他方式：</b>先单击一次图标，再单击方格。",
+  p1_hint:"3 个类别，6 个元素。请按自己的节奏完成：我们测量的是精准度，而非速度。",
+  p2_tag:"精准点击", p2_title:"按顺序点击数字",
+  p2_sub:"从 1 开始，然后 2、3……直到 9。点中方格，不要点到旁边。",
+  p3_tag:"双击：修正一个词", p3_title:"双击需要修正的词语",
+  p3_sub:"有三个词拼写有误。双击一个词将其选中，然后选择正确的写法。",
+  p4_tag:"导航", p4_title:"将文档保存为 PDF",
+  p4_sub:"找到将此文档保存为 PDF 文件的命令。共有几个步骤。",
+  next:"继续 →", progress:"进度", errors:"误点次数", opened:"已打开的文件夹",
+  m_file:"文件", m_edit:"编辑", m_view:"视图", m_export:"导出", m_tools:"工具", m_help:"帮助",
+  r_tag:"您的结果", r_score_lbl:"数字操作能力指数",
+  r_back:"↩ 返回测评库", r_restart:"重新测评", r_print:"打印 / PDF",
+  z_doc:"文档", z_img:"图片", z_dir:"文件夹",
+  t_pdf:"PDF", t_world:"文本", t_xls:"表格", t_jpg:"照片", t_png:"示意图", t_zip:"压缩包",
+  dc_documents:"文档", dc_photos:"照片", dc_music:"音乐", dc_invoices:"发票",
+  dc_holidays:"假期", dc_projects:"项目", dc_backups:"备份", dc_archives:"归档",
+  svg_click:"点击", svg_open:"已打开",
+  tb_phase:"第 {n} 阶段 / 共 5", tb_result:"结果", pool_done:"全部归位 ✓",
+  lvl3:"熟练", lvl2:"巩固中", lvl1:"需要辅导",
+  met_time:"总用时", met_err:"错误次数", met_drag:"拖放", met_dc:"双击",
+  adv3:"<b>非常熟练。</b>您瞄准准确，动作连贯，没有犹豫。需要大量使用电脑的岗位（数据录入、前台接待、信息化物流、行政支持等）对您来说无需额外适应。",
+  adv2:"<b>基本熟练。</b>基本动作已经掌握；在双击或菜单操作上略有迟疑。进行 2 至 4 小时的简短强化练习，就足以让您在电脑相关岗位上得心应手。",
+  adv1:"<b>建议接受辅导。</b>基础动作仍需多加注意。在从事需要电脑工具的岗位之前，建议参加一次鼠标与菜单的入门工作坊。这不是失败，也不是局限，而是一个起点。",
+  toast_ok:"做得好！", toast_err:"差一点——再试一次。",
+  all_done:"所有阶段已完成。",p2_start:"▶ 开始",p2_timeout:"时间到！请重新尝试。",p2_ok:"做得好，在 5 秒内完成！",m_insert:"插入",n_step1:"1. 打开包含保存命令的菜单。",n_step2:"2. 选择“另存为…”命令。",n_step3:"3. 选择 PDF 格式。",n_done:"文档已保存为 PDF ✓",n_new:"新建",n_open:"打开…",n_saveas:"另存为…",n_print:"打印…",n_copy:"复制",n_paste:"粘贴",f_word:"Word (.docx)",f_txt:"纯文本 (.txt)",f_pdf:"PDF (.pdf)",f_png:"PNG 图片 (.png)",f_ppt:"幻灯片 (.pptx)",f_check:"检查",f_task:"请输入：",f_mail:"电子邮箱",f_phone:"电话",f_name:"姓名",p2_ready:"准备…",p2_go:"开始！",p2_live:"用时",dc_ask:"哪个写法是正确的？",dc_count:"已修正的词",s_tag:"填写表格",s_title:"填写表格",s_sub:"在每个输入框中准确输入加粗显示的内容，然后点击“检查”。正确的输入框会变成绿色。",s_hint:"提示：按 Tab 键可直接跳到下一个输入框。",s_err:"错误次数",p2_note:"您有 5 秒钟按顺序点击数字 1 至 9。越快越好。",p2_retry:"↺ 重新尝试（新的数字）",p2_last:"上次用时",p2_best:"最佳用时",met_best:"最佳瞄准用时",r_synth:"查看我的综合结果"
+ }
+};
+
+const LANGS = ["fr","en","es","pt","tr","ar","zh"];
+let LANG = localStorage.getItem('so_lang');
+if(!LANGS.includes(LANG)) LANG = 'fr';
+let THEME = localStorage.getItem('so_theme') || 'dark';
+
+const T = k => (I18N[LANG]||I18N.fr)[k] || I18N.fr[k] || k;
+
+/* ===================== ÉTAT ===================== */
+const state = {
+  phase: 0,
+  startTime: null,
+  p1: { placed: 0, errors: 0, selected: null },
+  p2: { next: 1, errors: 0, done: false, order: [], t0: null, last: null, best: null, cdTimer: null, timedOut: false },
+  sel: { errors: 0, picked: [] },
+  p3: { fixed: [], active: null, errors: 0, opts: {}, optsLang: null },
+  p4: { found: false, errors: 0, step: 0, openMenu: null },
+  sample: false          // vrai si l'on affiche un exemple : rien n'est enregistré
+};
+
+/* ===================== AFFICHAGE ===================== */
+function setLang(l){
+  if(!LANGS.includes(l)) l='fr';
+  LANG = l; localStorage.setItem('so_lang', l);
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l==='ar') ? 'rtl' : 'ltr';
+  document.title = T('title') + ' · Studio Orientation';
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===l));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML = T(el.dataset.i18n); });
+  updateTopSub();
+  buildZones(); buildPool(); buildForm(); buildTargets(); buildNav(); buildDcText(); renderDcChoices(); updateDcInfo();
+  if(state.phase===6) renderResults(false);   // changer de langue ne réenregistre pas le résultat
+}
+
+function updateTopSub(){
+  const el = document.getElementById('tbSub');
+  if(state.phase===6){ el.textContent = T('tb_result'); return; }
+  const n = Math.min(Math.max(state.phase,1),PHASE_COUNT);
+  el.textContent = T('tb_phase').replace('{n}', n);
+}
+
+function toggleTheme(){
+  THEME = THEME==='dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', THEME);
+  localStorage.setItem('so_theme', THEME);
+}
+
+function toast(msg, ok=true){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(()=>el.classList.remove('show'), 1900);
+}
+
+const SECTION = {0:'intro',1:'p1',2:'pS',3:'p2',4:'p3',5:'p4',6:'results'};
+const PHASE_COUNT = 5;
+
+function showPhase(n){
+  Object.values(SECTION).forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById(SECTION[n]).classList.remove('hidden');
+  const steps = document.getElementById('steps');
+  steps.innerHTML = '';
+  for(let i=1;i<=PHASE_COUNT;i++){
+    const d = document.createElement('div');
+    d.className = 'step-dot' + (i < n || n===6 ? ' done' : i===n ? ' active' : '');
+    steps.appendChild(d);
+  }
+  state.phase = n;
+  updateTopSub();
+  if(n===3) p2Begin();
+  if(n===4) p3Begin();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function startPhase(n){
+  if(!state.startTime) state.startTime = Date.now();
+  showPhase(n);
+}
+
+/* ===================== PHASE 1 : GLISSER-DÉPOSER ===================== */
+const ITEMS = [
+  {id:'pdf', e:'📕', k:'t_pdf', cat:'doc'},
+  {id:'world', e:'📄', k:'t_world', cat:'doc'},
+  {id:'xls', e:'📊', k:'t_xls', cat:'doc'},
+  {id:'jpg', e:'🖼️', k:'t_jpg', cat:'img'},
+  {id:'png', e:'🎨', k:'t_png', cat:'img'},
+  {id:'zip', e:'🗜️', k:'t_zip', cat:'dir'}
+];
+const ZONES = [
+  {id:'doc', e:'📁', k:'z_doc'},
+  {id:'img', e:'🖼️', k:'z_img'},
+  {id:'dir', e:'🗄️', k:'z_dir'}
+];
+
+function buildPool(){
+  const pool = document.getElementById('pool');
+  if(!pool) return;
+  const remaining = ITEMS.filter(i=>!i._placed);
+  pool.innerHTML = remaining.length
+    ? remaining.map(i=>`<div class="tile" draggable="true" data-id="${i.id}" onclick="selectTile('${i.id}')">${i.e}<span>${T(i.k)}</span></div>`).join('')
+    : `<div class="pool-done">${T('pool_done')}</div>`;
+  pool.querySelectorAll('.tile').forEach(el=>{
+    el.addEventListener('dragstart', e=>{
+      e.dataTransfer.setData('text/plain', el.dataset.id);
+      el.classList.add('dragging');
+    });
+    el.addEventListener('dragend', ()=> el.classList.remove('dragging'));
+  });
+}
+
+function selectTile(id){
+  state.p1.selected = state.p1.selected === id ? null : id;
+  document.querySelectorAll('#pool .tile').forEach(el=>{
+    el.classList.toggle('sel', el.dataset.id === state.p1.selected);
+  });
+}
+
+function buildZones(){
+  const wrap = document.getElementById('zones');
+  if(!wrap) return;
+  wrap.innerHTML = ZONES.map(z=>`
+    <div class="zone" data-cat="${z.id}" onclick="zoneClick('${z.id}')">
+      <div class="zh">${z.e} ${T(z.k)}</div>
+      <div class="zbody" data-body="${z.id}"></div>
+    </div>`).join('');
+  ZONES.forEach(z=>{
+    const zone = wrap.querySelector(`.zone[data-cat="${z.id}"]`);
+    const body = zone.querySelector('.zbody');
+    // restaure les éléments déjà placés (par exemple après un changement de langue)
+    ITEMS.filter(i=>i._placed && i.cat===z.id).forEach(i=>{
+      const el = document.createElement('div');
+      el.className = 'placed';
+      el.textContent = i.e;
+      el.title = T(i.k);
+      body.appendChild(el);
+    });
+    if(ITEMS.some(i=>i._placed && i.cat===z.id)) zone.classList.add('ok');
+    zone.addEventListener('dragover', e=>{ e.preventDefault(); zone.classList.add('over'); });
+    zone.addEventListener('dragleave', ()=> zone.classList.remove('over'));
+    zone.addEventListener('drop', e=>{
+      e.preventDefault();
+      zone.classList.remove('over');
+      const id = e.dataTransfer.getData('text/plain');
+      placeItem(id, z.id, zone);
+    });
+  });
+}
+
+function zoneClick(cat){
+  if(!state.p1.selected) return;
+  const zone = document.querySelector(`.zone[data-cat="${cat}"]`);
+  placeItem(state.p1.selected, cat, zone);
+}
+
+function placeItem(itemId, cat, zone){
+  const item = ITEMS.find(i=>i.id===itemId);
+  if(!item || item._placed) return;
+  if(item.cat !== cat){
+    state.p1.errors++;
+    zone.classList.add('err');
+    setTimeout(()=>zone.classList.remove('err'), 350);
+    toast(T('toast_err'), false);
+    return;
+  }
+  item._placed = true;
+  state.p1.placed++;
+  const body = zone.querySelector('.zbody');
+  const el = document.createElement('div');
+  el.className = 'placed';
+  el.textContent = item.e;
+  el.title = T(item.k);
+  body.appendChild(el);
+  zone.classList.add('ok');
+  state.p1.selected = null;
+  buildPool();
+  toast(T('toast_ok'));
+  if(state.p1.placed === ITEMS.length){
+    document.getElementById('p1Next').disabled = false;
+  }
+}
+
+function finishPhase1(){ showPhase(2); }
+
+/* ===================== ATELIER 2 : REMPLIR UN FORMULAIRE ===================== */
+const FORM_FIELDS = [
+  {k:'f_name',  v:'Marie Dupont'},
+  {k:'f_phone', v:'06 12 34 56 78'},
+  {k:'f_mail',  v:'marie.dupont@mail.fr'}
+];
+
+function buildForm(){
+  const box = document.getElementById('formBox');
+  if(!box) return;
+  const old = FORM_FIELDS.map((f,i)=>{ const el=document.getElementById('ff'+i); return el ? el.value : ''; });
+  box.innerHTML = FORM_FIELDS.map((f,i)=>{
+    const ok = state.sel.picked.includes(i) ? ' ok' : '';
+    return `<div class="f-row">
+      <label class="f-lbl" for="ff${i}">${T(f.k)}</label>
+      <div class="f-task">${T('f_task')} <b>${f.v}</b></div>
+      <input class="f-in${ok}" id="ff${i}" type="text" autocomplete="off" oninput="formLive()" value="${(old[i]||'').replace(/"/g,'&quot;')}">
+    </div>`;
+  }).join('');
+  updateSelInfo();
+}
+
+// Un champ est juste si le texte correspond (espaces, points, tirets et majuscules ignorés pour le téléphone, l'e-mail et le nom)
+function fieldOk(i){
+  const v = document.getElementById('ff'+i).value;
+  const want = FORM_FIELDS[i].v;
+  if(i === 1) return v.replace(/[\s.\-]/g,'') === want.replace(/[\s.\-]/g,'');
+  return v.trim().toLowerCase() === want.toLowerCase();
+}
+
+// Mise à jour en direct : progression et case verte dès que le champ est juste
+function formLive(){
+  FORM_FIELDS.forEach((f,i)=>{
+    const input = document.getElementById('ff'+i);
+    const ok = fieldOk(i);
+    input.classList.toggle('ok', ok);
+    if(ok){
+      input.classList.remove('err');
+      if(!state.sel.picked.includes(i)) state.sel.picked.push(i);
+    } else {
+      state.sel.picked = state.sel.picked.filter(x=>x!==i);
+    }
+  });
+  updateSelInfo();
+}
+
+// Bouton « Vérifier » : marque les champs faux en rouge et compte les erreurs
+function checkForm(){
+  FORM_FIELDS.forEach((f,i)=>{
+    const input = document.getElementById('ff'+i);
+    const ok = fieldOk(i);
+    input.classList.toggle('err', !ok);
+    if(!ok) state.sel.errors++;
+  });
+  formLive();
+}
+
+// Met à jour la progression du formulaire (1/3, 2/3, 3/3) et le bouton Continuer
+function updateSelInfo(){
+  const f = state.sel.picked.length;
+  document.getElementById('sProg').textContent = `${f} / 3`;
+  document.getElementById('sErr').textContent = state.sel.errors;
+  document.getElementById('sNext').disabled = f < 3;
+}
+
+function finishSel(){ showPhase(3); }
+
+/* ===================== ATELIER 3 : VISER JUSTE ===================== */
+const P2_LIMIT = 5000; // 5 secondes maximum
+
+function p2Begin(){
+  clearInterval(state.p2.cdTimer);
+  const order = [1,2,3,4,5,6,7,8,9];
+  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
+  state.p2.order = order;
+  state.p2.next = 1; state.p2.errors = 0; state.p2.t0 = null; state.p2.last = null; state.p2.timedOut = false;
+  document.getElementById('p2Next').disabled = true;
+  document.getElementById('p2Retry').classList.add('hidden');
+  document.getElementById('p2Start').classList.remove('hidden');
+  document.getElementById('targetGrid').classList.add('locked');
+  document.getElementById('p2Live').textContent = '';
+  buildTargets();
+  showCount(5, T('p2_ready'));
+}
+
+function showCount(sec, label){
+  const el = document.getElementById('p2Count');
+  if(!el) return;
+  el.innerHTML = `<div class="cd-num">${sec.toFixed(1)}</div><div class="cd-label">${label}</div>`;
+}
+
+function p2Go(){
+  document.getElementById('p2Start').classList.add('hidden');
+  document.getElementById('targetGrid').classList.remove('locked');
+  state.p2.t0 = Date.now();
+  clearInterval(state.p2.cdTimer);
+  state.p2.cdTimer = setInterval(()=>{
+    const elapsed = Date.now() - state.p2.t0;
+    if(state.p2.next > 9){ clearInterval(state.p2.cdTimer); return; }
+    if(elapsed >= P2_LIMIT){ clearInterval(state.p2.cdTimer); p2TimeOut(); return; }
+    showCount((P2_LIMIT - elapsed)/1000, T('p2_go'));
+  }, 100);
+}
+
+function p2TimeOut(){
+  state.p2.timedOut = true;
+  document.getElementById('targetGrid').classList.add('locked');
+  showCount(0, T('p2_timeout'));
+  document.getElementById('p2Retry').classList.remove('hidden');
+}
+
+function buildTargets(){
+  const g = document.getElementById('targetGrid');
+  if(!g) return;
+  const order = state.p2.order.length ? state.p2.order : [1,2,3,4,5,6,7,8,9];
+  g.innerHTML = order.map(n=>`<button class="tbtn" data-num="${n}" onclick="hitNumber(${n}, this)">${n}</button>`).join('');
+  g.querySelectorAll('.tbtn').forEach(b=>{
+    if(+b.dataset.num < state.p2.next) b.classList.add('hit');
+    if(+b.dataset.num === state.p2.next) b.classList.add('next');
+  });
+  updateP2Info();
+}
+
+function fmtS(ms){ return (ms/1000).toFixed(1) + ' s'; }
+
+function updateP2Info(){
+  const p = document.getElementById('p2Prog');
+  if(p) p.textContent = `${state.p2.next-1} / 9`;
+  const e = document.getElementById('p2Err');
+  if(e) e.textContent = state.p2.errors;
+  const info = document.getElementById('p2Time');
+  if(!info) return;
+  let txt = '';
+  if(state.p2.last) txt += `${T('p2_last')} : <b style="color:var(--text)">${fmtS(state.p2.last)}</b>`;
+  if(state.p2.best) txt += `${txt?' · ':''}${T('p2_best')} : <b style="color:var(--text)">${fmtS(state.p2.best)}</b>`;
+  info.innerHTML = txt;
+}
+
+function hitNumber(n, el){
+  if(state.p2.timedOut || n < state.p2.next) return;
+  if(n === state.p2.next){
+    el.classList.add('hit');
+    el.classList.remove('next');
+    state.p2.next++;
+    toast(T('toast_ok'));
+  } else {
+    state.p2.errors++;
+    el.classList.add('miss');
+    setTimeout(()=>el.classList.remove('miss'), 300);
+    toast(T('toast_err'), false);
+  }
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.toggle('next', +b.dataset.num === state.p2.next));
+  if(state.p2.next > 9){
+    clearInterval(state.p2.cdTimer);
+    const ms = Date.now() - state.p2.t0;
+    state.p2.last = ms;
+    document.getElementById('targetGrid').classList.add('locked');
+    document.getElementById('p2Retry').classList.remove('hidden');
+    if(ms <= P2_LIMIT){
+      if(!state.p2.best || ms < state.p2.best) state.p2.best = ms;
+      showCount((P2_LIMIT - ms)/1000, T('p2_ok'));
+      document.getElementById('p2Next').disabled = false;
+    } else {
+      p2TimeOut();
+    }
+  }
+  updateP2Info();
+}
+
+function finishPhase2(){ showPhase(4); }
+
+/* ===================== ATELIER 4 : CORRIGER UN MOT (double-clic) ===================== */
+// Format : {{mot_faux|bonne_écriture|fausse1|fausse2}}
+const DC_TEXT = {
+  fr:"Je rédige mon CV. J'ai {{expériance|expérience|expérianse|expériense}} dans la {{gession|gestion|gèstion|jestion}} de stock et j'ai {{suivit|suivi|suivy|suiv}} une formation en bureautique. Je {{vou|vous|vouz|vo}} envoie mon planning ce soir. Merci de bien {{vouloire|vouloir|voloir|vouloirr}} répondre avant vendredi.",
+  en:"I am writing my CV. I have {{experiance|experience|experiense|expirience}} in stock {{managment|management|managemant|manegement}} and I {{folowed|followed|follwed|folowd}} a training course in office software. I will {{recieve|receive|recive|receve}} the results next week. Please {{confirme|confirm|confirmm|confrim}} your availability today.",
+  es:"Estoy redactando mi CV. Tengo {{esperiencia|experiencia|expiriencia|experienzia}} en la {{gestíon|gestión|gestiòn|jestión}} de almacenes y {{realise|realicé|realisé|realizé}} una formación en ofimática. Le {{enviare|enviaré|enbiaré|envaré}} el informe mañana. Necesito {{informasion|información|informacion|informazión}} sobre el curso.",
+  pt:"Estou a redigir o meu CV. Tenho {{experiençia|experiência|experiênsia|expiriência}} na {{gestaõ|gestão|gestau|jestão}} de stocks e {{frequentey|frequentei|frequentéi|freqentei}} uma formação em informática. Vou {{enviár|enviar|envair|envear}} o ficheiro amanhã. Gostaria de {{sáber|saber|saper|sabêr}} a data da entrevista.",
+  tr:"CV'mi yazıyorum. Depo {{yönetmi|yönetimi|yonetimi|yönetiimi}} konusunda {{tecrüb|tecrübe|tekrübe|tecrube}} sahibiyim ve ofis yazılımları üzerine bir {{kurss|kurs|kürs|kurus}} tamamladım. Raporu yarın {{göndereçeğim|göndereceğim|gönderecegim|göndericeğim}}. Toplantı {{saatinda|saatinde|saatınde|saatindé}} başlayacak.",
+  ar:"أكتب سيرتي الذاتية. لديّ {{خبره|خبرة|خبرا|خبرت}} في {{ادارة|إدارة|ادراة|إدرة}} المخزون، وأتممت {{دوره|دورة|دورت|دوراة}} تدريبية في البرامج المكتبية. سأرسل {{التقرئر|التقرير|التقرار|التكرير}} غدًا. أحتاج إلى {{معلوما|معلومات|معلوماة|معلوماط}} حول الدورة.",
+  zh:"我正在撰写简历。我在库存{{管里|管理|管利|官理}}方面有{{惊验|经验|精验|经演}}，并完成了一门办公软件{{陪训|培训|陪讯|倍训}}。 我会在明天{{法送|发送|罚送|发松}}报告。请您{{确任|确认|确人|碻认}}参加时间。"
+};
+
+function dcParts(lang){
+  const str = DC_TEXT[lang] || DC_TEXT.fr;
+  let k = 0;
+  return str.split(/(\{\{[^}]*\}\})/).filter(p=>p!=='').map(p=>{
+    const m = p.match(/^\{\{(.*)\}\}$/);
+    if(!m) return {t:p};
+    const [wrong,right,d1,d2] = m[1].split('|');
+    return {err:k++, wrong, right, d1, d2};
+  });
+}
+
+function shuffled(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function p3Begin(){
+  state.p3.fixed = []; state.p3.active = null; state.p3.errors = 0;
+  state.p3.opts = {}; state.p3.optsLang = LANG;
+  buildDcText(); renderDcChoices(); updateDcInfo();
+}
+
+function buildDcText(){
+  const box = document.getElementById('dcText');
+  if(!box) return;
+  if(state.p3.optsLang !== LANG){ state.p3.optsLang = LANG; state.p3.opts = {}; state.p3.active = null; }
+  box.innerHTML = dcParts(LANG).map(p=>{
+    if(p.t !== undefined) return p.t;
+    if(state.p3.fixed.includes(p.err)) return `<span class="dw fixed">${p.right}</span>`;
+    const on = state.p3.active === p.err ? ' sel' : '';
+    return `<span class="dw${on}" ondblclick="dcSelect(${p.err})">${p.wrong}</span>`;
+  }).join('');
+}
+
+function dcSelect(k){
+  if(state.p3.fixed.includes(k)) return;
+  state.p3.active = k;
+  buildDcText();
+  renderDcChoices();
+}
+
+function renderDcChoices(){
+  const box = document.getElementById('dcChoices');
+  if(!box) return;
+  const k = state.p3.active;
+  if(k === null){ box.classList.add('hidden'); return; }
+  const p = dcParts(LANG).find(x=>x.err===k);
+  if(!state.p3.opts[k]) state.p3.opts[k] = shuffled([p.right, p.d1, p.d2]);
+  box.classList.remove('hidden');
+  document.getElementById('dcOpts').innerHTML = state.p3.opts[k]
+    .map((o,i)=>`<button class="dc-opt" onclick="dcChoose(${k}, ${i})">${o}</button>`).join('');
+}
+
+function dcChoose(k, idx){
+  const p = dcParts(LANG).find(x=>x.err===k);
+  const choice = state.p3.opts[k][idx];
+  if(choice === p.right){
+    state.p3.fixed.push(k);
+    state.p3.active = null;
+    toast(T('toast_ok'));
+    buildDcText();
+    renderDcChoices();
+  } else {
+    state.p3.errors++;
+    toast(T('toast_err'), false);
+    const btn = document.querySelectorAll('#dcOpts .dc-opt')[idx];
+    if(btn){ btn.classList.add('miss'); setTimeout(()=>btn.classList.remove('miss'), 300); }
+  }
+  updateDcInfo();
+}
+
+function dcTotal(){ return dcParts(LANG).reduce((n,p)=>n + (p.err !== undefined ? 1 : 0), 0); }
+
+function updateDcInfo(){
+  document.getElementById('dcCount').textContent = `${state.p3.fixed.length} / ${dcTotal()}`;
+  document.getElementById('dcErr').textContent = state.p3.errors;
+  document.getElementById('p3Next').disabled = state.p3.fixed.length < dcTotal();
+}
+
+function finishPhase3(){ showPhase(5); }
+
+/* ===================== ATELIER 5 : NAVIGATION (enregistrer en PDF) ===================== */
+const NAV_MENUS = [
+  {k:'m_file',   items:[{k:'n_new'},{k:'n_open'},{k:'n_saveas',ok:true},{k:'n_print'}]},
+  {k:'m_edit',   items:[{k:'n_copy'},{k:'n_paste'}]},
+  {k:'m_view',   items:[{k:'n_copy'},{k:'n_paste'}]},
+  {k:'m_insert', items:[{k:'n_paste'},{k:'n_copy'}]},
+  {k:'m_tools',  items:[{k:'n_print'},{k:'n_new'}]},
+  {k:'m_help',   items:[{k:'n_open'},{k:'n_new'}]}
+];
+const NAV_FORMATS = [{k:'f_word'},{k:'f_txt'},{k:'f_pdf',ok:true},{k:'f_png'},{k:'f_ppt'}];
+
+function buildNav(){
+  const bar = document.getElementById('navBar');
+  if(!bar) return;
+  bar.innerHTML = NAV_MENUS.map((m,i)=>`<button class="nav-menu${state.p4.openMenu===i?' on':''}" onclick="navMenu(${i})">${T(m.k)}</button>`).join('');
+  const drop = document.getElementById('navDrop');
+  if(state.p4.openMenu !== null && !state.p4.found){
+    const m = NAV_MENUS[state.p4.openMenu];
+    drop.classList.remove('hidden');
+    drop.innerHTML = m.items.map((it,j)=>`<button class="nav-item-btn" onclick="navPick(${state.p4.openMenu}, ${j})">${T(it.k)}</button>`).join('');
+  } else {
+    drop.classList.add('hidden');
+  }
+  const sub = document.getElementById('navSub');
+  if(state.p4.step === 2 && !state.p4.found){
+    sub.classList.remove('hidden');
+    sub.innerHTML = NAV_FORMATS.map((f,j)=>`<button class="nav-item-btn" onclick="navFormat(${j})">${T(f.k)}</button>`).join('');
+  } else {
+    sub.classList.add('hidden');
+  }
+  const steps = ['n_step1','n_step2','n_step3'];
+  document.getElementById('navSteps').textContent = state.p4.found ? T('n_done') : T(steps[state.p4.step]);
+  document.getElementById('navErr').textContent = state.p4.errors;
+}
+
+function navMenu(i){
+  if(state.p4.found) return;
+  state.p4.openMenu = (state.p4.openMenu === i) ? null : i;
+  buildNav();
+}
+
+function navPick(menuIdx, j){
+  if(state.p4.found) return;
+  const item = NAV_MENUS[menuIdx].items[j];
+  if(item.ok && menuIdx === 0 && state.p4.step === 0){
+    state.p4.step = 1; state.p4.openMenu = null; toast(T('toast_ok'));
+  } else if(item.ok && menuIdx === 0 && state.p4.step === 1){
+    state.p4.step = 2; state.p4.openMenu = null; toast(T('toast_ok'));
+  } else {
+    state.p4.errors++; toast(T('toast_err'), false);
+  }
+  buildNav();
+}
+
+function navFormat(j){
+  if(state.p4.found || state.p4.step !== 2) return;
+  if(NAV_FORMATS[j].ok){
+    state.p4.found = true;
+    toast(T('toast_ok'));
+    document.getElementById('p4Next').disabled = false;
+  } else {
+    state.p4.errors++; toast(T('toast_err'), false);
+  }
+  buildNav();
+}
+
+function finishPhase4(){
+  showPhase(6);
+  renderResults(true);
+}
+
+/* ===================== RÉSULTAT ===================== */
+function computeScore(){
+  const totalErrors = state.p1.errors + state.p2.errors + state.p3.errors + state.p4.errors;
+  const elapsed = state.startTime ? Math.round((Date.now()-state.startTime)/1000) : 0;
+
+  let score = 100;
+  score -= totalErrors * 5;
+  score -= Math.max(0, elapsed - 240) * 0.12;   // pénalité douce au-delà de 4 min
+  score = Math.max(15, Math.min(100, Math.round(score)));
+
+  const level = score >= 80 ? 3 : score >= 55 ? 2 : 1;
+  return {score, level, totalErrors, elapsed};
+}
+
+/* save = true : enregistre le résultat réel ; false : affichage seulement */
+function renderResults(save){
+  const r = computeScore();
+  document.getElementById('rScore').textContent = r.score;
+  const lvl = document.getElementById('rLevel');
+  lvl.className = 'score-lvl lvl-' + r.level;
+  lvl.textContent = T('lvl'+r.level);
+
+  const mm = String(Math.floor(r.elapsed/60)).padStart(2,'0');
+  const ss = String(r.elapsed%60).padStart(2,'0');
+  document.getElementById('rMetrics').innerHTML = `
+    <div class="metric"><b>${mm}:${ss}</b><span>${T('met_time')}</span></div>
+    <div class="metric"><b>${r.totalErrors}</b><span>${T('met_err')}</span></div>
+    <div class="metric"><b>${state.p1.placed}/6</b><span>${T('met_drag')}</span></div>
+    <div class="metric"><b>${state.p3.fixed.length}/${dcTotal()}</b><span>${T('dc_count')}</span></div>
+    <div class="metric"><b>${state.p2.best ? fmtS(state.p2.best) : '—'}</b><span>${T('met_best')}</span></div>`;
+
+  document.getElementById('rAdvice').innerHTML = T('adv'+r.level);
+
+  if(save && !state.sample){
+    localStorage.setItem('motrices_done', '1');
+    localStorage.setItem('motrices_results', JSON.stringify({
+      score: r.score, level: r.level, errors: r.totalErrors, seconds: r.elapsed, details: {drag: state.p1.errors, form: state.sel.errors, aim: {best: state.p2.best, timedOut: state.p2.timedOut, errors: state.p2.errors}, dc: {fixed: state.p3.fixed.length, total: dcTotal(), errors: state.p3.errors}, nav: state.p4.errors}, date: new Date().toISOString()
+    }));
+  }
+}
+
+function restart(){
+  location.reload();
+}
+
+/* Exemple de résultat : affiché sans rien enregistrer */
+function skipToResults(){
+  state.sample = true;
+  state.startTime = Date.now() - 150000;
+  state.p1.placed = 6;
+  state.p2.next = 10;
+  state.p2.best = 9000;
+  state.sel.picked = [0,2,5];
+  state.p3.fixed = [0,1,2,3,4];
+  state.p4.found = true;
+  showPhase(6);
+  renderResults(false);
+}
+
+/* ===================== DÉMARRAGE ===================== */
+document.documentElement.setAttribute('data-theme', THEME);
+setLang(LANG);
+showPhase(0);
+</script>
+</body>
+</html>
