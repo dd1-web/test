@@ -136,11 +136,11 @@
   .chip .n{opacity:.7;margin-inline-start:5px;font-size:11px}
 
   /* grid */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:15px;align-items:stretch}
   .card{
     background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
     padding:17px;display:flex;flex-direction:column;gap:12px;transition:.18s;position:relative;
-    text-align:start;width:100%;
+    text-align:start;width:100%;height:100%;justify-content:flex-start;
   }
   .card:hover{background:var(--card-hover);border-color:var(--border-strong);transform:translateY(-2px);box-shadow:0 8px 26px rgba(0,0,0,.35)}
   .card.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 8px 26px rgba(139,124,246,.2)}
@@ -150,8 +150,8 @@
     font-size:19px;background:var(--accent-soft);border:1px solid var(--border);
   }
   .card-titles{flex:1;min-width:0}
-  .card-title{font-size:14.5px;font-weight:620;letter-spacing:-.2px;display:flex;align-items:center;gap:7px}
-  .card-desc{font-size:12px;color:var(--text-mute);margin-top:3px;line-height:1.45}
+  .card-title{font-size:14.5px;font-weight:620;letter-spacing:-.2px;display:flex;align-items:center;gap:7px;min-height:2.5em}
+  .card-desc{font-size:12px;color:var(--text-mute);margin-top:3px;line-height:1.45;min-height:2.9em}
   .dots{color:var(--text-mute);font-size:15px;padding:2px 4px;border-radius:5px;flex-shrink:0}
   .card-badge{
     align-self:flex-start;font-size:11px;font-weight:600;padding:4px 9px;border-radius:6px;
