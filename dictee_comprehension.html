@@ -333,8 +333,8 @@ function updateInfo(){
 }
 
 function saveResult(){
-  localStorage.setItem('dictee_done', '1');
-  localStorage.setItem('dictee_results', JSON.stringify({
+  sessionStorage.setItem('dictee_done', '1');
+  sessionStorage.setItem('dictee_results', JSON.stringify({
     dictee: S.dfixed.length, dictee_total: 4, order: S.okCount, order_total: 5, errors: S.derr, date: new Date().toISOString()
   }));
   S.saved = true;

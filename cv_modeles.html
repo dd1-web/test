@@ -223,16 +223,16 @@ function toggleTheme(){
 /* Sauvegarde locale de chaque zone modifiable, dans l'ordre de la page */
 function saveEdits(){
   const all = Array.from(document.querySelectorAll('[data-edit]')).map(el=>el.innerHTML);
-  localStorage.setItem('cv_edits', JSON.stringify(all));
+  sessionStorage.setItem('cv_edits', JSON.stringify(all));
 }
 function loadEdits(){
   let all = null;
-  try{ all = JSON.parse(localStorage.getItem('cv_edits') || 'null'); }catch(e){}
+  try{ all = JSON.parse(sessionStorage.getItem('cv_edits') || 'null'); }catch(e){}
   if(!Array.isArray(all)) return;
   Array.from(document.querySelectorAll('[data-edit]')).forEach((el,i)=>{ if(all[i] !== undefined) el.innerHTML = all[i]; });
 }
 function resetCv(){
-  localStorage.removeItem('cv_edits');
+  sessionStorage.removeItem('cv_edits');
   location.reload();
 }
 document.addEventListener('input', e=>{ if(e.target.closest && e.target.closest('[data-edit]')) saveEdits(); });

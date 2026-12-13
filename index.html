@@ -251,7 +251,7 @@
   <div class="topbar">
     <button class="icon-btn hidden" id="burger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
     <div class="cand-top">
-      <input id="candName" class="cand-big" type="text" data-i18n-ph="cand_ph" placeholder="Nom et prénom" oninput="saveCandidate(this.value)">
+      <input id="candName" class="cand-big" type="text" data-i18n-ph="cand_ph" placeholder="Nom et prénom" oninput="saveCandidate(this.value)" onchange="candChanged(this.value)">
     </div>
     <div class="top-actions">
       <div class="langs" id="langs">
@@ -418,10 +418,10 @@ let QUERY = '';
 let CURRENT = null;
 
 const done = () => ({
-  riasec: !!localStorage.getItem('riasec_done'),
-  dictee: !!localStorage.getItem('dictee_done'),
-  motrices: !!localStorage.getItem('motrices_done'),
-  valeurs: !!localStorage.getItem('valeurs_done')
+  riasec: !!sessionStorage.getItem('riasec_done'),
+  dictee: !!sessionStorage.getItem('dictee_done'),
+  motrices: !!sessionStorage.getItem('motrices_done'),
+  valeurs: !!sessionStorage.getItem('valeurs_done')
 });
 
 /* ============================ HELPERS ============================ */
@@ -629,17 +629,28 @@ function showResults(){
   window.location.href = 'resultats.html';
 }
 
-function saveCandidate(v){ localStorage.setItem('so_candidate', v); }
+function saveCandidate(v){ sessionStorage.setItem('so_candidate', v); }
+
+/* Nouveau candidat : on efface la progression de l'ancien pour repartir de zéro */
+function candChanged(v){
+  const name = (v||'').trim();
+  const prev = (sessionStorage.getItem('so_candidate_active')||'').trim();
+  if(!name || name.toLowerCase() === prev.toLowerCase()) return;
+  ['riasec_done','riasec_results','motrices_done','motrices_results','valeurs_done','valeurs_results','dictee_done','dictee_results','cv_edits']
+    .forEach(k=>sessionStorage.removeItem(k));
+  sessionStorage.setItem('so_candidate_active', name);
+  render();
+}
 
 function resetProgress(){
   if(!confirm(t('reset_confirm'))) return;
-  localStorage.removeItem('riasec_done');
-  localStorage.removeItem('dictee_done');
-  localStorage.removeItem('dictee_results');
-  localStorage.removeItem('riasec_results');
-  localStorage.removeItem('motrices_done');
-  localStorage.removeItem('motrices_results');
-  localStorage.removeItem('valeurs_done');
+  sessionStorage.removeItem('riasec_done');
+  sessionStorage.removeItem('dictee_done');
+  sessionStorage.removeItem('dictee_results');
+  sessionStorage.removeItem('riasec_results');
+  sessionStorage.removeItem('motrices_done');
+  sessionStorage.removeItem('motrices_results');
+  sessionStorage.removeItem('valeurs_done');
   render();
   if(CURRENT) openPanel(CURRENT, true);
 }
@@ -648,7 +659,8 @@ function resetProgress(){
 document.documentElement.setAttribute('data-theme', THEME);
 setLang(LANG);
 
-document.getElementById('candName').value = localStorage.getItem('so_candidate') || '';
+document.getElementById('candName').value = sessionStorage.getItem('so_candidate') || '';
+if(!sessionStorage.getItem('so_candidate_active')) sessionStorage.setItem('so_candidate_active', (sessionStorage.getItem('so_candidate')||'').trim());
 
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape' && CURRENT) closePanel();

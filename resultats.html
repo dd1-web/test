@@ -388,17 +388,17 @@ function toggleTheme(){
 let RI = null, MO = null, VA = null, DI = null;
 
 function load(){
-  try{ RI = JSON.parse(localStorage.getItem('riasec_results')||'null'); }catch(e){ RI=null; }
-  try{ MO = JSON.parse(localStorage.getItem('motrices_results')||'null'); }catch(e){ MO=null; }
-  try{ VA = JSON.parse(localStorage.getItem('valeurs_results')||'null'); }catch(e){ VA=null; }
-  try{ DI = JSON.parse(localStorage.getItem('dictee_results')||'null'); }catch(e){ DI=null; }
+  try{ RI = JSON.parse(sessionStorage.getItem('riasec_results')||'null'); }catch(e){ RI=null; }
+  try{ MO = JSON.parse(sessionStorage.getItem('motrices_results')||'null'); }catch(e){ MO=null; }
+  try{ VA = JSON.parse(sessionStorage.getItem('valeurs_results')||'null'); }catch(e){ VA=null; }
+  try{ DI = JSON.parse(sessionStorage.getItem('dictee_results')||'null'); }catch(e){ DI=null; }
 }
 
 function levelOf(score){ return score>=80?3:score>=55?2:1; }
 
 function render(){
   load();
-  const cand = (localStorage.getItem('so_candidate')||'').trim();
+  const cand = (sessionStorage.getItem('so_candidate')||'').trim();
   document.getElementById('candLine').textContent = cand ? T('cand_for') + ' ' + cand : '';
   const hasR = !!RI, hasM = !!MO, hasV = !!(VA && VA.top3), hasD = !!DI;
   document.getElementById('cardDictee').classList.toggle('hidden', !hasD);
@@ -496,12 +496,15 @@ function render(){
 
 function clearAll(){
   if(!confirm(T('confirm_clear'))) return;
-  ['riasec_done','riasec_results','motrices_done','motrices_results','valeurs_done'].forEach(k=>localStorage.removeItem(k));
+  ['riasec_done','riasec_results','motrices_done','motrices_results','valeurs_done','valeurs_results','dictee_done','dictee_results','so_candidate','so_candidate_active','cv_edits'].forEach(k=>sessionStorage.removeItem(k));
   render();
 }
 
 document.documentElement.setAttribute('data-theme',THEME);
 setLang(LANG);
+
+/* Après impression : proposer d'effacer les données du candidat (rien ne reste sur l'ordinateur) */
+window.addEventListener('afterprint', ()=>{ if(confirm(T('confirm_clear'))) clearAll(); });
 </script>
 </body>
 </html>

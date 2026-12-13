@@ -1180,8 +1180,8 @@ function renderResults(save){
   document.getElementById('rAdvice').innerHTML = T('adv'+r.level);
 
   if(save && !state.sample){
-    localStorage.setItem('motrices_done', '1');
-    localStorage.setItem('motrices_results', JSON.stringify({
+    sessionStorage.setItem('motrices_done', '1');
+    sessionStorage.setItem('motrices_results', JSON.stringify({
       score: r.score, level: r.level, errors: r.totalErrors, seconds: r.elapsed, details: {drag: state.p1.errors, form: state.sel.errors, aim: {best: state.p2.best, timedOut: state.p2.timedOut, errors: state.p2.errors}, dc: {fixed: state.p3.fixed.length, total: dcTotal(), errors: state.p3.errors}, nav: state.p4.errors}, date: new Date().toISOString()
     }));
   }

@@ -490,8 +490,8 @@ function displayResults(save) {
 
     if (save) {
       // Le bilan des valeurs est terminé : il alimente le tableau de bord
-      localStorage.setItem('valeurs_done', '1');
-      localStorage.setItem('valeurs_results', JSON.stringify({
+      sessionStorage.setItem('valeurs_done', '1');
+      sessionStorage.setItem('valeurs_results', JSON.stringify({
         top3: valSorted.slice(0,3).map(([k,v])=>({type:k, score:v})), date: new Date().toISOString()
       }));
     }

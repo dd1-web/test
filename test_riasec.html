@@ -504,8 +504,8 @@ function compute(){
   const code = top3.map(x=>x.d).join('');
 
   // Sauvegarde : lue par index.html et resultats.html
-  localStorage.setItem('riasec_done','1');
-  localStorage.setItem('riasec_results', JSON.stringify({
+  sessionStorage.setItem('riasec_done','1');
+  sessionStorage.setItem('riasec_results', JSON.stringify({
     code, scores, date: new Date().toISOString()
   }));
 
