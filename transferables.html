@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes compétences transférables · Studio Orientation</title>
+<style>
+  :root{--bg:#0b0b0d;--surface:#111114;--surface-2:#17171c;--card:#1a1a20;--card-2:#20202a;--border:#2a2a33;--border-strong:#3a3a47;--text:#f2f2f5;--text-dim:#9a9aa8;--text-mute:#6a6a7a;--accent:#8b7cf6;--accent-soft:rgba(139,124,246,.14);--green:#34d399;--blue:#5b8def;--amber:#fbbf24;--red:#f87171;--font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+  html[data-theme="light"]{--bg:#f5f5f7;--surface:#fff;--surface-2:#fbfbfd;--card:#fff;--card-2:#f4f4f8;--border:#e4e4ea;--border-strong:#d3d3dd;--text:#15151b;--text-dim:#5c5c6b;--text-mute:#8a8a99;--accent:#6d5ce7;--accent-soft:rgba(109,92,231,.09)}
+  html[lang="ar"]{--font:'Noto Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif}
+  html[lang="zh"]{--font:'PingFang SC','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+  .topbar{display:flex;align-items:center;gap:14px;padding:13px 24px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+  .back{display:flex;align-items:center;gap:9px;color:var(--text-dim);font-size:15px;font-weight:550;padding:9px 14px;border-radius:8px;text-decoration:none}
+  .back:hover{background:var(--surface-2);color:var(--text)}
+  .arr{display:inline-block;font-size:24px;line-height:1;font-weight:700}
+  html[dir="rtl"] .arr{transform:scaleX(-1)}
+  .tb-title{font-size:14px;font-weight:620}
+  .spacer{flex:1}
+  .langs{display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:2px;flex-wrap:wrap}
+  .lang-btn{font-size:11px;font-weight:700;padding:5px 7px;border-radius:6px;color:var(--text-mute)}
+  .lang-btn.active{background:var(--accent);color:#fff}
+  .icon-btn{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--text-dim);font-size:15px;border:1px solid transparent}
+  .wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  .intro{font-size:14px;color:var(--text-dim);line-height:1.6;margin-bottom:18px}
+  .fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .fam{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
+  .fam h3{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+  .fam h3 .n{font-size:12px;color:var(--accent);white-space:nowrap}
+  .opt{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:13.5px;color:var(--text);border:1px solid transparent}
+  .opt:hover{background:var(--surface-2)}
+  .opt input{width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;cursor:pointer}
+  .opt.on{background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.35)}
+  .result{margin-top:22px;background:var(--card);border:1px solid var(--accent);border-radius:14px;padding:18px}
+  .result h2{font-size:16px;font-weight:700;margin-bottom:12px}
+  .bar-row{display:grid;grid-template-columns:1fr 2fr 40px;gap:10px;align-items:center;margin-bottom:9px;font-size:13px}
+  .bar{height:10px;border-radius:6px;background:var(--border);overflow:hidden}
+  .bar>div{height:100%;border-radius:6px;background:linear-gradient(90deg,#8b7cf6,#5b8def);transition:width .3s}
+  .tip{font-size:12.5px;color:var(--text-dim);line-height:1.5;margin-top:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:9px;font-size:13.5px;font-weight:600;border:1px solid var(--border);margin-top:14px}
+  .btn.primary{background:var(--accent);color:#fff;border-color:transparent}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .note{font-size:12.5px;color:var(--text-mute);margin-top:8px}
+  @media(max-width:600px){.topbar{padding:12px 14px}.lang-btn{padding:4px 5px;font-size:10px}.fams{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="back" href="index.html"><span class="arr">←</span> <span id="backLbl">Accueil</span></a>
+  <div class="tb-title" id="pageTitle">Mes compétences transférables</div>
+  <div class="spacer"></div>
+  <div class="langs">
+    <button class="lang-btn active" data-lang="fr" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+    <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+    <button class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button>
+    <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">AR</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+  <button class="icon-btn" onclick="toggleTheme()">◐</button>
+</div>
+
+<div class="wrap">
+  <p class="intro" id="intro"></p>
+  <div class="fams" id="fams"></div>
+
+  <div class="result" id="result">
+    <h2 id="resTitle"></h2>
+    <div id="bars"></div>
+    <p class="tip" id="resTip"></p>
+    <button class="btn primary" id="saveBtn" onclick="saveResult()" disabled></button>
+    <div class="note" id="savedMsg"></div>
+  </div>
+</div>
+
+<script>
+const UI = {
+ fr:{title:"Mes compétences transférables",back:"Accueil",tag:"Savoir-faire · Compétences",intro:"Cochez ce que vous avez déjà fait, même hors emploi : vie personnelle, bénévolat, loisirs. Aucune bonne ou mauvaise réponse.",res:"Vos compétences les plus présentes",tip:"Ce résultat vous aide à choisir des pistes à explorer, à valider ensuite avec un conseiller France Travail.",save:"Enregistrer mon résultat",saved:"Résultat enregistré. Il apparaîtra dans « Mes résultats »."},
+ en:{title:"My transferable skills",back:"Home",tag:"Skills · Abilities",intro:"Tick what you have already done, even outside work: personal life, volunteering, hobbies. No right or wrong answer.",res:"Your most present skills",tip:"This result helps you choose leads to explore, to be checked later with a France Travail adviser.",save:"Save my result",saved:"Result saved. It will appear in “My results”."},
+ es:{title:"Mis competencias transferibles",back:"Inicio",tag:"Habilidades · Competencias",intro:"Marque lo que ya ha hecho, incluso fuera del trabajo: vida personal, voluntariado, aficiones. No hay respuestas buenas ni malas.",res:"Sus competencias más presentes",tip:"Este resultado le ayuda a elegir pistas que explorar, para validarlas después con un asesor de France Travail.",save:"Guardar mi resultado",saved:"Resultado guardado. Aparecerá en «Mis resultados»."},
+ pt:{title:"As minhas competências transferíveis",back:"Início",tag:"Competências · Capacidades",intro:"Marque o que já fez, mesmo fora do trabalho: vida pessoal, voluntariado, passatempos. Não há respostas certas ou erradas.",res:"As suas competências mais presentes",tip:"Este resultado ajuda-o a escolher pistas a explorar, a validar depois com um conselheiro France Travail.",save:"Guardar o meu resultado",saved:"Resultado guardado. Vai aparecer em «Os meus resultados»."},
+ tr:{title:"Transfer edilebilir becerilerim",back:"Ana sayfa",tag:"Beceri · Yetenek",intro:"İşin dışında bile olsa daha önce yaptıklarınızı işaretleyin: özel hayat, gönüllülük, hobiler. Doğru ya da yanlış cevap yoktur.",res:"En çok öne çıkan becerileriniz",tip:"Bu sonuç, daha sonra bir France Travail danışmanıyla doğrulanacak keşif yollarını seçmenize yardımcı olur.",save:"Sonucumu kaydet",saved:"Sonuç kaydedildi. «Sonuçlarım» bölümünde görünecek."},
+ ar:{title:"مهاراتي القابلة للنقل",back:"الرئيسية",tag:"المهارات · القدرات",intro:"حدد ما سبق أن قمت به، حتى خارج العمل: الحياة الشخصية، والتطوع، والهوايات. لا توجد إجابة صحيحة أو خاطئة.",res:"أبرز مهاراتك",tip:"تساعدك هذه النتيجة على اختيار مسارات للاستكشاف، لتُراجع لاحقًا مع مستشار France Travail.",save:"احفظ نتيجتي",saved:"تم حفظ النتيجة. ستظهر في «نتائجي»."},
+ zh:{title:"我可迁移的能力",back:"首页",tag:"能力 · 技能",intro:"勾选您已经做过的事情，即使不是在工作中：个人生活、志愿服务、爱好。没有对错之分。",res:"您最突出的能力",tip:"此结果可帮助您选择需要探索的方向，之后可与 France Travail 顾问一起核实。",save:"保存我的结果",saved:"结果已保存，将显示在“我的结果”中。"}
+};
+
+/* Familles et éléments (clé = identifiant utilisé dans le résultat) */
+const FAM = {
+ org:{fr:"Organiser",en:"Organise",es:"Organizar",pt:"Organizar",tr:"Organize etmek",ar:"التنظيم",zh:"组织"},
+ acc:{fr:"Accueillir et aider",en:"Welcome and help",es:"Acoger y ayudar",pt:"Acolher e ajudar",tr:"Karşılama ve yardım",ar:"الاستقبال والمساعدة",zh:"接待与帮助"},
+ com:{fr:"Communiquer",en:"Communicate",es:"Comunicar",pt:"Comunicar",tr:"İletişim",ar:"التواصل",zh:"沟通"},
+ ges:{fr:"Gérer",en:"Manage",es:"Gestionar",pt:"Gerir",tr:"Yönetmek",ar:"الإدارة",zh:"管理"},
+ rep:{fr:"Réparer et fabriquer",en:"Repair and make",es:"Reparar y fabricar",pt:"Reparar e fabricar",tr:"Onarmak ve üretmek",ar:"الإصلاح والتصنيع",zh:"维修与制作"},
+ app:{fr:"Apprendre et transmettre",en:"Learn and pass on",es:"Aprender y transmitir",pt:"Aprender e transmitir",tr:"Öğrenmek ve aktarmak",ar:"التعلم والنقل",zh:"学习与传授"}
+};
+const ITEMS = {
+ org:[{fr:"Planifier un événement",en:"Plan an event",es:"Planificar un evento",pt:"Planear um evento",tr:"Bir etkinlik planlamak",ar:"تنظيم حدث",zh:"策划一次活动"},{fr:"Gérer un agenda ou des rendez-vous",en:"Manage a diary or appointments",es:"Gestionar una agenda o citas",pt:"Gerir uma agenda ou marcações",tr:"Ajanda veya randevu yönetmek",ar:"إدارة جدول أو مواعيد",zh:"管理日程或预约"},{fr:"Classer des documents",en:"Sort documents",es:"Clasificar documentos",pt:"Organizar documentos",tr:"Belgeleri düzenlemek",ar:"ترتيب المستندات",zh:"整理文件"},{fr:"Coordonner plusieurs personnes",en:"Coordinate several people",es:"Coordinar a varias personas",pt:"Coordenar várias pessoas",tr:"Birkaç kişiyi koordine etmek",ar:"تنسيق عدة أشخاص",zh:"协调多人工作"}],
+ acc:[{fr:"Accueillir des personnes",en:"Welcome people",es:"Recibir a personas",pt:"Receber pessoas",tr:"İnsanları karşılamak",ar:"استقبال الناس",zh:"接待他人"},{fr:"Rassurer quelqu'un",en:"Reassure someone",es:"Tranquilizar a alguien",pt:"Tranquilizar alguém",tr:"Birine güven vermek",ar:"طمأنة شخص",zh:"安抚他人"},{fr:"Expliquer une démarche",en:"Explain a procedure",es:"Explicar un trámite",pt:"Explicar um procedimento",tr:"Bir işlemi açıklamak",ar:"شرح إجراء",zh:"讲解一项手续"},{fr:"Aider un proche au quotidien",en:"Help a relative day to day",es:"Ayudar a un familiar a diario",pt:"Ajudar um familiar no dia a dia",tr:"Bir yakınına günlük hayatta yardım etmek",ar:"مساعدة قريب في حياته اليومية",zh:"日常照顾家人或朋友"}],
+ com:[{fr:"Écrire un message clair",en:"Write a clear message",es:"Escribir un mensaje claro",pt:"Escrever uma mensagem clara",tr:"Açık bir mesaj yazmak",ar:"كتابة رسالة واضحة",zh:"写一条清晰的消息"},{fr:"Parler devant un groupe",en:"Speak in front of a group",es:"Hablar ante un grupo",pt:"Falar para um grupo",tr:"Bir grup önünde konuşmak",ar:"التحدث أمام مجموعة",zh:"在一群人面前讲话"},{fr:"Répondre au téléphone",en:"Answer the phone",es:"Atender el teléfono",pt:"Atender o telefone",tr:"Telefona cevap vermek",ar:"الرد على الهاتف",zh:"接听电话"},{fr:"Comprendre ou traduire une autre langue",en:"Understand or translate another language",es:"Entender o traducir otro idioma",pt:"Compreender ou traduzir outra língua",tr:"Başka bir dili anlamak veya çevirmek",ar:"فهم لغة أخرى أو ترجمتها",zh:"理解或翻译另一种语言"}],
+ ges:[{fr:"Tenir un budget",en:"Keep a budget",es:"Llevar un presupuesto",pt:"Gerir um orçamento",tr:"Bütçe tutmak",ar:"إدارة ميزانية",zh:"管理预算"},{fr:"Suivre des stocks ou des commandes",en:"Track stock or orders",es:"Seguir existencias o pedidos",pt:"Acompanhar stocks ou encomendas",tr:"Stok veya siparişleri takip etmek",ar:"متابعة المخزون أو الطلبات",zh:"跟踪库存或订单"},{fr:"Diriger une équipe, même bénévole",en:"Lead a team, even volunteers",es:"Dirigir un equipo, aunque sea voluntario",pt:"Dirigir uma equipa, mesmo voluntária",tr:"Bir ekibi yönetmek, gönüllü de olsa",ar:"قيادة فريق ولو تطوعيًا",zh:"带领团队，哪怕是志愿者"},{fr:"Vendre ou convaincre",en:"Sell or persuade",es:"Vender o convencer",pt:"Vender ou convencer",tr:"Satmak veya ikna etmek",ar:"البيع أو الإقناع",zh:"销售或说服他人"}],
+ rep:[{fr:"Réparer un objet ou un appareil",en:"Repair an object or device",es:"Reparar un objeto o un aparato",pt:"Reparar um objeto ou aparelho",tr:"Bir eşya veya cihazı onarmak",ar:"إصلاح جهاز أو أداة",zh:"修理物品或设备"},{fr:"Monter un meuble ou un équipement",en:"Assemble furniture or equipment",es:"Montar un mueble o un equipo",pt:"Montar um móvel ou equipamento",tr:"Mobilya veya ekipman monte etmek",ar:"تركيب أثاث أو معدات",zh:"组装家具或设备"},{fr:"Entretenir un lieu ou un jardin",en:"Look after a place or garden",es:"Cuidar un lugar o un jardín",pt:"Cuidar de um espaço ou jardim",tr:"Bir mekânın veya bahçenin bakımını yapmak",ar:"صيانة مكان أو حديقة",zh:"打理场所或花园"},{fr:"Utiliser un outil ou une machine",en:"Use a tool or machine",es:"Usar una herramienta o máquina",pt:"Usar uma ferramenta ou máquina",tr:"Bir alet veya makine kullanmak",ar:"استخدام أداة أو آلة",zh:"使用工具或机器"}],
+ app:[{fr:"Former quelqu'un",en:"Train someone",es:"Formar a alguien",pt:"Formar alguém",tr:"Birine eğitim vermek",ar:"تدريب شخص",zh:"培训他人"},{fr:"Apprendre seul une nouvelle technique",en:"Learn a new skill on my own",es:"Aprender solo una técnica nueva",pt:"Aprender sozinho uma técnica nova",tr:"Yeni bir tekniği kendi başına öğrenmek",ar:"تعلم تقنية جديدة بمفردي",zh:"独自学习新技能"},{fr:"Utiliser un logiciel ou une application",en:"Use software or an app",es:"Usar un programa o una aplicación",pt:"Usar um programa ou aplicação",tr:"Bir yazılım veya uygulama kullanmak",ar:"استخدام برنامج أو تطبيق",zh:"使用软件或应用"},{fr:"Rechercher une information fiable",en:"Find reliable information",es:"Buscar información fiable",pt:"Procurar informação fiável",tr:"Güvenilir bilgi aramak",ar:"البحث عن معلومة موثوقة",zh:"查找可靠的信息"}]
+};
+const KEYS = ["org","acc","com","ges","rep","app"];
+
+const LANGS = ["fr","en","es","pt","tr","ar","zh"];
+let LANG = localStorage.getItem('so_lang'); if(!LANGS.includes(LANG)) LANG='fr';
+let THEME = localStorage.getItem('so_theme') || 'dark';
+const T = k => (UI[LANG]||UI.fr)[k] || UI.fr[k] || k;
+const L = o => (o && (o[LANG] || o.fr)) || '';
+
+/* Cases cochées : gardées pendant la session seulement */
+let checked = {};
+try{ checked = JSON.parse(sessionStorage.getItem('transf_checked') || '{}') || {}; }catch(e){ checked = {}; }
+function saveChecked(){ sessionStorage.setItem('transf_checked', JSON.stringify(checked)); }
+
+function setLang(l){
+  if(!LANGS.includes(l)) l='fr';
+  LANG=l; localStorage.setItem('so_lang', l);
+  document.documentElement.lang=l;
+  document.documentElement.dir = (l==='ar') ? 'rtl' : 'ltr';
+  document.title = T('title') + ' · Studio Orientation';
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===l));
+  document.getElementById('backLbl').textContent = T('back');
+  document.getElementById('pageTitle').textContent = T('title');
+  document.getElementById('intro').textContent = T('intro');
+  document.getElementById('resTitle').textContent = T('res');
+  document.getElementById('resTip').textContent = T('tip');
+  document.getElementById('saveBtn').textContent = T('save');
+  renderFams(); renderResult();
+}
+
+function renderFams(){
+  document.getElementById('fams').innerHTML = KEYS.map(k=>{
+    const n = ITEMS[k].filter((_,i)=>checked[k+i]).length;
+    return `<div class="fam"><h3><span>${L(FAM[k])}</span><span class="n">${n} / ${ITEMS[k].length}</span></h3>` +
+      ITEMS[k].map((it,i)=>`<label class="opt${checked[k+i]?' on':''}"><input type="checkbox" ${checked[k+i]?'checked':''} onchange="toggleItem('${k}',${i},this.checked)"><span>${L(it)}</span></label>`).join('') +
+      `</div>`;
+  }).join('');
+}
+
+function toggleItem(k,i,v){
+  if(v) checked[k+i] = true; else delete checked[k+i];
+  saveChecked();
+  renderFams(); renderResult();
+  document.getElementById('savedMsg').textContent = '';
+}
+
+/* Score par famille : nombre d'éléments cochés */
+function scores(){
+  return KEYS.map(k=>({k, n: ITEMS[k].filter((_,i)=>checked[k+i]).length})).sort((a,b)=>b.n-a.n);
+}
+
+function renderResult(){
+  const sc = scores();
+  const max = Math.max(1, ...sc.map(x=>x.n));
+  const top = sc.filter(x=>x.n>0).slice(0,3);
+  document.getElementById('bars').innerHTML = top.map(x=>
+    `<div class="bar-row"><span>${L(FAM[x.k])}</span><div class="bar"><div style="width:${Math.round(x.n/max*100)}%"></div></div><b>${x.n}</b></div>`
+  ).join('');
+  document.getElementById('saveBtn').disabled = top.length === 0;
+}
+
+function saveResult(){
+  const top = scores().filter(x=>x.n>0).slice(0,3).map(x=>({k:x.k, n:x.n}));
+  sessionStorage.setItem('transf_done','1');
+  sessionStorage.setItem('transf_results', JSON.stringify({top, date:new Date().toISOString()}));
+  document.getElementById('savedMsg').textContent = T('saved');
+}
+
+function toggleTheme(){
+  THEME = THEME==='dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', THEME);
+  localStorage.setItem('so_theme', THEME);
+}
+
+document.documentElement.setAttribute('data-theme', THEME);
+setLang(LANG);
+</script>
+</body>
+</html>

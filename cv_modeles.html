@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mon CV, pas à pas · Studio Orientation</title>
 <style>
-  :root{--bg:#0b0b0d;--surface:#111114;--surface-2:#17171c;--card:#1a1a20;--border:#2a2a33;--text:#f2f2f5;--text-dim:#9a9aa8;--text-mute:#6a6a7a;--accent:#8b7cf6;--accent-soft:rgba(139,124,246,.14);--font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+  :root{--c-side:#17375e;--c-accent:#17375e;--c-text:#1e293b;--c-font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--bg:#0b0b0d;--surface:#111114;--surface-2:#17171c;--card:#1a1a20;--border:#2a2a33;--text:#f2f2f5;--text-dim:#9a9aa8;--text-mute:#6a6a7a;--accent:#8b7cf6;--accent-soft:rgba(139,124,246,.14);--font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
   html[data-theme="light"]{--bg:#f5f5f7;--surface:#fff;--surface-2:#fbfbfd;--card:#fff;--border:#e4e4ea;--text:#15151b;--text-dim:#5c5c6b;--text-mute:#8a8a99;--accent:#6d5ce7;--accent-soft:rgba(109,92,231,.09)}
   html[lang="ar"]{--font:'Noto Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif}
   html[lang="zh"]{--font:'PingFang SC','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
   .topbar{display:flex;align-items:center;gap:14px;padding:13px 24px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:30;flex-wrap:wrap}
-  .back{display:flex;align-items:center;gap:9px;padding:9px 14px !important;color:var(--text-dim);font-size:15px;font-weight:550;padding:7px 11px;border-radius:8px;text-decoration:none}
+  .back{display:flex;align-items:center;gap:9px;color:var(--text-dim);font-size:15px;font-weight:550;padding:9px 14px;border-radius:8px;text-decoration:none}
   .back:hover{background:var(--surface-2);color:var(--text)}
   .arr{display:inline-block;font-size:24px;line-height:1;font-weight:700}
   html[dir="rtl"] .arr{transform:scaleX(-1)}
@@ -22,66 +22,99 @@
   .lang-btn{font-size:11px;font-weight:700;padding:5px 7px;border-radius:6px;color:var(--text-mute)}
   .lang-btn.active{background:var(--accent);color:#fff}
   .icon-btn{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--text-dim);font-size:15px;border:1px solid transparent}
-  .wrap{max-width:820px;margin:0 auto;padding:22px 16px 60px}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px}
   .hint{font-size:13px;color:var(--text-dim);margin-bottom:14px;line-height:1.6}
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
-  .tab{padding:9px 16px;border-radius:9px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--border);color:var(--text-dim)}
-  .tab.on{background:var(--accent);color:#fff;border-color:transparent}
-  .reset{margin-inline-start:auto;padding:9px 14px;border-radius:9px;font-size:12.5px;color:var(--text-dim);border:1px dashed var(--border)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+  .style-panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:18px}
+  .sp-title{font-size:13px;font-weight:700;margin-bottom:12px}
+  .sp-row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+  .sp-row label{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-dim)}
+  .sp-row input[type=color]{width:42px;height:32px;border:none;background:none;cursor:pointer;padding:0}
+  .sp-row select{font-size:12.5px;padding:6px 8px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);font-family:inherit}
+  .sw-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+  .sw{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid var(--border)}
+  .sp-reset{margin-inline-start:auto;font-size:12px;padding:7px 12px;border-radius:999px;border:1px dashed var(--border);color:var(--text-dim)}
+  .tab{padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--border);color:var(--text-dim)}
+  .tab.on{background:linear-gradient(90deg,#6366f1,#0ea5e9);color:#fff;border-color:transparent}
+  .reset{margin-inline-start:auto;padding:9px 14px;border-radius:999px;font-size:12.5px;color:var(--text-dim);border:1px dashed var(--border)}
   .hidden{display:none!important}
+  .ed{outline:none;border-radius:5px;padding:1px 4px;min-height:1.2em;word-break:break-word;transition:background .15s}
+  .ed:focus{background:rgba(99,102,241,.12)}
+  .ed:empty::before{content:attr(data-ph);opacity:.45;font-style:italic;font-weight:400}
+  .ic{display:inline-block;width:18px;font-size:13px;opacity:.9}
+  .cv{background:#fff;color:var(--c-text);font-family:var(--c-font);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);min-height:1040px}
 
-  /* feuille du CV */
-  .cv{background:#fff;color:#222;border-radius:6px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35);display:grid;min-height:1000px}
-  .cv1{grid-template-columns:34% 66%}
-  .cv2{grid-template-columns:36% 64%}
-  .ed{outline:none;border-radius:4px;padding:1px 3px;min-height:1.2em;word-break:break-word}
-  .ed:focus{background:rgba(139,124,246,.14)}
-  .ed:empty::before{content:attr(data-ph);opacity:.5;font-style:italic;font-weight:400}
+  /* ===== Modèle 1 : en-tête en dégradé, deux colonnes ===== */
+  .c1-head{background:linear-gradient(120deg,#4f46e5 0%,#0ea5e9 100%);color:#fff;padding:36px 40px 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .c1-name{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.05}
+  .c1-job{font-size:14px;letter-spacing:4px;text-transform:uppercase;opacity:.9;margin-top:8px}
+  .c1-head .ed:empty::before{color:#fff}
+  .c1-contact{display:grid;gap:7px;font-size:13px}
+  .c1-contact>div{display:flex;align-items:center;gap:8px}
+  .c1-contact .ed{color:#fff}
+  .c1-body{display:grid;grid-template-columns:34% 66%;min-height:900px}
+  .c1-side{background:#f1f5ff;padding:28px 24px}
+  .c1-side h4,.c2-sec h4{font-size:11px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:#4338ca;margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+  .c1-side h4:first-child{margin-top:0}
+  .c1-side h4::before{content:"";width:18px;height:3px;border-radius:3px;background:linear-gradient(90deg,#4f46e5,#0ea5e9)}
+  .c1-txt{font-size:13px;line-height:1.65;color:#334155}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{background:#fff;border:1px solid #c7d2fe;color:#3730a3;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:500;box-shadow:0 1px 2px rgba(79,70,229,.08)}
+  .c1-main{padding:30px 34px}
+  .c1-main .sec{font-size:11px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:#4338ca;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+  .c1-main .sec:not(:first-child){margin-top:26px}
+  .c1-main .sec::after{content:"";flex:1;height:1px;background:#e0e7ff}
+  .tl{border-left:2px solid #c7d2fe;margin-left:6px;padding-left:20px}
+  .tl-i{position:relative;margin-bottom:18px}
+  .tl-i::before{content:"";position:absolute;left:-27px;top:5px;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#0ea5e9);box-shadow:0 0 0 4px #fff}
+  .tl-d{font-size:12px;color:#64748b;font-weight:600}
+  .tl-t{font-size:15px;font-weight:700;color:#1e1b4b;margin-top:2px}
+  .tl-c{font-size:13px;color:#4338ca;font-weight:600;margin-top:1px}
+  .tl-m{font-size:12.5px;color:#475569;line-height:1.55;margin-top:5px}
 
-  /* modèle 1 : bleu, colonne sombre à gauche */
-  .c1-side{background:#2c3e50;color:#fff;padding:28px 22px}
-  .c1-photo{width:120px;height:120px;border-radius:8px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:56px;margin:0 auto 22px}
-  .c1-side h4{font-size:12px;letter-spacing:3px;text-transform:uppercase;margin:22px 0 10px;border-bottom:2px solid #fff;padding-bottom:6px}
-  .c1-side .ed{color:#fff;font-size:13px;line-height:1.6;margin-bottom:4px}
-  .c1-side .ed:empty::before{color:#fff}
-  .c1-main{padding:30px 28px}
-  .c1-main .name{font-size:34px;font-weight:300;letter-spacing:1px;color:#2c3e50}
-  .c1-main .job{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#555;margin:4px 0 18px}
-  .c1-main h3{font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#2c3e50;margin:22px 0 10px;border-bottom:2px solid #2c3e50;padding-bottom:4px}
-  .c1-main .entry{margin-bottom:12px}
-  .c1-main .b{font-weight:700;font-size:14px}
-  .c1-main .s{font-size:13px;color:#444}
-  .c1-main .d{font-size:12px;color:#888}
-  .c1-main .m{font-size:12.5px;color:#555;line-height:1.5;margin-top:3px}
-  .c1-main .li{font-size:13px;border-bottom:1px dotted #ccc;padding:5px 0}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+  /* ===== Modèle 2 : colonne bleue avec photo ovale, frise à puces ===== */
+  .c2{display:grid;grid-template-columns:34% 66%;min-height:1040px;background:#fff}
+  .c2-side{background:var(--c-side);color:#fff;padding:0 22px 28px;position:relative}
+  .c2-photo{width:150px;height:150px;border-radius:50%;margin:34px auto 12px;overflow:hidden;border:5px solid #fff;background:#e2e8f0;display:grid;place-items:center;color:var(--c-side);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .c2-photo img{width:100%;height:100%;object-fit:cover}
+  .c2-photo .person{width:64%;height:64%}
+  .c2-photo-btns{display:flex;gap:6px;justify-content:center;margin-bottom:6px;flex-wrap:wrap}
+  .pbtn{font-size:11px;padding:5px 10px;border-radius:999px;background:#fff;color:var(--c-side);font-weight:600;border:none;cursor:pointer}
+  .pbtn.ghost{background:transparent;color:#cbd5e1;border:1px solid #64748b}
+  .c2-side h4{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 12px;color:#fff;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.25)}
+  .c2-ci,.c2-li{font-size:12.5px;margin-bottom:9px;display:flex;gap:9px;align-items:flex-start;word-break:break-word}
+  .c2-ci>span:first-child,.c2-li::before{content:"";}
+  .c2-ci>span:first-child{width:14px;text-align:center;flex-shrink:0;opacity:.9}
+  .c2-li::before{content:"•";color:#7dd3fc;flex-shrink:0}
+  .c2-side .ed:empty::before{color:#a5b4c8}
+  .c2-side .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .c2-side .chip{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
+  .c2-main{padding:44px 38px 40px;color:var(--c-text)}
+  .c2-name{font-size:40px;font-weight:800;color:var(--c-accent);letter-spacing:-.6px;line-height:1.05}
+  .c2-job{font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#475569;margin:8px 0 28px}
+  .c2-main section{margin-bottom:24px}
+  .c2-main h3{font-size:14px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--c-accent);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--c-accent)}
+  .c2-ti{position:relative;padding:0 0 4px 22px;margin-bottom:16px;border-left:2px solid var(--c-accent)}
+  .c2-ti::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--c-accent);box-shadow:0 0 0 3px #fff}
+  .c2-d{font-size:12px;font-style:italic;color:#64748b;margin-bottom:2px}
+  .c2-t{font-size:14.5px;font-weight:700;color:#0f172a}
+  .c2-c{font-size:12.5px;font-style:italic;color:#475569;margin:1px 0 6px}
+  .c2-ul{padding-left:16px;list-style:disc;color:#334155}
+  .c2-m{font-size:12.5px;line-height:1.55;margin-bottom:3px;padding:0 3px}
 
-  /* modèle 2 : rouge, colonne sombre à gauche et frise */
-  .c2-side{background:#2f3640;color:#fff;padding:28px 22px}
-  .c2-photo{width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:58px;margin:0 auto 18px;border:3px solid #e84a5f}
-  .c2-side .name2{font-size:22px;font-weight:700;text-align:center}
-  .c2-side .job2{font-size:12.5px;text-align:center;color:#ddd;margin:6px 0 14px}
-  .c2-side .ed{font-size:12.5px;line-height:1.6;color:#fff}
-  .c2-side .ed:empty::before{color:#fff}
-  .c2-side h4{font-size:14px;margin:20px 0 8px;color:#fff}
-  .c2-side h4::after{content:"";display:block;width:36px;height:3px;background:#e84a5f;margin-top:4px}
-  .c2-main{padding:28px 26px}
-  .c2-main h3{display:inline-block;font-size:14px;font-weight:700;color:#e84a5f;border:2px solid #e84a5f;border-radius:4px;padding:4px 14px;margin:18px 0 12px}
-  .c2-main h3:first-child{margin-top:0}
-  .c2-main .txt{font-size:13px;line-height:1.6;color:#444}
-  .tl{border-left:2px solid #e84a5f;margin-left:6px;padding-left:16px}
-  .tl-item{display:grid;grid-template-columns:110px 1fr;gap:10px;margin-bottom:12px;position:relative}
-  .tl-item::before{content:"";position:absolute;left:-23px;top:4px;width:10px;height:10px;border-radius:50%;background:#e84a5f}
-  .c2-main .d2{font-size:12px;color:#666}
-  .c2-main .b{font-weight:700;font-size:13.5px}
-  .c2-main .s{font-size:12.5px;color:#444}
-  .c2-main .m{font-size:12.5px;color:#555;line-height:1.5}
-  .c2-main .li{font-size:13px;border-bottom:1px dotted #ccc;padding:5px 0}
-  @media(max-width:680px){.cv1,.cv2{grid-template-columns:1fr}.reset{margin-inline-start:0;width:100%}.topbar{padding:12px 14px}.lang-btn{padding:4px 5px;font-size:10px}}
+  @media(max-width:680px){
+    .c1-body,.c2{grid-template-columns:1fr}
+    .c1-head{padding:26px 22px}
+    .c1-name{font-size:30px}
+    .c1-main,.c2-main{padding:24px 20px}
+    .c2-grid{grid-template-columns:1fr}
+    .reset{margin-inline-start:0;width:100%}
+    .topbar{padding:12px 14px}
+    .lang-btn{padding:4px 5px;font-size:10px}
+  }
 </style>
 </head>
 <body>
-
 <div class="topbar">
   <a class="back" href="index.html"><span class="arr">←</span> <span data-i18n="back">Accueil</span></a>
   <div class="tb-title" data-i18n="title">Mon CV, pas à pas</div>
@@ -100,98 +133,82 @@
 
 <div class="wrap">
   <p class="hint" data-i18n="hint"></p>
-  <div class="tabs">
-    <button class="tab on" data-tab="cv1" data-i18n="m1" onclick="showCv('cv1')"></button>
-    <button class="tab" data-tab="cv2" data-i18n="m2" onclick="showCv('cv2')"></button>
-    <button class="reset" data-i18n="reset" onclick="resetCv()"></button>
+  <div class="style-panel">
+    <div class="sp-title" data-i18n="style_title">Personnaliser les couleurs et la police</div>
+    <div class="sp-row">
+      <label><span data-i18n="c_side">Colonne latérale</span> <input type="color" id="cSide" oninput="setStyle('side',this.value)"></label>
+      <label><span data-i18n="c_accent">Titres et accents</span> <input type="color" id="cAccent" oninput="setStyle('accent',this.value)"></label>
+      <label><span data-i18n="c_text">Texte</span> <input type="color" id="cText" oninput="setStyle('text',this.value)"></label>
+      <label><span data-i18n="c_font">Police</span>
+        <select id="cFont" onchange="setStyle('font',this.value)">
+          <option value="modern" data-i18n="f_modern">Moderne</option>
+          <option value="classic" data-i18n="f_classic">Classique</option>
+          <option value="round" data-i18n="f_round">Arrondie</option>
+          <option value="mono" data-i18n="f_mono">Machine à écrire</option>
+        </select></label>
+    </div>
+    <div class="sw-row">
+      <span class="sw" style="background:#111111" onclick="setStyle('side','#111111')"></span>
+      <span class="sw" style="background:#17375e" onclick="setStyle('side','#17375e')"></span>
+      <span class="sw" style="background:#6b1d2a" onclick="setStyle('side','#6b1d2a')"></span>
+      <span class="sw" style="background:#14532d" onclick="setStyle('side','#14532d')"></span>
+      <span class="sw" style="background:#4c1d95" onclick="setStyle('side','#4c1d95')"></span>
+      <span class="sw" style="background:#374151" onclick="setStyle('side','#374151')"></span>
+      <button class="sp-reset" onclick="resetStyle()" data-i18n="c_reset">Couleurs par défaut</button>
+    </div>
   </div>
-
-  <div class="cv cv1" id="cv1">
-    <aside class="c1-side">
-      <div class="c1-photo">👤</div>
-      <div><h4 data-i18n="profile">Profil</h4><p class="ed txt" data-edit contenteditable="true" data-ph-key="ph_profile"></p></div>
-      <div><h4 data-i18n="contact">Contact</h4>
-        <p class="ed txt" data-edit contenteditable="true" data-ph-key="ph_city"></p>
-        <p class="ed txt" data-edit contenteditable="true" data-ph-key="ph_phone"></p>
-        <p class="ed txt" data-edit contenteditable="true" data-ph-key="ph_mail"></p>
-      </div>
-      <div><h4 data-i18n="interests">Intérêts</h4>
-        <p class="ed txt" data-edit contenteditable="true" data-ph-key="ph_interest"></p>
-        <p class="ed txt" data-edit contenteditable="true" data-ph-key="ph_interest"></p>
-      </div>
-    </aside>
-    <main class="c1-main">
-      <h1 class="ed name" data-edit contenteditable="true" data-ph-key="ph_name"></h1>
-      <div class="ed job" data-edit contenteditable="true" data-ph-key="ph_title"></div>
+  <div class="cv c2" id="cv2">
+  <aside class="c2-side">
+    <div class="c2-photo" id="c2Photo"><svg class="person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c.6-4.1 3.7-6.7 7.5-6.7s6.9 2.6 7.5 6.7"/></svg></div>
+    <div class="c2-photo-btns">
+      <button class="pbtn" onclick="openPhoto()" data-i18n="cv_photo_add">Ajouter ma photo</button>
+      <button class="pbtn ghost" onclick="removePhoto()" data-i18n="cv_photo_del">Retirer la photo</button>
+    </div>
+    <input type="file" id="photoIn" accept="image/*" class="hidden" onchange="handlePhoto(this)">
+    <h4 data-i18n="contact">Coordonnées</h4>
+    <div class="c2-ci"><span>☎</span><span class="ed ci" data-edit contenteditable="true" data-ph-key="ph_phone"></span></div>
+    <div class="c2-ci"><span>✉</span><span class="ed ci" data-edit contenteditable="true" data-ph-key="ph_mail"></span></div>
+    <div class="c2-ci"><span>⌂</span><span class="ed ci" data-edit contenteditable="true" data-ph-key="ph_city"></span></div>
+    <h4 data-i18n="langs">Langues</h4>
+    <div class="c2-li"><span class="ed ci" data-edit contenteditable="true" data-ph-key="ph_lang"></span></div>
+    <div class="c2-li"><span class="ed ci" data-edit contenteditable="true" data-ph-key="ph_lang"></span></div>
+    <h4 data-i18n="skills">Compétences</h4>
+    <div class="c2-li"><span class="ed ci" data-edit contenteditable="true" data-ph-key="ph_skill"></span></div>
+    <div class="c2-li"><span class="ed ci" data-edit contenteditable="true" data-ph-key="ph_skill"></span></div>
+    <div class="c2-li"><span class="ed ci" data-edit contenteditable="true" data-ph-key="ph_skill"></span></div>
+    <div class="c2-li"><span class="ed ci" data-edit contenteditable="true" data-ph-key="ph_skill"></span></div>
+    <h4 data-i18n="interests">Intérêts</h4>
+    <div class="chips"><span class="ed chip" data-edit contenteditable="true" data-ph-key="ph_interest"></span><span class="ed chip" data-edit contenteditable="true" data-ph-key="ph_interest"></span></div>
+  </aside>
+  <main class="c2-main">
+    <h1 class="ed c2-name" data-edit contenteditable="true" data-ph-key="ph_name"></h1>
+    <div class="ed c2-job" data-edit contenteditable="true" data-ph-key="ph_title"></div>
+    <section>
       <h3 data-i18n="form">Formation</h3>
-      <div class="entry"><div class="ed b" data-edit contenteditable="true" data-ph-key="ph_diploma"></div><div class="ed s" data-edit contenteditable="true" data-ph-key="ph_school"></div><div class="ed d" data-edit contenteditable="true" data-ph-key="ph_period"></div></div>
-      <div class="entry"><div class="ed b" data-edit contenteditable="true" data-ph-key="ph_diploma"></div><div class="ed s" data-edit contenteditable="true" data-ph-key="ph_school"></div><div class="ed d" data-edit contenteditable="true" data-ph-key="ph_period"></div></div>
-      <h3 data-i18n="exp">Expérience</h3>
-      <div class="entry"><div class="ed b" data-edit contenteditable="true" data-ph-key="ph_job"></div><div class="ed s" data-edit contenteditable="true" data-ph-key="ph_company"></div><div class="ed d" data-edit contenteditable="true" data-ph-key="ph_period"></div><div class="ed m" data-edit contenteditable="true" data-ph-key="ph_mission"></div></div>
-      <div class="entry"><div class="ed b" data-edit contenteditable="true" data-ph-key="ph_job"></div><div class="ed s" data-edit contenteditable="true" data-ph-key="ph_company"></div><div class="ed d" data-edit contenteditable="true" data-ph-key="ph_period"></div><div class="ed m" data-edit contenteditable="true" data-ph-key="ph_mission"></div></div>
-      <h3 data-i18n="skills">Compétences</h3>
-      <div class="grid2">
-        <div class="ed li" data-edit contenteditable="true" data-ph-key="ph_skill"></div>
-        <div class="ed li" data-edit contenteditable="true" data-ph-key="ph_skill"></div>
-        <div class="ed li" data-edit contenteditable="true" data-ph-key="ph_skill"></div>
-        <div class="ed li" data-edit contenteditable="true" data-ph-key="ph_skill"></div>
+      <div class="c2-ti"><div class="ed c2-d" data-edit contenteditable="true" data-ph-key="ph_period"></div><div class="ed c2-t" data-edit contenteditable="true" data-ph-key="ph_diploma"></div><div class="ed c2-c" data-edit contenteditable="true" data-ph-key="ph_school"></div></div>
+      <div class="c2-ti"><div class="ed c2-d" data-edit contenteditable="true" data-ph-key="ph_period"></div><div class="ed c2-t" data-edit contenteditable="true" data-ph-key="ph_diploma"></div><div class="ed c2-c" data-edit contenteditable="true" data-ph-key="ph_school"></div></div>
+    </section>
+    <section>
+      <h3 data-i18n="exp">Expérience professionnelle</h3>
+      <div class="c2-ti"><div class="ed c2-d" data-edit contenteditable="true" data-ph-key="ph_period"></div><div class="ed c2-t" data-edit contenteditable="true" data-ph-key="ph_job"></div><div class="ed c2-c" data-edit contenteditable="true" data-ph-key="ph_company"></div>
+        <ul class="c2-ul"><li class="ed c2-m" data-edit contenteditable="true" data-ph-key="ph_mission"></li><li class="ed c2-m" data-edit contenteditable="true" data-ph-key="ph_mission"></li><li class="ed c2-m" data-edit contenteditable="true" data-ph-key="ph_mission"></li></ul>
       </div>
-      <h3 data-i18n="langs">Langues</h3>
-      <div class="grid2">
-        <div class="ed li" data-edit contenteditable="true" data-ph-key="ph_lang"></div>
-        <div class="ed li" data-edit contenteditable="true" data-ph-key="ph_lang"></div>
+      <div class="c2-ti"><div class="ed c2-d" data-edit contenteditable="true" data-ph-key="ph_period"></div><div class="ed c2-t" data-edit contenteditable="true" data-ph-key="ph_job"></div><div class="ed c2-c" data-edit contenteditable="true" data-ph-key="ph_company"></div>
+        <ul class="c2-ul"><li class="ed c2-m" data-edit contenteditable="true" data-ph-key="ph_mission"></li><li class="ed c2-m" data-edit contenteditable="true" data-ph-key="ph_mission"></li></ul>
       </div>
-    </main>
-  </div>
-
-  <div class="cv cv2 hidden" id="cv2">
-    <aside class="c2-side">
-      <div class="c2-photo">👤</div>
-      <h1 class="ed name2" data-edit contenteditable="true" data-ph-key="ph_name"></h1>
-      <div class="ed job2" data-edit contenteditable="true" data-ph-key="ph_title"></div>
-      <h4 data-i18n="contact">Contact</h4>
-      <p class="ed" data-edit contenteditable="true" data-ph-key="ph_city"></p>
-      <p class="ed" data-edit contenteditable="true" data-ph-key="ph_phone"></p>
-      <p class="ed" data-edit contenteditable="true" data-ph-key="ph_mail"></p>
-      <h4 data-i18n="langs">Langues</h4>
-      <p class="ed" data-edit contenteditable="true" data-ph-key="ph_lang"></p>
-      <p class="ed" data-edit contenteditable="true" data-ph-key="ph_lang"></p>
-      <h4 data-i18n="interests">Intérêts</h4>
-      <p class="ed" data-edit contenteditable="true" data-ph-key="ph_interest"></p>
-    </aside>
-    <main class="c2-main">
-      <h3 data-i18n="profile">Profil</h3>
-      <p class="ed txt" data-edit contenteditable="true" data-ph-key="ph_profile"></p>
-      <h3 data-i18n="exp">Expérience</h3>
-      <div class="tl">
-        <div class="tl-item"><div class="ed d2" data-edit contenteditable="true" data-ph-key="ph_period"></div><div><div class="ed b" data-edit contenteditable="true" data-ph-key="ph_job"></div><div class="ed s" data-edit contenteditable="true" data-ph-key="ph_company"></div><div class="ed m" data-edit contenteditable="true" data-ph-key="ph_mission"></div></div></div>
-        <div class="tl-item"><div class="ed d2" data-edit contenteditable="true" data-ph-key="ph_period"></div><div><div class="ed b" data-edit contenteditable="true" data-ph-key="ph_job"></div><div class="ed s" data-edit contenteditable="true" data-ph-key="ph_company"></div><div class="ed m" data-edit contenteditable="true" data-ph-key="ph_mission"></div></div></div>
-      </div>
-      <h3 data-i18n="form">Formation</h3>
-      <div class="tl">
-        <div class="tl-item"><div class="ed d2" data-edit contenteditable="true" data-ph-key="ph_period"></div><div><div class="ed b" data-edit contenteditable="true" data-ph-key="ph_diploma"></div><div class="ed s" data-edit contenteditable="true" data-ph-key="ph_school"></div></div></div>
-        <div class="tl-item"><div class="ed d2" data-edit contenteditable="true" data-ph-key="ph_period"></div><div><div class="ed b" data-edit contenteditable="true" data-ph-key="ph_diploma"></div><div class="ed s" data-edit contenteditable="true" data-ph-key="ph_school"></div></div></div>
-      </div>
-      <h3 data-i18n="skills">Compétences</h3>
-      <div class="grid2">
-        <div class="ed li" data-edit contenteditable="true" data-ph-key="ph_skill"></div>
-        <div class="ed li" data-edit contenteditable="true" data-ph-key="ph_skill"></div>
-        <div class="ed li" data-edit contenteditable="true" data-ph-key="ph_skill"></div>
-        <div class="ed li" data-edit contenteditable="true" data-ph-key="ph_skill"></div>
-      </div>
-    </main>
-  </div>
+    </section>
+  </main>
 </div>
-
+</div>
 <script>
 const UI = {
- fr:{title:"Mon CV, pas à pas",back:"Accueil",hint:"Cliquez dans n'importe quel texte pour le modifier. Vos modifications sont gardées sur cet appareil.",m1:"Modèle 1 · Bleu",m2:"Modèle 2 · Rouge",reset:"Effacer mes modifications",profile:"Profil",contact:"Contact",interests:"Intérêts",form:"Formation",exp:"Expérience",skills:"Compétences",langs:"Langues",ph_name:"Prénom Nom",ph_title:"Métier visé",ph_city:"Ville, code postal",ph_phone:"06 00 00 00 00",ph_mail:"adresse@mail.fr",ph_profile:"Décrivez en 2 ou 3 phrases ce que vous savez faire et ce que vous recherchez.",ph_interest:"Centre d'intérêt",ph_diploma:"Diplôme ou formation",ph_school:"Établissement",ph_period:"Dates",ph_job:"Intitulé du poste",ph_company:"Entreprise ou structure",ph_mission:"Décrivez une mission concrète, avec un chiffre si possible.",ph_skill:"Compétence",ph_lang:"Langue et niveau"},
- en:{title:"My CV, step by step",back:"Home",hint:"Click any text to edit it. Your changes are kept on this device.",m1:"Template 1 · Blue",m2:"Template 2 · Red",reset:"Clear my changes",profile:"Profile",contact:"Contact",interests:"Interests",form:"Education",exp:"Experience",skills:"Skills",langs:"Languages",ph_name:"First Last",ph_title:"Target job",ph_city:"City, postcode",ph_phone:"06 00 00 00 00",ph_mail:"name@mail.com",ph_profile:"In 2 or 3 sentences, describe what you do well and what you are looking for.",ph_interest:"Interest",ph_diploma:"Degree or training",ph_school:"School or provider",ph_period:"Dates",ph_job:"Job title",ph_company:"Company or organisation",ph_mission:"Describe one concrete task, with a number if possible.",ph_skill:"Skill",ph_lang:"Language and level"},
- es:{title:"Mi CV, paso a paso",back:"Inicio",hint:"Haga clic en cualquier texto para modificarlo. Sus cambios se guardan en este dispositivo.",m1:"Modelo 1 · Azul",m2:"Modelo 2 · Rojo",reset:"Borrar mis cambios",profile:"Perfil",contact:"Contacto",interests:"Intereses",form:"Formación",exp:"Experiencia",skills:"Competencias",langs:"Idiomas",ph_name:"Nombre Apellido",ph_title:"Puesto deseado",ph_city:"Ciudad, código postal",ph_phone:"06 00 00 00 00",ph_mail:"correo@mail.es",ph_profile:"Describa en 2 o 3 frases lo que sabe hacer y lo que busca.",ph_interest:"Interés",ph_diploma:"Título o formación",ph_school:"Centro",ph_period:"Fechas",ph_job:"Puesto",ph_company:"Empresa u organización",ph_mission:"Describa una tarea concreta, con una cifra si es posible.",ph_skill:"Competencia",ph_lang:"Idioma y nivel"},
- pt:{title:"O meu CV, passo a passo",back:"Início",hint:"Clique em qualquer texto para o modificar. As suas alterações ficam guardadas neste dispositivo.",m1:"Modelo 1 · Azul",m2:"Modelo 2 · Vermelho",reset:"Apagar as minhas alterações",profile:"Perfil",contact:"Contacto",interests:"Interesses",form:"Formação",exp:"Experiência",skills:"Competências",langs:"Idiomas",ph_name:"Nome Apelido",ph_title:"Cargo pretendido",ph_city:"Cidade, código postal",ph_phone:"06 00 00 00 00",ph_mail:"email@mail.pt",ph_profile:"Descreva em 2 ou 3 frases o que sabe fazer e o que procura.",ph_interest:"Interesse",ph_diploma:"Diploma ou formação",ph_school:"Instituição",ph_period:"Datas",ph_job:"Cargo",ph_company:"Empresa ou organização",ph_mission:"Descreva uma tarefa concreta, com um número se possível.",ph_skill:"Competência",ph_lang:"Idioma e nível"},
- tr:{title:"CV'm adım adım",back:"Ana sayfa",hint:"Düzenlemek için herhangi bir metne tıklayın. Değişiklikleriniz bu cihazda saklanır.",m1:"Şablon 1 · Mavi",m2:"Şablon 2 · Kırmızı",reset:"Değişikliklerimi sil",profile:"Profil",contact:"İletişim",interests:"İlgi alanları",form:"Eğitim",exp:"Deneyim",skills:"Yetenekler",langs:"Diller",ph_name:"Ad Soyad",ph_title:"Hedeflenen meslek",ph_city:"Şehir, posta kodu",ph_phone:"06 00 00 00 00",ph_mail:"adres@posta.com",ph_profile:"Neyi iyi yaptığınızı ve neyi aradığınızı 2 ya da 3 cümleyle anlatın.",ph_interest:"İlgi alanı",ph_diploma:"Diploma veya eğitim",ph_school:"Kurum",ph_period:"Tarihler",ph_job:"Pozisyon",ph_company:"Şirket veya kurum",ph_mission:"Somut bir görevi, mümkünse bir rakamla anlatın.",ph_skill:"Yetenek",ph_lang:"Dil ve seviye"},
- ar:{title:"سيرتي الذاتية، خطوة بخطوة",back:"الرئيسية",hint:"انقر على أي نص لتعديله. تُحفظ تغييراتك على هذا الجهاز.",m1:"النموذج 1 · أزرق",m2:"النموذج 2 · أحمر",reset:"مسح تعديلاتي",profile:"الملف الشخصي",contact:"التواصل",interests:"الاهتمامات",form:"التكوين",exp:"الخبرات",skills:"المهارات",langs:"اللغات",ph_name:"الاسم واللقب",ph_title:"الوظيفة المستهدفة",ph_city:"المدينة، الرمز البريدي",ph_phone:"06 00 00 00 00",ph_mail:"name@mail.com",ph_profile:"صِف في جملتين أو ثلاث ما تُجيده وما تبحث عنه.",ph_interest:"اهتمام",ph_diploma:"الشهادة أو التكوين",ph_school:"المؤسسة",ph_period:"التواريخ",ph_job:"المسمى الوظيفي",ph_company:"الشركة أو المؤسسة",ph_mission:"صِف مهمة ملموسة، مع رقم إن أمكن.",ph_skill:"مهارة",ph_lang:"اللغة والمستوى"},
- zh:{title:"一步步完成我的简历",back:"首页",hint:"点击任意文字即可修改。您的修改保存在本设备上。",m1:"模板 1 · 蓝色",m2:"模板 2 · 红色",reset:"清除我的修改",profile:"个人简介",contact:"联系方式",interests:"兴趣爱好",form:"教育背景",exp:"工作经历",skills:"专业技能",langs:"语言",ph_name:"姓 名",ph_title:"目标岗位",ph_city:"城市，邮编",ph_phone:"06 00 00 00 00",ph_mail:"name@mail.com",ph_profile:"用两三句话描述您擅长什么以及您在寻找什么。",ph_interest:"兴趣",ph_diploma:"学位或培训",ph_school:"学校或机构",ph_period:"时间",ph_job:"职位",ph_company:"公司或机构",ph_mission:"描述一项具体工作，最好附上数字。",ph_skill:"能力",ph_lang:"语言及水平"}
+ fr:{title:"Mon CV, pas à pas",back:"Accueil",hint:"Cliquez dans n'importe quel texte pour le modifier. Vos modifications sont gardées sur cet appareil.",m1:"Modèle 1 · Bleu",m2:"Modèle 2 · Rouge",reset:"Effacer mes modifications",style_title:"Personnaliser les couleurs et la police",c_side:"Colonne latérale",c_accent:"Titres et accents",c_text:"Texte",c_font:"Police",f_modern:"Moderne",f_classic:"Classique",f_round:"Arrondie",f_mono:"Machine à écrire",c_reset:"Couleurs par défaut",cv_photo_add:"Ajouter ma photo",cv_photo_del:"Retirer la photo",profile:"Profil",contact:"Contact",interests:"Intérêts",form:"Formation",exp:"Expérience",skills:"Compétences",langs:"Langues",ph_name:"Prénom Nom",ph_title:"Métier visé",ph_city:"Ville, code postal",ph_phone:"06 00 00 00 00",ph_mail:"adresse@mail.fr",ph_profile:"Décrivez en 2 ou 3 phrases ce que vous savez faire et ce que vous recherchez.",ph_interest:"Centre d'intérêt",ph_diploma:"Diplôme ou formation",ph_school:"Établissement",ph_period:"Dates",ph_job:"Intitulé du poste",ph_company:"Entreprise ou structure",ph_mission:"Décrivez une mission concrète, avec un chiffre si possible.",ph_skill:"Compétence",ph_lang:"Langue et niveau"},
+ en:{title:"My CV, step by step",back:"Home",hint:"Click any text to edit it. Your changes are kept on this device.",m1:"Template 1 · Blue",m2:"Template 2 · Red",reset:"Clear my changes",style_title:"Customise colours and font",c_side:"Side column",c_accent:"Headings and accents",c_text:"Text",c_font:"Font",f_modern:"Modern",f_classic:"Classic",f_round:"Rounded",f_mono:"Typewriter",c_reset:"Default colours",cv_photo_add:"Add my photo",cv_photo_del:"Remove photo",profile:"Profile",contact:"Contact",interests:"Interests",form:"Education",exp:"Experience",skills:"Skills",langs:"Languages",ph_name:"First Last",ph_title:"Target job",ph_city:"City, postcode",ph_phone:"06 00 00 00 00",ph_mail:"name@mail.com",ph_profile:"In 2 or 3 sentences, describe what you do well and what you are looking for.",ph_interest:"Interest",ph_diploma:"Degree or training",ph_school:"School or provider",ph_period:"Dates",ph_job:"Job title",ph_company:"Company or organisation",ph_mission:"Describe one concrete task, with a number if possible.",ph_skill:"Skill",ph_lang:"Language and level"},
+ es:{title:"Mi CV, paso a paso",back:"Inicio",hint:"Haga clic en cualquier texto para modificarlo. Sus cambios se guardan en este dispositivo.",m1:"Modelo 1 · Azul",m2:"Modelo 2 · Rojo",reset:"Borrar mis cambios",style_title:"Personalizar colores y tipografía",c_side:"Columna lateral",c_accent:"Títulos y acentos",c_text:"Texto",c_font:"Tipografía",f_modern:"Moderna",f_classic:"Clásica",f_round:"Redondeada",f_mono:"Máquina de escribir",c_reset:"Colores por defecto",cv_photo_add:"Añadir mi foto",cv_photo_del:"Quitar la foto",profile:"Perfil",contact:"Contacto",interests:"Intereses",form:"Formación",exp:"Experiencia",skills:"Competencias",langs:"Idiomas",ph_name:"Nombre Apellido",ph_title:"Puesto deseado",ph_city:"Ciudad, código postal",ph_phone:"06 00 00 00 00",ph_mail:"correo@mail.es",ph_profile:"Describa en 2 o 3 frases lo que sabe hacer y lo que busca.",ph_interest:"Interés",ph_diploma:"Título o formación",ph_school:"Centro",ph_period:"Fechas",ph_job:"Puesto",ph_company:"Empresa u organización",ph_mission:"Describa una tarea concreta, con una cifra si es posible.",ph_skill:"Competencia",ph_lang:"Idioma y nivel"},
+ pt:{title:"O meu CV, passo a passo",back:"Início",hint:"Clique em qualquer texto para o modificar. As suas alterações ficam guardadas neste dispositivo.",m1:"Modelo 1 · Azul",m2:"Modelo 2 · Vermelho",reset:"Apagar as minhas alterações",style_title:"Personalizar cores e tipo de letra",c_side:"Coluna lateral",c_accent:"Títulos e destaques",c_text:"Texto",c_font:"Tipo de letra",f_modern:"Moderna",f_classic:"Clássica",f_round:"Arredondada",f_mono:"Máquina de escrever",c_reset:"Cores predefinidas",cv_photo_add:"Adicionar a minha foto",cv_photo_del:"Remover a foto",profile:"Perfil",contact:"Contacto",interests:"Interesses",form:"Formação",exp:"Experiência",skills:"Competências",langs:"Idiomas",ph_name:"Nome Apelido",ph_title:"Cargo pretendido",ph_city:"Cidade, código postal",ph_phone:"06 00 00 00 00",ph_mail:"email@mail.pt",ph_profile:"Descreva em 2 ou 3 frases o que sabe fazer e o que procura.",ph_interest:"Interesse",ph_diploma:"Diploma ou formação",ph_school:"Instituição",ph_period:"Datas",ph_job:"Cargo",ph_company:"Empresa ou organização",ph_mission:"Descreva uma tarefa concreta, com um número se possível.",ph_skill:"Competência",ph_lang:"Idioma e nível"},
+ tr:{title:"CV'm adım adım",back:"Ana sayfa",hint:"Düzenlemek için herhangi bir metne tıklayın. Değişiklikleriniz bu cihazda saklanır.",m1:"Şablon 1 · Mavi",m2:"Şablon 2 · Kırmızı",reset:"Değişikliklerimi sil",style_title:"Renk ve yazı tipini özelleştir",c_side:"Yan sütun",c_accent:"Başlıklar ve vurgular",c_text:"Metin",c_font:"Yazı tipi",f_modern:"Modern",f_classic:"Klasik",f_round:"Yuvarlak",f_mono:"Daktilo",c_reset:"Varsayılan renkler",cv_photo_add:"Fotoğrafımı ekle",cv_photo_del:"Fotoğrafı kaldır",profile:"Profil",contact:"İletişim",interests:"İlgi alanları",form:"Eğitim",exp:"Deneyim",skills:"Yetenekler",langs:"Diller",ph_name:"Ad Soyad",ph_title:"Hedeflenen meslek",ph_city:"Şehir, posta kodu",ph_phone:"06 00 00 00 00",ph_mail:"adres@posta.com",ph_profile:"Neyi iyi yaptığınızı ve neyi aradığınızı 2 ya da 3 cümleyle anlatın.",ph_interest:"İlgi alanı",ph_diploma:"Diploma veya eğitim",ph_school:"Kurum",ph_period:"Tarihler",ph_job:"Pozisyon",ph_company:"Şirket veya kurum",ph_mission:"Somut bir görevi, mümkünse bir rakamla anlatın.",ph_skill:"Yetenek",ph_lang:"Dil ve seviye"},
+ ar:{title:"سيرتي الذاتية، خطوة بخطوة",back:"الرئيسية",hint:"انقر على أي نص لتعديله. تُحفظ تغييراتك على هذا الجهاز.",m1:"النموذج 1 · أزرق",m2:"النموذج 2 · أحمر",reset:"مسح تعديلاتي",style_title:"تخصيص الألوان والخط",c_side:"العمود الجانبي",c_accent:"العناوين والتمييز",c_text:"النص",c_font:"الخط",f_modern:"عصري",f_classic:"كلاسيكي",f_round:"مستديرة",f_mono:"الآلة الكاتبة",c_reset:"الألوان الافتراضية",cv_photo_add:"أضف صورتي",cv_photo_del:"إزالة الصورة",profile:"الملف الشخصي",contact:"التواصل",interests:"الاهتمامات",form:"التكوين",exp:"الخبرات",skills:"المهارات",langs:"اللغات",ph_name:"الاسم واللقب",ph_title:"الوظيفة المستهدفة",ph_city:"المدينة، الرمز البريدي",ph_phone:"06 00 00 00 00",ph_mail:"name@mail.com",ph_profile:"صِف في جملتين أو ثلاث ما تُجيده وما تبحث عنه.",ph_interest:"اهتمام",ph_diploma:"الشهادة أو التكوين",ph_school:"المؤسسة",ph_period:"التواريخ",ph_job:"المسمى الوظيفي",ph_company:"الشركة أو المؤسسة",ph_mission:"صِف مهمة ملموسة، مع رقم إن أمكن.",ph_skill:"مهارة",ph_lang:"اللغة والمستوى"},
+ zh:{title:"一步步完成我的简历",back:"首页",hint:"点击任意文字即可修改。您的修改保存在本设备上。",m1:"模板 1 · 蓝色",m2:"模板 2 · 红色",reset:"清除我的修改",style_title:"自定义颜色和字体",c_side:"侧边栏",c_accent:"标题与强调色",c_text:"正文",c_font:"字体",f_modern:"现代",f_classic:"经典",f_round:"圆润",f_mono:"打字机",c_reset:"恢复默认颜色",cv_photo_add:"添加我的照片",cv_photo_del:"移除照片",profile:"个人简介",contact:"联系方式",interests:"兴趣爱好",form:"教育背景",exp:"工作经历",skills:"专业技能",langs:"语言",ph_name:"姓 名",ph_title:"目标岗位",ph_city:"城市，邮编",ph_phone:"06 00 00 00 00",ph_mail:"name@mail.com",ph_profile:"用两三句话描述您擅长什么以及您在寻找什么。",ph_interest:"兴趣",ph_diploma:"学位或培训",ph_school:"学校或机构",ph_period:"时间",ph_job:"职位",ph_company:"公司或机构",ph_mission:"描述一项具体工作，最好附上数字。",ph_skill:"能力",ph_lang:"语言及水平"}
 };
 const LANGS = ["fr","en","es","pt","tr","ar","zh"];
 let LANG = localStorage.getItem('so_lang'); if(!LANGS.includes(LANG)) LANG='fr';
@@ -223,22 +240,81 @@ function toggleTheme(){
 /* Sauvegarde locale de chaque zone modifiable, dans l'ordre de la page */
 function saveEdits(){
   const all = Array.from(document.querySelectorAll('[data-edit]')).map(el=>el.innerHTML);
-  sessionStorage.setItem('cv_edits', JSON.stringify(all));
+  sessionStorage.setItem('cv_edits2', JSON.stringify(all));
 }
 function loadEdits(){
   let all = null;
-  try{ all = JSON.parse(sessionStorage.getItem('cv_edits') || 'null'); }catch(e){}
+  try{ all = JSON.parse(sessionStorage.getItem('cv_edits2') || 'null'); }catch(e){}
   if(!Array.isArray(all)) return;
   Array.from(document.querySelectorAll('[data-edit]')).forEach((el,i)=>{ if(all[i] !== undefined) el.innerHTML = all[i]; });
 }
+const STYLE_DEFAULT = {side:'#17375e', accent:'#17375e', text:'#1e293b', font:'modern'};
+const FONTS = {
+  modern:"'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif",
+  classic:"Georgia,'Times New Roman',serif",
+  round:"'Trebuchet MS',Verdana,sans-serif",
+  mono:"'Courier New',Courier,monospace"
+};
+let STYLE = STYLE_DEFAULT;
+try{ STYLE = Object.assign({}, STYLE_DEFAULT, JSON.parse(sessionStorage.getItem('cv_style') || 'null') || {}); }catch(e){}
+
+function applyStyle(){
+  const r = document.documentElement.style;
+  r.setProperty('--c-side', STYLE.side);
+  r.setProperty('--c-accent', STYLE.accent);
+  r.setProperty('--c-text', STYLE.text);
+  r.setProperty('--c-font', FONTS[STYLE.font] || FONTS.modern);
+  document.getElementById('cSide').value = STYLE.side;
+  document.getElementById('cAccent').value = STYLE.accent;
+  document.getElementById('cText').value = STYLE.text;
+  document.getElementById('cFont').value = STYLE.font;
+}
+function setStyle(k, v){
+  STYLE[k] = v;
+  sessionStorage.setItem('cv_style', JSON.stringify(STYLE));
+  applyStyle();
+}
+function resetStyle(){
+  STYLE = Object.assign({}, STYLE_DEFAULT);
+  sessionStorage.setItem('cv_style', JSON.stringify(STYLE));
+  applyStyle();
+}
+
+function openPhoto(){ document.getElementById('photoIn').click(); }
+const PHOTO_PH = '<svg class="person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c.6-4.1 3.7-6.7 7.5-6.7s6.9 2.6 7.5 6.7"/></svg>';
+function handlePhoto(inp){
+  const f = inp.files && inp.files[0];
+  if(!f) return;
+  const img = new Image();
+  img.onload = ()=>{
+    const max = 320, r = Math.min(max/img.width, max/img.height, 1);
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width*r); c.height = Math.round(img.height*r);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/jpeg', 0.85);
+    sessionStorage.setItem('cv_photo', url);
+    applyPhoto(url);
+  };
+  img.src = URL.createObjectURL(f);
+}
+function applyPhoto(url){
+  const el = document.getElementById('c2Photo');
+  if(!el) return;
+  el.innerHTML = url ? `<img src="${url}" alt="">` : PHOTO_PH;
+}
+function removePhoto(){ sessionStorage.removeItem('cv_photo'); applyPhoto(null); }
+
 function resetCv(){
-  sessionStorage.removeItem('cv_edits');
+  sessionStorage.removeItem('cv_edits2');
+  sessionStorage.removeItem('cv_photo');
   location.reload();
 }
 document.addEventListener('input', e=>{ if(e.target.closest && e.target.closest('[data-edit]')) saveEdits(); });
 
 document.documentElement.setAttribute('data-theme', THEME);
+applyStyle();
 loadEdits();
+applyPhoto(sessionStorage.getItem('cv_photo'));
 setLang(LANG);
 </script>
 </body>
